@@ -22,12 +22,12 @@ class _PreloadingScreenState extends State<PreloadingScreen> {
   }
 
   @override
-  Widget build(final BuildContext context) => const LoadingScreen();
+  Widget build(BuildContext context) => const LoadingScreen();
 }
 
 class GlobalStateInitializer implements StateInitializer, Disposable {
   @override
-  Future<void> onLoad(final BuildContext context) async {}
+  Future<void> onLoad(BuildContext context) async {}
 
   @override
   void dispose() {}

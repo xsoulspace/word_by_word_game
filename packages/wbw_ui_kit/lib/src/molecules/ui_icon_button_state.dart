@@ -1,7 +1,7 @@
 part of 'ui_icon_button.dart';
 
 @Deprecated('remove after UiIconButton will be merged into UiStyledButton')
-_ButtonState useUiIconButtonState({final bool isLongButton = false}) => use(
+_ButtonState useUiIconButtonState({bool isLongButton = false}) => use(
   ContextfulLifeHook(
     debugLabel: '_useButtonState',
     state: _ButtonState(isLongButton: isLongButton),
@@ -15,7 +15,7 @@ class _ButtonState extends ContextfulLifeState {
 
   bool get isPressed => _isPressed;
 
-  set isPressed(final bool isPressed) {
+  set isPressed(bool isPressed) {
     _isPressed = isPressed;
 
     if (mounted) setState();
@@ -48,7 +48,7 @@ class _ButtonState extends ContextfulLifeState {
     isPressed = false;
   }
 
-  void onLongPressDown(final _) {
+  void onLongPressDown(_) {
     isPressed = true;
   }
 
@@ -56,13 +56,13 @@ class _ButtonState extends ContextfulLifeState {
     isPressed = false;
   }
 
-  void onLongPressUp(final LongPressEndDetails details) {
+  void onLongPressUp(LongPressEndDetails details) {
     if (details.velocity.pixelsPerSecond.dx > 0 ||
         details.velocity.pixelsPerSecond.dy > 0) {
     } else {
       _onPressed();
     }
-    WidgetsBinding.instance.addPostFrameCallback((final timeStamp) {
+    WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
       isPressed = false;
     });
   }

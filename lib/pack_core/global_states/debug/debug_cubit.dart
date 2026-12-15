@@ -7,15 +7,15 @@ part 'debug_cubit.freezed.dart';
 @freezed
 abstract class DebugCubitState with _$DebugCubitState {
   const factory DebugCubitState({
-    @Default(true) final bool isCameraFollowingFocusedObject,
-    @Default(kDebugMode) final bool isDebugPaneVisible,
-    @Default(false) final bool isDebugLinesVisible,
-    @Default(false) final bool isFpsEnabled,
+    @Default(true) bool isCameraFollowingFocusedObject,
+    @Default(kDebugMode) bool isDebugPaneVisible,
+    @Default(false) bool isDebugLinesVisible,
+    @Default(false) bool isFpsEnabled,
   }) = _DebugCubitState;
 }
 
 class DebugCubitDto {
-  DebugCubitDto(final BuildContext context)
+  DebugCubitDto(BuildContext context)
     : technologiesCubit = context.read<TechnologiesCubit>(),
       statesStatusesCubit = context.read();
 
@@ -25,18 +25,18 @@ class DebugCubitDto {
 
 class DebugCubit extends Cubit<DebugCubitState> {
   // ignore: avoid_unused_constructor_parameters
-  DebugCubit(final BuildContext context)
+  DebugCubit(BuildContext context)
     : dto = DebugCubitDto(context),
       super(const DebugCubitState(isDebugPaneVisible: false));
   final DebugCubitDto dto;
   // ignore: avoid_positional_boolean_parameters
-  void switchIsCameraFollowingPlayerChange([final bool? value]) {
+  void switchIsCameraFollowingPlayerChange([bool? value]) {
     final isFollowing = value ?? !state.isCameraFollowingFocusedObject;
     emit(state.copyWith(isCameraFollowingFocusedObject: isFollowing));
   }
 
   // ignore: avoid_positional_boolean_parameters
-  void switchIsFpsEnabledChange([final bool? value]) {
+  void switchIsFpsEnabledChange([bool? value]) {
     final isFpsEnabled = value ?? !state.isFpsEnabled;
     emit(state.copyWith(isFpsEnabled: isFpsEnabled));
   }
@@ -55,7 +55,7 @@ class DebugCubit extends Cubit<DebugCubitState> {
 
   void addInvestedResearchScore() {
     dto.technologiesCubit.updateProgress(
-      (final oldProgress) => oldProgress.copyWith(
+      (oldProgress) => oldProgress.copyWith(
         investedResearchScore: oldProgress.investedResearchScore.copyWith(
           value: oldProgress.investedResearchScore.value + 200,
         ),

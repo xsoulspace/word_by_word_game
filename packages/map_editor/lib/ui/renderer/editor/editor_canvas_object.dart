@@ -6,8 +6,8 @@ class EditorPlayerCanvasObject extends EditorCanvasObject {
     required super.data,
   }) : super.fromRenderObject();
   factory EditorPlayerCanvasObject.fromDrawerCubit({
-    required final EditorRendererGame game,
-    required final DrawerCubit drawerCubit,
+    required EditorRendererGame game,
+    required DrawerCubit drawerCubit,
   }) {
     RenderObjectModel player = drawerCubit.player;
     final position =
@@ -31,7 +31,7 @@ class EditorPlayerCanvasObject extends EditorCanvasObject {
 
     return EditorPlayerCanvasObject.fromRenderObject(
       data: player,
-      onPositionChanged: (final value) {
+      onPositionChanged: (value) {
         drawerCubit.player = value;
       },
     );
@@ -46,7 +46,7 @@ class EditorCanvasObject extends Component
         HasEditorRef,
         HasEditorResourcesLoaderRef {
   EditorCanvasObject.fromRenderObject({
-    required final material.ValueChanged<RenderObjectModel> onPositionChanged,
+    required material.ValueChanged<RenderObjectModel> onPositionChanged,
     required this.data,
   }) : screenVector2 = data.position.toOffset(),
        gameVector2 = GameVector2.fromMapSerializedVector2(
@@ -79,7 +79,7 @@ class EditorCanvasObject extends Component
   Rect? get _positionedImageRect => _imageRect?.shift(screenVector2);
 
   @override
-  void render(final Canvas canvas) {
+  void render(Canvas canvas) {
     final resourceTile = allTiles[tileId]!;
     // TODO(antmalofeev): replace with listener
     final renderObject = drawerCubit.objects[gid] ?? data;
@@ -102,7 +102,7 @@ class EditorCanvasObject extends Component
   var _dragOffset = Vector2.zero();
 
   @override
-  void onDragStart(final DragStartEvent event) {
+  void onDragStart(DragStartEvent event) {
     _selected = true;
     _dragOffset = event.canvasPosition - screenVector2.toVector2();
 
@@ -110,7 +110,7 @@ class EditorCanvasObject extends Component
   }
 
   @override
-  void onDragUpdate(final DragUpdateEvent event) {
+  void onDragUpdate(DragUpdateEvent event) {
     if (event.canvasStartPosition.isNaN) return super.onDragUpdate(event);
     if (_selected) {
       screenVector2 = (event.canvasStartPosition - _dragOffset).toOffset();
@@ -131,13 +131,13 @@ class EditorCanvasObject extends Component
   }
 
   @override
-  void onDragCancel(final DragCancelEvent event) {
+  void onDragCancel(DragCancelEvent event) {
     _selected = false;
     return super.onDragCancel(event);
   }
 
   @override
-  void onDragEnd(final DragEndEvent event) {
+  void onDragEnd(DragEndEvent event) {
     _selected = false;
     return super.onDragEnd(event);
   }
@@ -152,7 +152,7 @@ class EditorCanvasObject extends Component
   }
 
   @override
-  bool containsLocalPoint(final Vector2 point) =>
+  bool containsLocalPoint(Vector2 point) =>
       _positionedImageRect?.containsPoint(point) ?? false;
 }
 
@@ -164,13 +164,13 @@ class EditorCanvasObjectsDrawer extends Component
   MapEditorCubit get _mapEditorBloc => game.diDto.mapEditorBloc;
 
   Future<void> _addCanvasObjects(
-    final Iterable<EditorCanvasObject?> objects,
+    Iterable<EditorCanvasObject?> objects,
   ) async {
     await addAll(objects.whereNotNull());
   }
 
   Future<void> _removeCanvasObjects(
-    final Iterable<EditorCanvasObject?> objects,
+    Iterable<EditorCanvasObject?> objects,
   ) async {
     removeAll(objects.whereNotNull());
   }
@@ -201,7 +201,7 @@ class EditorCanvasObjectsDrawer extends Component
 
   CanvasDataModelId? _currentCanvasDataId;
   Future<void> _handleMapEditorBlocStateChanges(
-    final DrawerCubitState state,
+    DrawerCubitState state,
   ) async {
     if (_currentCanvasDataId != state.canvasData.id) {
       _currentCanvasDataId = state.canvasData.id;
@@ -249,7 +249,7 @@ class EditorCanvasObjectsDrawer extends Component
           y: canvasData.gravity.tileDistance + origin.y,
         ),
       ),
-      onPositionChanged: (final object) {
+      onPositionChanged: (object) {
         final updatedY = GameVector2.fromMapVector2(
           object.distanceToOrigin.toVector2(),
         ).toMapTileCell().y;
@@ -262,14 +262,14 @@ class EditorCanvasObjectsDrawer extends Component
   }
 
   @override
-  void render(final Canvas canvas) {
+  void render(Canvas canvas) {
     _renderGravitationLine(canvas);
     _renderSkyHorizon(canvas);
     super.render(canvas);
   }
 
   final _gravitationLinePaint = Palette.brown.paint()..strokeWidth = 2;
-  void _renderGravitationLine(final Canvas canvas) {
+  void _renderGravitationLine(Canvas canvas) {
     final dy = _gravitationHandle?.screenVector2.dy ?? 0;
     canvas.drawLine(
       Offset(0, dy),
@@ -279,7 +279,7 @@ class EditorCanvasObjectsDrawer extends Component
   }
 
   final _skyHorizonPaint = Palette.blue.paint()..strokeWidth = 2;
-  void _renderSkyHorizon(final Canvas canvas) {
+  void _renderSkyHorizon(Canvas canvas) {
     final dy = (_skyHandle?.screenVector2.dy ?? 0) + 20;
 
     canvas.drawLine(

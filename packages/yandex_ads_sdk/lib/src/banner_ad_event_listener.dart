@@ -53,7 +53,7 @@ class YandexAdEventNotifier {
     ..setMethodCallHandler(_methodCallHandler);
   final _listeners = <BannerAdEventListener>{BannerAdEventLogListener()};
 
-  Future<void> _methodCallHandler(final MethodCall call) async {
+  Future<void> _methodCallHandler(MethodCall call) async {
     log('yandex_ad call ${call.method}');
     if (call.method == 'notifyListeners') {
       final notifyCall = YandexAdEventNotifyCall.decode(call.arguments);
@@ -61,7 +61,7 @@ class YandexAdEventNotifier {
     }
   }
 
-  void _notifyListeners(final YandexAdEventNotifyCall notifyCall) {
+  void _notifyListeners(YandexAdEventNotifyCall notifyCall) {
     for (final listener in _listeners) {
       switch (notifyCall.type) {
         case YandexAdEventNotifyType.onAdLoaded:
@@ -80,11 +80,11 @@ class YandexAdEventNotifier {
     }
   }
 
-  void addListener(final BannerAdEventListener listener) {
+  void addListener(BannerAdEventListener listener) {
     _listeners.add(listener);
   }
 
-  void removeListener(final BannerAdEventListener listener) {
+  void removeListener(BannerAdEventListener listener) {
     _listeners.remove(listener);
   }
 }

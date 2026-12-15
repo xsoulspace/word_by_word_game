@@ -5,10 +5,10 @@ import 'package:flutter/services.dart';
 import 'package:map_editor/state/models/saveable_models/saveable_models.dart';
 
 Future<void> showTilesetDirectionGenerator({
-  required final BuildContext context,
+  required BuildContext context,
 }) async => showDialog(
   context: context,
-  builder: (final context) => const TilesetDirectionGenerator(),
+  builder: (context) => const TilesetDirectionGenerator(),
 );
 
 class TilesetDirectionGenerator extends StatefulWidget {
@@ -23,16 +23,16 @@ class _TilesetDirectionGeneratorState extends State<TilesetDirectionGenerator> {
   final _items = <String>[];
   final _currentDirections = <TileNeighbourDirection>[];
   void _onConfirm() {
-    _currentDirections.sort((final a, final b) => a.index.compareTo(b.index));
+    _currentDirections.sort((a, b) => a.index.compareTo(b.index));
     final item = _currentDirections
-        .map((final e) => e.name.toUpperCase())
+        .map((e) => e.name.toUpperCase())
         .join();
     _items.add(item);
     _currentDirections.clear();
     setState(() {});
   }
 
-  void _onChange(final TileNeighbourDirection direction) {
+  void _onChange(TileNeighbourDirection direction) {
     if (_currentDirections.contains(direction)) {
       _currentDirections.remove(direction);
     } else {
@@ -41,7 +41,7 @@ class _TilesetDirectionGeneratorState extends State<TilesetDirectionGenerator> {
     setState(() {});
   }
 
-  void _onDeleteItem(final int index) {
+  void _onDeleteItem(int index) {
     _items.removeAt(index);
     setState(() {});
   }
@@ -69,7 +69,7 @@ class _TilesetDirectionGeneratorState extends State<TilesetDirectionGenerator> {
   }
 
   @override
-  Widget build(final BuildContext context) => Dialog.fullscreen(
+  Widget build(BuildContext context) => Dialog.fullscreen(
     child: Column(
       children: [
         AppBar(
@@ -87,7 +87,7 @@ class _TilesetDirectionGeneratorState extends State<TilesetDirectionGenerator> {
                 ),
                 shrinkWrap: true,
                 padding: const EdgeInsets.all(8),
-                itemBuilder: (final context, final index) {
+                itemBuilder: (context, index) {
                   final int i = index;
                   if (index == 4) {
                     return const SizedBox();
@@ -108,7 +108,7 @@ class _TilesetDirectionGeneratorState extends State<TilesetDirectionGenerator> {
                       Text(direction.name),
                       Checkbox(
                         value: _currentDirections.contains(direction),
-                        onChanged: (final isAdded) {
+                        onChanged: (isAdded) {
                           _onChange(direction);
                         },
                       ),
@@ -138,7 +138,7 @@ class _TilesetDirectionGeneratorState extends State<TilesetDirectionGenerator> {
         ListView.builder(
           shrinkWrap: true,
           itemCount: _items.length,
-          itemBuilder: (final context, final index) {
+          itemBuilder: (context, index) {
             final item = _items[index];
             return ListTile(
               key: ValueKey(item),

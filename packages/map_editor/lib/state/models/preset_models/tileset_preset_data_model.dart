@@ -24,58 +24,58 @@ abstract class TilesetPresetDataModel with _$TilesetPresetDataModel {
       toJson: TilesetPresetDataModel._tilesToJson,
     )
     @Default({})
-    final Map<TileId, PresetTileModel> tiles,
+    Map<TileId, PresetTileModel> tiles,
     @JsonKey(
       fromJson: TilesetPresetDataModel._tilesFromJson,
       toJson: TilesetPresetDataModel._tilesToJson,
     )
     @Default({})
-    final Map<TileId, PresetTileModel> objects,
+    Map<TileId, PresetTileModel> objects,
     @JsonKey(
       fromJson: TilesetPresetDataModel._tilesFromJson,
       toJson: TilesetPresetDataModel._tilesToJson,
     )
     @Default({})
-    final Map<TileId, PresetTileModel> npcs,
+    Map<TileId, PresetTileModel> npcs,
     @JsonKey(
       fromJson: TilesetPresetDataModel._tilesFromJson,
       toJson: TilesetPresetDataModel._tilesToJson,
     )
     @Default({})
-    final Map<TileId, PresetTileModel> players,
+    Map<TileId, PresetTileModel> players,
     @JsonKey(
       fromJson: TilesetPresetDataModel._tilesFromJson,
       toJson: TilesetPresetDataModel._tilesToJson,
     )
     @Default({})
-    final Map<TileId, PresetTileModel> other,
+    Map<TileId, PresetTileModel> other,
     @Default(_nameCodes)
-    final Map<SpriteTileName, List<SpriteCode>> autotileRules,
+    Map<SpriteTileName, List<SpriteCode>> autotileRules,
     @JsonKey(
       fromJson: LocalizedMap.fromJson,
       toJson: LocalizedMap.toJsonValueMap,
     )
     @Default(LocalizedMap.empty)
-    final LocalizedMap name,
-    @Default(TilesetType.whiteBlack) final TilesetType type,
-    @Default(TilesetThemeModel.empty) final TilesetThemeModel theme,
+    LocalizedMap name,
+    @Default(TilesetType.whiteBlack) TilesetType type,
+    @Default(TilesetThemeModel.empty) TilesetThemeModel theme,
   }) = _TilesetPresetDataModel;
 
-  factory TilesetPresetDataModel.fromJson(final Map<String, dynamic> json) =>
+  factory TilesetPresetDataModel.fromJson(Map<String, dynamic> json) =>
       _$TilesetPresetDataModelFromJson(json);
 
   static const empty = TilesetPresetDataModel();
 
   static Map<TileId, PresetTileModel> _tilesFromJson(
-    final Map<String, dynamic> json,
+    Map<String, dynamic> json,
   ) => json.map(
-    (final key, final value) =>
+    (key, value) =>
         MapEntry(TileId.fromJson(key), PresetTileModel.fromJson(value)),
   );
   static Map<String, dynamic> _tilesToJson(
-    final Map<TileId, PresetTileModel> json,
+    Map<TileId, PresetTileModel> json,
   ) =>
-      json.map((final key, final value) => MapEntry(key.value, value.toJson()));
+      json.map((key, value) => MapEntry(key.value, value.toJson()));
 }
 
 enum TilesetType {
@@ -89,7 +89,7 @@ enum TilesetType {
 abstract class TilesetConfigModel with _$TilesetConfigModel {
   const factory TilesetConfigModel({
     /// should be a _preset_data.json
-    @Default('') final String path,
+    @Default('') String path,
   }) = _TilesetConfigModel;
   const TilesetConfigModel._();
   String get cleanPath => paths.withoutExtension(
@@ -109,10 +109,10 @@ abstract class TilesetConfigModel with _$TilesetConfigModel {
 @freezed
 abstract class TilesetThemeModel with _$TilesetThemeModel {
   const factory TilesetThemeModel({
-    required final String backgroundSkyColorHex,
+    required String backgroundSkyColorHex,
   }) = _TilesetThemeModel;
   const TilesetThemeModel._();
-  factory TilesetThemeModel.fromJson(final Map<String, dynamic> json) =>
+  factory TilesetThemeModel.fromJson(Map<String, dynamic> json) =>
       _$TilesetThemeModelFromJson(json);
   static const empty = TilesetThemeModel(backgroundSkyColorHex: 'FFFFFF');
   Color get backgroundSkyColor => backgroundSkyColorHex.toColor();
@@ -121,28 +121,28 @@ abstract class TilesetThemeModel with _$TilesetThemeModel {
 @Freezed(toJson: false, fromJson: false)
 abstract class TilesetPresetResources with _$TilesetPresetResources {
   const factory TilesetPresetResources({
-    @Default(LocalizedMap.empty) final LocalizedMap name,
-    @Default(TilesetThemeModel.empty) final TilesetThemeModel theme,
-    @Default(TilesetType.whiteBlack) final TilesetType type,
-    @Default({}) final Map<SpriteTileName, List<SpriteCode>> autotileRules,
-    @Default({}) final Map<TileId, PresetTileResource> tiles,
-    @Default({}) final Map<TileId, PresetTileResource> objects,
-    @Default({}) final Map<TileId, PresetTileResource> npcs,
-    @Default({}) final Map<TileId, PresetTileResource> players,
-    @Default({}) final Map<TileId, PresetTileResource> other,
+    @Default(LocalizedMap.empty) LocalizedMap name,
+    @Default(TilesetThemeModel.empty) TilesetThemeModel theme,
+    @Default(TilesetType.whiteBlack) TilesetType type,
+    @Default({}) Map<SpriteTileName, List<SpriteCode>> autotileRules,
+    @Default({}) Map<TileId, PresetTileResource> tiles,
+    @Default({}) Map<TileId, PresetTileResource> objects,
+    @Default({}) Map<TileId, PresetTileResource> npcs,
+    @Default({}) Map<TileId, PresetTileResource> players,
+    @Default({}) Map<TileId, PresetTileResource> other,
   }) = _TilesetPresetResources;
 
   factory TilesetPresetResources.fromModel({
-    required final TilesetPresetDataModel data,
-    required final ResourcesLoader resourcesLoader,
-    required final TilesetConfigModel tilesetConfig,
+    required TilesetPresetDataModel data,
+    required ResourcesLoader resourcesLoader,
+    required TilesetConfigModel tilesetConfig,
   }) => TilesetPresetResources(
     name: data.name,
     type: data.type,
     theme: data.theme,
     autotileRules: data.autotileRules,
     tiles: data.tiles.map(
-      (final key, final tile) => MapEntry(
+      (key, tile) => MapEntry(
         key,
         PresetTileResource.fromTile(
           tilesetConfig: tilesetConfig,
@@ -152,7 +152,7 @@ abstract class TilesetPresetResources with _$TilesetPresetResources {
       ),
     ),
     objects: data.objects.map(
-      (final key, final tile) => MapEntry(
+      (key, tile) => MapEntry(
         key,
         PresetTileResource.fromTile(
           tilesetConfig: tilesetConfig,
@@ -162,7 +162,7 @@ abstract class TilesetPresetResources with _$TilesetPresetResources {
       ),
     ),
     npcs: data.npcs.map(
-      (final key, final tile) => MapEntry(
+      (key, tile) => MapEntry(
         key,
         PresetTileResource.fromTile(
           tilesetConfig: tilesetConfig,
@@ -172,7 +172,7 @@ abstract class TilesetPresetResources with _$TilesetPresetResources {
       ),
     ),
     other: data.other.map(
-      (final key, final tile) => MapEntry(
+      (key, tile) => MapEntry(
         key,
         PresetTileResource.fromTile(
           tilesetConfig: tilesetConfig,
@@ -182,7 +182,7 @@ abstract class TilesetPresetResources with _$TilesetPresetResources {
       ),
     ),
     players: data.players.map(
-      (final key, final tile) => MapEntry(
+      (key, tile) => MapEntry(
         key,
         PresetTileResource.fromTile(
           tilesetConfig: tilesetConfig,

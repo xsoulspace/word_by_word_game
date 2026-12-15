@@ -6,10 +6,10 @@ class RouteState extends ChangeNotifier {
   ParsedRoute _route;
 
   ParsedRoute get route => _route;
-  bool checkIsCurrentRoute(final String routeName) =>
+  bool checkIsCurrentRoute(String routeName) =>
       route.pathTemplate == routeName;
 
-  set route(final ParsedRoute route) {
+  set route(ParsedRoute route) {
     // Don't notify listeners if the path hasn't changed.
     if (_route == route) return;
 
@@ -17,7 +17,7 @@ class RouteState extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> go(final String route) async {
+  Future<void> go(String route) async {
     this.route = await parser.parseRouteInformation(
       RouteInformation(uri: Uri.parse(route)),
     );

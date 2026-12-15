@@ -54,11 +54,11 @@ class PolygonCreator {
           final tilePoints = TilePoints(
             gid: gid,
             rows: [
-              [topLeft, topRight].map((final e) => e..add(mapVector)).toList(),
+              [topLeft, topRight].map((e) => e..add(mapVector)).toList(),
               [
                 bottomLeft,
                 bottomRight,
-              ].map((final e) => e..add(mapVector)).toList(),
+              ].map((e) => e..add(mapVector)).toList(),
             ],
           );
           rowPoints.add(tilePoints);
@@ -108,7 +108,7 @@ class PolygonCreator {
 
     final firstPoint = getStartPoint()!;
 
-    void getIntersections(final GidPoint point) {
+    void getIntersections(GidPoint point) {
       /// find neighbours points around the start point
       // final top = mapRows[point.rowIndex - 1]?[point.columnIndex];
       // final topLeft = mapRows[point.rowIndex - 1]?[point.columnIndex - 1];

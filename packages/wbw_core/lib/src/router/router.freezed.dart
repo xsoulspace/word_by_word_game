@@ -219,7 +219,7 @@ return $default(_that.path,_that.pathTemplate,_that.parameters,_that.queryParame
 
 @JsonSerializable(explicitToJson: true)
 class _ParsedRoute extends ParsedRoute with DiagnosticableTreeMixin {
-  const _ParsedRoute({required this.path, required this.pathTemplate, required final  Map<String, String> parameters, required final  Map<String, String> queryParameters}): _parameters = parameters,_queryParameters = queryParameters,super._();
+  const _ParsedRoute({required this.path, required this.pathTemplate, required  Map<String, String> parameters, required  Map<String, String> queryParameters}): _parameters = parameters,_queryParameters = queryParameters,super._();
   
 
 /// The current path location without query parameters. (/book/123)

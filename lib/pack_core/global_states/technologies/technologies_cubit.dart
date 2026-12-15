@@ -13,13 +13,13 @@ typedef _WordTechnologyPairTuple = ({
 abstract class TechnologiesCubitState with _$TechnologiesCubitState {
   const factory TechnologiesCubitState({
     @Default(TechnologyTreeProgressModel.empty)
-    final TechnologyTreeProgressModel progress,
+    TechnologyTreeProgressModel progress,
   }) = _TechnologiesCubitState;
   const TechnologiesCubitState._();
 }
 
 class TechnologiesCubitDto {
-  TechnologiesCubitDto(final BuildContext context)
+  TechnologiesCubitDto(BuildContext context)
     : mechanics = context.read(),
       statesStatusesCubit = context.read();
   final StatesStatusesCubit statesStatusesCubit;
@@ -28,7 +28,7 @@ class TechnologiesCubitDto {
 
 class TechnologiesCubit extends Cubit<TechnologiesCubitState>
     implements WorldTickConsumable {
-  TechnologiesCubit(final BuildContext context)
+  TechnologiesCubit(BuildContext context)
     : dto = TechnologiesCubitDto(context),
       super(const TechnologiesCubitState());
   final TechnologiesCubitDto dto;
@@ -36,9 +36,9 @@ class TechnologiesCubit extends Cubit<TechnologiesCubitState>
   void onConsumeTickEvent() {}
 
   void onResearchSpecificTechnology({
-    required final TechnologyModelId? technologyId,
-    required final ResearchTechnologyEvent event,
-  }) => updateProgress((final oldProgressTree) {
+    required TechnologyModelId? technologyId,
+    required ResearchTechnologyEvent event,
+  }) => updateProgress((oldProgressTree) {
     if (technologyId == null) {
       assert(false, 'no technology selected');
       return oldProgressTree;
@@ -63,11 +63,11 @@ class TechnologiesCubit extends Cubit<TechnologiesCubitState>
     );
     return updatedAllProgresses;
   });
-  void onResearchTechnology(final ResearchTechnologyEvent event) {}
+  void onResearchTechnology(ResearchTechnologyEvent event) {}
 
   TechnologyProgressModel? _getTechnologyProgress({
-    required final TechnologyModelId technologyId,
-    required final TechnologyTreeProgressModel progressTree,
+    required TechnologyModelId technologyId,
+    required TechnologyTreeProgressModel progressTree,
   }) {
     TechnologyProgressModel? techProgress =
         progressTree.technologies[technologyId];
@@ -86,11 +86,11 @@ class TechnologiesCubit extends Cubit<TechnologiesCubitState>
   }
 
   void onWordAccepted({
-    required final String word,
-    required final ScoreModel score,
+    required String word,
+    required ScoreModel score,
   }) {
     final pair = _wordTechnologyPair[word];
-    updateProgress((final oldProgressTree) {
+    updateProgress((oldProgressTree) {
       TechnologyProgressModel? techProgress;
       if (pair != null) {
         final (:id, :index, :language) = pair;
@@ -131,15 +131,15 @@ class TechnologiesCubit extends Cubit<TechnologiesCubitState>
   }
 
   void updateProgress(
-    final TechnologyTreeProgressModel Function(
+    TechnologyTreeProgressModel Function(
       TechnologyTreeProgressModel oldProgress,
     )
     updateCallback,
   ) => emit(state.copyWith(progress: updateCallback(progress)));
 
   void reloadState({
-    required final TechnologiesCubitState state,
-    required final Map<TechnologyModelId, TechnologyModel> technologies,
+    required TechnologiesCubitState state,
+    required Map<TechnologyModelId, TechnologyModel> technologies,
   }) {
     _wordTechnologiesPairsCache = null;
     _technologies = technologies;
@@ -189,7 +189,7 @@ class TechnologiesCubit extends Cubit<TechnologiesCubitState>
     );
   }
 
-  bool isTechLevelUnlocked(final TechnologyLevelIndex levelIndex) =>
+  bool isTechLevelUnlocked(TechnologyLevelIndex levelIndex) =>
       getCurrentLevel().levelIndex > levelIndex;
 
   Map<TechnologyModelId, TechnologyModel> get technologies => _technologies;
@@ -205,7 +205,7 @@ class TechnologiesCubit extends Cubit<TechnologiesCubitState>
       for (final MapEntry(key: language, value: words)
           in value.unlockCondition.languageWords.entries) {
         final entries = words.mapIndexed(
-          (final index, final word) =>
+          (index, word) =>
               MapEntry(word.word, (id: key, index: index, language: language)),
         );
         map.addEntries(entries);

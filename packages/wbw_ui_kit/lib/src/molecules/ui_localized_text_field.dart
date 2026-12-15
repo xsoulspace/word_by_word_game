@@ -101,7 +101,7 @@ class _UiLocalizedTextFieldState extends State<UiLocalizedTextField> {
   }
 
   @override
-  void didUpdateWidget(covariant final UiLocalizedTextField oldWidget) {
+  void didUpdateWidget(covariant UiLocalizedTextField oldWidget) {
     super.didUpdateWidget(oldWidget);
     final newText = widget.value.value.isEmpty
         ? ''
@@ -115,7 +115,7 @@ class _UiLocalizedTextFieldState extends State<UiLocalizedTextField> {
   }
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final Widget child = UiTextField.decorated(
       focusNode: widget.focusNode,
       obscureText: widget.obscureText,
@@ -127,7 +127,7 @@ class _UiLocalizedTextFieldState extends State<UiLocalizedTextField> {
         labelText: widget.labelText,
         focusedBorder: widget.focusedBorder,
       ),
-      onChanged: (final value) {
+      onChanged: (value) {
         _value = _value.copyWith(value: {..._value.value}..[_language] = value);
         widget.onChanged(_value);
       },
@@ -139,7 +139,7 @@ class _UiLocalizedTextFieldState extends State<UiLocalizedTextField> {
       children: [
         child,
         UiLanguageSwitcherMenu(
-          onChanged: (final lang) {
+          onChanged: (lang) {
             _language = lang;
             _textController.text = _value.getValueByLanguage(_language);
             setState(() {});

@@ -4,16 +4,16 @@ part of 'preset_models.dart';
 
 @immutable
 @Freezed(fromJson: false, toJson: false, equal: false)
-abstract class TileId with _$TileId, EquatableMixin {
-  const factory TileId({required final String value}) = _TileId;
+abstract class TileId with _$TileId, Equatable {
+  const factory TileId({required String value}) = _TileId;
   const TileId._();
-  factory TileId.fromJson(final String value) => TileId(value: value);
+  factory TileId.fromJson(String value) => TileId(value: value);
   static const empty = TileId(value: '');
   bool get isEmpty => value.isEmpty;
   bool get isNotEmpty => value.isNotEmpty;
   String toJson() => value;
   Gid toGid() => Gid(value: value);
-  static String toJsonString(final TileId id) => id.value;
+  static String toJsonString(TileId id) => id.value;
   @override
   List<Object?> get props => [value];
 }
@@ -40,14 +40,14 @@ enum DataCategoryType {
 abstract class PresetTileModel with _$PresetTileModel {
   @JsonSerializable(fieldRename: FieldRename.snake)
   const factory PresetTileModel({
-    required final TileId id,
-    required final TileType type,
-    required final DataCategoryType category,
-    required final PresetTileGraphicsModel graphics,
+    required TileId id,
+    required TileType type,
+    required DataCategoryType category,
+    required PresetTileGraphicsModel graphics,
     @Default(PresetTilePropertiesModel.empty)
-    final PresetTilePropertiesModel properties,
+    PresetTilePropertiesModel properties,
   }) = _PresetTileModel;
-  factory PresetTileModel.fromJson(final Map<String, dynamic> json) =>
+  factory PresetTileModel.fromJson(Map<String, dynamic> json) =>
       _$PresetTileModelFromJson(json);
   const PresetTileModel._();
   String get path =>
@@ -75,16 +75,16 @@ enum SpriteTileName {
 abstract class PresetTilePropertiesModel with _$PresetTilePropertiesModel {
   @JsonSerializable(fieldRename: FieldRename.snake)
   const factory PresetTilePropertiesModel({
-    @Default('') final String title,
-    @Default('') final String thumbnailPath,
+    @Default('') String title,
+    @Default('') String thumbnailPath,
     @JsonKey(
       fromJson: LocalizedMap.fromJson,
       toJson: LocalizedMap.toJsonValueMap,
     )
     @Default(LocalizedMap.empty)
-    final LocalizedMap description,
+    LocalizedMap description,
   }) = _PresetTilePropertiesModel;
-  factory PresetTilePropertiesModel.fromJson(final Map<String, dynamic> json) =>
+  factory PresetTilePropertiesModel.fromJson(Map<String, dynamic> json) =>
       _$PresetTilePropertiesModelFromJson(json);
   const PresetTilePropertiesModel._();
   static const empty = PresetTilePropertiesModel();
@@ -108,11 +108,11 @@ enum TileBehaviourType {
 abstract class PresetTileGraphicsModel with _$PresetTileGraphicsModel {
   @JsonSerializable(fieldRename: FieldRename.snake)
   const factory PresetTileGraphicsModel({
-    required final TileGraphicsType type,
-    @Default(false) final bool animated,
-    @Default([]) final List<TileBehaviourType> behaviours,
+    required TileGraphicsType type,
+    @Default(false) bool animated,
+    @Default([]) List<TileBehaviourType> behaviours,
   }) = _PresetTileGraphicsModel;
-  factory PresetTileGraphicsModel.fromJson(final Map<String, dynamic> json) =>
+  factory PresetTileGraphicsModel.fromJson(Map<String, dynamic> json) =>
       _$PresetTileGraphicsModelFromJson(json);
   const PresetTileGraphicsModel._();
   static const emptyCharacter = PresetTileGraphicsModel(

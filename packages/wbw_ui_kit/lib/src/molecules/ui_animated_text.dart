@@ -15,7 +15,7 @@ class UiAnimatedText extends StatelessWidget {
   final Color textColor;
   final Widget? labelChild;
   @override
-  Widget build(final BuildContext context) => AnimatedDefaultTextStyle(
+  Widget build(BuildContext context) => AnimatedDefaultTextStyle(
     duration: const Duration(milliseconds: 200),
     style:
         textStyle ??

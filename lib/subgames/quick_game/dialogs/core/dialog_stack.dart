@@ -41,7 +41,7 @@ class _DialogStackState extends State<DialogStack> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((final _) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
       _controller.addListener(_onRouteChange);
     });
   }
@@ -66,7 +66,7 @@ class _DialogStackState extends State<DialogStack> {
   }
 
   @override
-  Widget build(final BuildContext context) => widget.child;
+  Widget build(BuildContext context) => widget.child;
 }
 
 class _Dialog extends PopupRoute {
@@ -88,12 +88,12 @@ class _Dialog extends PopupRoute {
 
   @override
   Widget buildPage(
-    final BuildContext context,
-    final Animation<double> animation,
-    final Animation<double> secondaryAnimation,
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
   ) => AnimatedBuilder(
     animation: animation,
-    builder: (final context, final child) => SlideTransition(
+    builder: (context, child) => SlideTransition(
       position: animation.drive(
         Tween(begin: const Offset(0, 0.05), end: Offset.zero),
       ),
@@ -103,7 +103,7 @@ class _Dialog extends PopupRoute {
           autofocus: true,
           child: PopScope(
             canPop: barrierDismissible,
-            onPopInvokedWithResult: (final didPop, final result) {
+            onPopInvokedWithResult: (didPop, result) {
               if (didPop) onDismiss();
             },
             child: child!,
@@ -122,10 +122,10 @@ class _DialogBody extends HookWidget {
   const _DialogBody();
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final state = context.watch<DialogController>();
     void pop() {
-      WidgetsBinding.instance.addPostFrameCallback((final _) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
         if (context.mounted) unawaited(Navigator.maybeOf(context)?.maybePop());
       });
     }

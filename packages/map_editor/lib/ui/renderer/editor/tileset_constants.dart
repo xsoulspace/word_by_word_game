@@ -24,7 +24,7 @@ class TilesetConstants {
   final AssetsCache assets;
   FireAtlas? _atlas;
   Images? images;
-  Future<void> onLoad({required final Images images}) async {
+  Future<void> onLoad({required Images images}) async {
     this.images = images;
     try {
       _atlas = await FireAtlas.loadAsset(
@@ -54,8 +54,8 @@ class TilesetConstants {
   }
 
   Image getCachedSpriteImage({
-    required final PresetTileModel tile,
-    required final SpriteCode spriteCode,
+    required PresetTileModel tile,
+    required SpriteCode spriteCode,
   }) {
     final spriteName = _codeToName[spriteCode] ?? SpriteTileName.x;
     return images!.fromCache('${tile.path}${spriteName.name.snakeCase}');
@@ -93,17 +93,17 @@ class TilesetConstants {
   }
 
   ({Sprite sprite, String path}) getAtlasSpriteByCode({
-    required final PresetTileModel tile,
-    required final SpriteCode spriteCode,
+    required PresetTileModel tile,
+    required SpriteCode spriteCode,
   }) => getAtlasSpriteByName(
     tile: tile,
     tileName: getSpriteTileName(spriteCode: spriteCode),
   );
 
-  Sprite getAtlasSpriteByPath(final String path) => _atlas!.getSprite(path);
+  Sprite getAtlasSpriteByPath(String path) => _atlas!.getSprite(path);
   ({Sprite sprite, String path}) getAtlasSpriteByName({
-    required final PresetTileModel tile,
-    required final SpriteTileName tileName,
+    required PresetTileModel tile,
+    required SpriteTileName tileName,
   }) {
     final path = getSpriteTilePath(tile: tile, tileName: tileName);
     final sprite = getAtlasSpriteByPath(path);
@@ -111,10 +111,10 @@ class TilesetConstants {
   }
 
   String getSpriteTilePath({
-    required final PresetTileModel tile,
-    required final SpriteTileName tileName,
+    required PresetTileModel tile,
+    required SpriteTileName tileName,
   }) => '${tile.path}${tileName.name.snakeCase}';
-  SpriteTileName getSpriteTileName({required final SpriteCode spriteCode}) =>
+  SpriteTileName getSpriteTileName({required SpriteCode spriteCode}) =>
       _codeToName[spriteCode] ?? SpriteTileName.x;
   void resetCache() => _codeToNameCache = null;
   Map<SpriteCode, SpriteTileName>? _codeToNameCache;
@@ -133,7 +133,7 @@ class TilesetConstants {
 
 class ImageFileGenerator {
   ImageFileGenerator._();
-  static Future<Image?> generateFromImages(final Image rawImage) async {
+  static Future<Image?> generateFromImages(Image rawImage) async {
     final pictureRecorder = ui.PictureRecorder();
     final canvas = ui.Canvas(pictureRecorder);
     Offset offset = Offset.zero;

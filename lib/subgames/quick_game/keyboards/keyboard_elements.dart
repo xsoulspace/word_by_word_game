@@ -3,7 +3,7 @@ import 'package:word_by_word_game/common_imports.dart';
 import 'package:word_by_word_game/subgames/quick_game/keyboards/keyboard_models.dart';
 
 extension ChangeNotifierX on ChangeNotifier {
-  void setState(final VoidCallback callback) {
+  void setState(VoidCallback callback) {
     callback();
     // ignore: invalid_use_of_protected_member, invalid_use_of_visible_for_testing_member
     notifyListeners();
@@ -14,7 +14,7 @@ const kKeyboardWidth = 360.0;
 
 class UiKeyboardController with ChangeNotifier {
   // ignore: avoid_unused_constructor_parameters
-  UiKeyboardController(final BuildContext context) : super();
+  UiKeyboardController(BuildContext context) : super();
 
   var _isVisible = false;
   var _language = englishKeyboard;
@@ -24,13 +24,13 @@ class UiKeyboardController with ChangeNotifier {
   final _controller = StreamController<UiKeyboardEvent>.broadcast();
   Stream<UiKeyboardEvent> get keyEventsStream => _controller.stream;
 
-  void onChangeLanguage(final KeyboardLanguage language) {
+  void onChangeLanguage(KeyboardLanguage language) {
     setState(() => _language = language);
   }
 
   void onDeleteCharacter() =>
       _controller.add(const UiKeyboardEvent.removeCharacter());
-  void onAddCharacter(final String character) =>
+  void onAddCharacter(String character) =>
       _controller.add(UiKeyboardEvent.addCharacter(character: character));
 
   void showKeyboard() {
@@ -72,9 +72,9 @@ class InputKeyboardListener extends StatelessWidget {
   final VoidCallback onDelete;
 
   @override
-  Widget build(final BuildContext context) => Focus(
+  Widget build(BuildContext context) => Focus(
     autofocus: autofocus,
-    onKeyEvent: (final node, final event) {
+    onKeyEvent: (node, event) {
       if (event is KeyUpEvent) return KeyEventResult.handled;
 
       switch (event.logicalKey) {
@@ -114,10 +114,10 @@ class UiKeyboard extends StatelessWidget {
   const UiKeyboard({super.key});
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final controller = context.read<UiKeyboardController>();
     final language = context.select<UiKeyboardController, KeyboardLanguage>(
-      (final cubit) => cubit.language,
+      (cubit) => cubit.language,
     );
     return KeyboardLetters(
       language: language,
@@ -144,7 +144,7 @@ class KeyboardLetters extends StatelessWidget {
   final KeyboardLanguage language;
   final ValueChanged<KeyboardLanguage> onLanguageChanged;
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final firstRow = rows.first;
     final lettersCount = firstRow.length;
     const maxLetterWidth = 36.0;
@@ -156,7 +156,7 @@ class KeyboardLetters extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: firstRow
               .map(
-                (final e) => Flexible(
+                (e) => Flexible(
                   child: ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: maxLetterWidth),
                     child: LetterCard(
@@ -235,7 +235,7 @@ class InputCaret extends StatelessWidget {
   const InputCaret({super.key});
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final focusNode = Focus.of(context);
     final color = Theme.of(context).colorScheme.onPrimaryContainer;
     final isFocused = focusNode.hasFocus || focusNode.hasPrimaryFocus;
@@ -256,7 +256,7 @@ class InputCaret extends StatelessWidget {
             width: isFocused ? 4 : 1,
           ),
         )
-        .animate(onPlay: (final controller) => controller.repeat())
+        .animate(onPlay: (controller) => controller.repeat())
         .fadeIn(duration: 300.milliseconds)
         .fadeOut(delay: 700.milliseconds, duration: 300.milliseconds);
   }
@@ -273,8 +273,8 @@ class KeyboardLanguageSwitcher extends StatelessWidget {
   final ValueChanged<KeyboardLanguage> onChanged;
   final int lettersCount;
   @override
-  Widget build(final BuildContext context) => MenuAnchor(
-    builder: (final context, final controller, final child) =>
+  Widget build(BuildContext context) => MenuAnchor(
+    builder: (context, controller, child) =>
         OutlinedKeyboardElement(
           lettersCount: lettersCount,
           onLongPress: controller.open,
@@ -284,7 +284,7 @@ class KeyboardLanguageSwitcher extends StatelessWidget {
         ),
     menuChildren: KeyboardLanguage.values
         .map(
-          (final e) => MenuItemButton(
+          (e) => MenuItemButton(
             child: Text(e.code),
             onPressed: () => onChanged(e),
           ),
@@ -308,7 +308,7 @@ class DeleteLetterButton extends StatefulWidget {
 class _DeleteLetterButtonState extends State<DeleteLetterButton> {
   var _isLongPressed = false;
   @override
-  Widget build(final BuildContext context) => GestureDetector(
+  Widget build(BuildContext context) => GestureDetector(
     onLongPress: () async {
       await Future.delayed(200.milliseconds);
       while (_isLongPressed) {
@@ -317,10 +317,10 @@ class _DeleteLetterButtonState extends State<DeleteLetterButton> {
         widget.onDelete();
       }
     },
-    onLongPressStart: (final _) async {
+    onLongPressStart: (_) async {
       _isLongPressed = true;
     },
-    onLongPressEnd: (final _) {
+    onLongPressEnd: (_) {
       _isLongPressed = false;
     },
     onLongPressCancel: () {
@@ -350,7 +350,7 @@ class OutlinedKeyboardElement extends StatelessWidget {
   final int lettersCount;
   final EdgeInsets padding;
   @override
-  Widget build(final BuildContext context) => Padding(
+  Widget build(BuildContext context) => Padding(
     /// margin
     padding: const EdgeInsets.symmetric(horizontal: 2),
     child: UiElevatedButton(
@@ -373,7 +373,7 @@ class LetterCard extends StatelessWidget {
   final LetterModel letter;
   final int lettersCount;
   @override
-  Widget build(final BuildContext context) => FilledKeyboardElement(
+  Widget build(BuildContext context) => FilledKeyboardElement(
     lettersCount: lettersCount,
     title: Text(letter.title),
     onPressed: onPressed,
@@ -391,7 +391,7 @@ class FilledKeyboardElement extends StatelessWidget {
   final Widget title;
   final int lettersCount;
   @override
-  Widget build(final BuildContext context) => Padding(
+  Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.symmetric(horizontal: 2),
     child: UiFilledButton(
       onPressed: onPressed,
@@ -415,10 +415,10 @@ class UiElevatedButton extends StatelessWidget {
   final EdgeInsets padding;
 
   @override
-  Widget build(final BuildContext context) => UiBaseButton(
+  Widget build(BuildContext context) => UiBaseButton(
     onPressed: onPressed,
     onLongPress: onLongPress,
-    builder: (final context, final focused, final onlyFocused) => Container(
+    builder: (context, focused, onlyFocused) => Container(
       decoration: ShapeDecoration(
         color: Theme.of(context).dialogBackgroundColor.withValues(alpha: 0.8),
         shape: const RoundedRectangleBorder(
@@ -451,9 +451,9 @@ class UiFilledButton extends StatelessWidget {
   final EdgeInsets padding;
   final VoidCallback? onPressed;
   @override
-  Widget build(final BuildContext context) => UiBaseButton(
+  Widget build(BuildContext context) => UiBaseButton(
     onPressed: onPressed,
-    builder: (final context, final focused, final onlyFocused) => Container(
+    builder: (context, focused, onlyFocused) => Container(
       decoration: ShapeDecoration(
         color: Theme.of(
           context,

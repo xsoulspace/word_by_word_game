@@ -4,7 +4,7 @@ import 'package:wbw_core/wbw_core.dart';
 /// StorageKernel adapter for game save document persistence.
 final class KernelGameSaveStore implements GameSaveStore {
   KernelGameSaveStore({
-    required final StorageKernel storageKernel,
+    required StorageKernel storageKernel,
     this.namespace = StorageNamespace.saves,
     this.writeMessage = 'Persist game save state',
   }) : _storageKernel = storageKernel;
@@ -14,13 +14,13 @@ final class KernelGameSaveStore implements GameSaveStore {
   final String writeMessage;
 
   @override
-  Future<String?> readSave({required final String path}) =>
+  Future<String?> readSave({required String path}) =>
       _storageKernel.read(namespace: namespace, path: path);
 
   @override
   Future<void> writeSave({
-    required final String path,
-    required final String content,
+    required String path,
+    required String content,
   }) async {
     await _storageKernel.write(
       namespace: namespace,

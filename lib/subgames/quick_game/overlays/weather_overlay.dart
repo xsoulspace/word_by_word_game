@@ -5,9 +5,9 @@ class WeatherOverlay extends StatelessWidget {
   const WeatherOverlay({super.key});
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final weather = context.select<WeatherCubit, WeatherModel>(
-      (final c) => c.state.weather,
+      (c) => c.state.weather,
     );
     return _WeatherOverlayBody(weather: weather);
   }
@@ -35,7 +35,7 @@ class _WeatherOverlayBodyState extends State<_WeatherOverlayBody> {
   int _maxLightingIntensity = 0;
 
   @override
-  void didUpdateWidget(covariant final _WeatherOverlayBody oldWidget) {
+  void didUpdateWidget(covariant _WeatherOverlayBody oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.weather != widget.weather) {
       _currentWeather = widget.weather;
@@ -88,7 +88,7 @@ class _WeatherOverlayBodyState extends State<_WeatherOverlayBody> {
   }
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final color = const Color.fromARGB(
       255,
       1,

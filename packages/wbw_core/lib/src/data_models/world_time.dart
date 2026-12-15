@@ -8,10 +8,10 @@ part of 'data_models.dart';
 @freezed
 abstract class WorldDateTimeModel with _$WorldDateTimeModel {
   @JsonSerializable(explicitToJson: true)
-  const factory WorldDateTimeModel({@Default(0) final int second}) =
+  const factory WorldDateTimeModel({@Default(0) int second}) =
       _WorldDateTime;
   const WorldDateTimeModel._();
-  factory WorldDateTimeModel.fromJson(final Map<String, dynamic> json) =>
+  factory WorldDateTimeModel.fromJson(Map<String, dynamic> json) =>
       _$WorldDateTimeModelFromJson(json);
   static const zero = WorldDateTimeModel();
 }

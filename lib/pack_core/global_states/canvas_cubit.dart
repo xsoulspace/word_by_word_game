@@ -8,7 +8,7 @@ import 'package:word_by_word_game/pack_core/global_states/global_states.dart';
 
 /// Class for canvas data rendering
 final class CanvasCubit extends DrawerCubit {
-  CanvasCubit(final BuildContext context)
+  CanvasCubit(BuildContext context)
     : super(
         dto: DrawerCubitDto.use(context: context),
         resourcesLoader: ResourcesLoader(
@@ -34,7 +34,7 @@ final class CanvasCubit extends DrawerCubit {
   List<LayerModel> get savableLayers => canvasData.layers;
 
   LayerModel get buildingsLayer =>
-      layers.firstWhereOrNull((final e) => e.id == kDrawerBuildingsLayerId) ??
+      layers.firstWhereOrNull((e) => e.id == kDrawerBuildingsLayerId) ??
       LayerModel.buildings;
 
   /// Places a building object on the canvas at the specified cell position.
@@ -53,8 +53,8 @@ final class CanvasCubit extends DrawerCubit {
   /// It also updates the objects in the canvas data to include
   /// the new building object.
   void placeBuildingObject({
-    required final CellPointModel cell,
-    required final RenderObjectModel object,
+    required CellPointModel cell,
+    required RenderObjectModel object,
   }) {
     final layers = state.canvasData.layers.toList();
     final layer = buildingsLayer;
@@ -83,9 +83,9 @@ final class CanvasCubit extends DrawerCubit {
 
   // TODO(arenukvern): cache it
   Iterable<LayerModel> get _collidableLayers =>
-      state.canvasData.layers.where((final e) => e.isCollidable);
+      state.canvasData.layers.where((e) => e.isCollidable);
   List<CellTileLayerTuple> getFocusableTiles({
-    required final List<CellPointModel> hitboxMapCells,
+    required List<CellPointModel> hitboxMapCells,
   }) {
     // TODO(arenukvern): add character tile check
     final tiles = <CellTileLayerTuple>[];
@@ -102,8 +102,8 @@ final class CanvasCubit extends DrawerCubit {
   }
 
   Set<CollisionConsequence> checkIsCollidingWithTiles({
-    required final List<CellPointModel> hitboxMapCells,
-    final bool shouldIncludeBuildings = false,
+    required List<CellPointModel> hitboxMapCells,
+    bool shouldIncludeBuildings = false,
   }) {
     final consequences = <CollisionConsequence>{};
     for (final layer in [
@@ -122,7 +122,7 @@ final class CanvasCubit extends DrawerCubit {
   }
 
   Future<void> loadCanvasData({
-    required final CanvasDataModel canvasData,
+    required CanvasDataModel canvasData,
   }) async {
     final CanvasDataModel eCanvasData = canvasData;
     final tilesetConfig = getTilesetConfig(type: eCanvasData.tilesetType);
@@ -149,9 +149,9 @@ final class CanvasCubit extends DrawerCubit {
 typedef CellTileLayerTuple = (CellTileModel tile, LayerModel layer);
 
 extension CanvasCubitX on CanvasCubit {
-  bool isBuildingExists(final GuiBuildingTypeEnum buildingType) {
+  bool isBuildingExists(GuiBuildingTypeEnum buildingType) {
     final object = state.canvasData.objects.values.firstWhereOrNull(
-      (final e) => e.tileId == buildingType.tileId,
+      (e) => e.tileId == buildingType.tileId,
     );
     return object != null;
   }

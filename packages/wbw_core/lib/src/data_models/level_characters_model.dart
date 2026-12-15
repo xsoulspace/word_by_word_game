@@ -7,7 +7,7 @@ part of 'data_models.dart';
 abstract class LevelCharactersModel with _$LevelCharactersModel {
   @JsonSerializable(explicitToJson: true)
   const factory LevelCharactersModel({
-    required final PlayerCharacterModel playerCharacter,
+    required PlayerCharacterModel playerCharacter,
 
     /// {@template focusedObjectId}
     /// The difference of having focused object id is that it is not tied
@@ -16,9 +16,9 @@ abstract class LevelCharactersModel with _$LevelCharactersModel {
     /// following the player. Instead, the camera is focused on the object
     /// with the given id and moves to it.
     /// {@endtemplate}
-    @Default(Gid.empty) final Gid focusedObjectGid,
+    @Default(Gid.empty) Gid focusedObjectGid,
   }) = _LevelCharactersModel;
   const LevelCharactersModel._();
-  factory LevelCharactersModel.fromJson(final Map<String, dynamic> json) =>
+  factory LevelCharactersModel.fromJson(Map<String, dynamic> json) =>
       _$LevelCharactersModelFromJson(json);
 }

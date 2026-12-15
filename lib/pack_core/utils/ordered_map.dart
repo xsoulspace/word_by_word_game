@@ -30,19 +30,19 @@ class MutableOrderedMap<K, V> with Iterable<K> {
     return values;
   }
 
-  bool containsKey(final K key) => _items.containsKey(key);
+  bool containsKey(K key) => _items.containsKey(key);
 
   /// Adds item with validation
   @mustCallSuper
-  void upsert(final K key, final V value) {
+  void upsert(K key, V value) {
     _items[key] = value;
     _orderedKeys.add(key);
   }
 
-  V? operator [](final K key) => _items[key];
+  V? operator [](K key) => _items[key];
 
   @mustCallSuper
-  void remove(final K key) {
+  void remove(K key) {
     _items.remove(key);
     _orderedKeys.remove(key);
   }
@@ -82,18 +82,18 @@ class ImmutableOrderedMap<K, V> with Iterable<K> {
     return _valuesListCache ??= values.unmodifiable;
   }
 
-  V? operator [](final K key) => _items[key];
-  void operator []=(final K key, final V value) => upsert(key, value);
+  V? operator [](K key) => _items[key];
+  void operator []=(K key, V value) => upsert(key, value);
 
   /// Assigns all items from a map
-  void assignAll(final Map<K, V> map) {
+  void assignAll(Map<K, V> map) {
     _items = map.unmodifiable;
     _orderedKeys = map.keys.toList().unmodifiable;
     _valuesListCache = null;
   }
 
   /// Assigns all items from a list
-  void assignAllOrdered(final List<V> items) {
+  void assignAllOrdered(List<V> items) {
     final newKeys = <K>[];
     final map = <K, V>{};
     for (final item in items) {
@@ -108,7 +108,7 @@ class ImmutableOrderedMap<K, V> with Iterable<K> {
 
   /// Adds item with validation
   @mustCallSuper
-  void upsert(final K key, final V value, {final bool putFirst = true}) {
+  void upsert(K key, V value, {bool putFirst = true}) {
     final items = {..._items, key: value}.unmodifiable;
     final putLast = !putFirst;
     final orderedKeys =
@@ -119,7 +119,7 @@ class ImmutableOrderedMap<K, V> with Iterable<K> {
   }
 
   @mustCallSuper
-  void remove(final K key) {
+  void remove(K key) {
     final items = {..._items}..remove(key);
     final orderedKeys = [..._orderedKeys]..remove(key);
     _items = items.unmodifiable;

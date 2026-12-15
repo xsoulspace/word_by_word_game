@@ -25,7 +25,7 @@ Future<void> _init() async {
   await _getIt.reset();
   final r = _getIt.registerSingleton;
   final rl = _getIt.registerLazySingleton;
-  FutureOr<dynamic> d<T>(final T instance) {
+  FutureOr<dynamic> d<T>(T instance) {
     if (instance is ChangeNotifier) {
       instance.dispose();
     } else {

@@ -33,7 +33,7 @@ class _UiTextCounterState extends State<UiTextCounter>
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((final _) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
       _controller = AnimationController(
         duration: 450.milliseconds,
         vsync: this,
@@ -58,7 +58,7 @@ class _UiTextCounterState extends State<UiTextCounter>
   }
 
   @override
-  void didUpdateWidget(covariant final UiTextCounter oldWidget) {
+  void didUpdateWidget(covariant UiTextCounter oldWidget) {
     super.didUpdateWidget(oldWidget);
     unawaited(() async {
       if (oldWidget.value != widget.value) {
@@ -79,9 +79,9 @@ class _UiTextCounterState extends State<UiTextCounter>
   }
 
   @override
-  Widget build(final BuildContext context) => AnimatedBuilder(
+  Widget build(BuildContext context) => AnimatedBuilder(
     animation: Listenable.merge([_animation, _colorAnimation]),
-    builder: (final context, final child) => Text(
+    builder: (context, child) => Text(
       '${widget.prefix}${_animation?.value ?? 0}${widget.suffix}',
       style: widget.style?.copyWith(color: _colorAnimation?.value),
       textAlign: widget.textAlign,

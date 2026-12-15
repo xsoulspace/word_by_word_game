@@ -36,14 +36,14 @@ class UiLanguageSwitcherMenu extends StatelessWidget {
   final ValueChanged<UiLanguage> onChanged;
   final bool isShortAbbreviationUsed;
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final effectiveValues = (languages.isNotEmpty ? languages : UiLanguage.all);
     final List<Widget> menuChildren;
 
     if (isShortAbbreviationUsed) {
       menuChildren = effectiveValues
           .map(
-            (final lang) => MenuItemButton(
+            (lang) => MenuItemButton(
               child: Text(lang.name),
               onPressed: () => onChanged(lang),
             ),
@@ -51,9 +51,9 @@ class UiLanguageSwitcherMenu extends StatelessWidget {
           .toList();
     } else {
       menuChildren = namedLocalesMap.entries
-          .where((final e) => effectiveValues.contains(e.key))
+          .where((e) => effectiveValues.contains(e.key))
           .map(
-            (final e) => MenuItemButton(
+            (e) => MenuItemButton(
               child: Text(e.value.name),
               onPressed: () => onChanged(e.key),
             ),
@@ -62,7 +62,7 @@ class UiLanguageSwitcherMenu extends StatelessWidget {
     }
     return MenuAnchor(
       menuChildren: menuChildren,
-      builder: (final context, final controller, final child) => TextButton(
+      builder: (context, controller, child) => TextButton(
         onPressed: () {
           if (controller.isOpen) {
             controller.close();

@@ -41,12 +41,12 @@ class UiStyledButton extends StatelessWidget {
   final IconData? focusIcon;
   final String? tooltip;
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final isLabelExists = label.isNotEmpty || labelChild != null;
     final buttonColor = color;
     final Widget child = UiBaseButton(
       onPressed: onPressed,
-      builder: (final context, final focused, final onlyFocused) {
+      builder: (context, focused, onlyFocused) {
         final textColor = (focused ? UiColors.dark : UiColors.mediumDark)
             .withValues(alpha: 0.9);
         final buttonBorderColor = borderColor ?? textColor;
@@ -62,7 +62,7 @@ class UiStyledButton extends StatelessWidget {
                 duration: const Duration(milliseconds: 150),
                 child: Icon(focusIcon, color: textColor, size: 24)
                     .animate(
-                      onComplete: (final controller) => controller.repeat(),
+                      onComplete: (controller) => controller.repeat(),
                     )
                     .moveX(
                       duration: 3000.milliseconds,
@@ -127,7 +127,7 @@ class UiStyledButton extends StatelessWidget {
                       ],
                       if (isLabelExists)
                         Builder(
-                          builder: (final context) {
+                          builder: (context) {
                             final defaultTextStyle = TextStyle(
                               color: textColor,
                               fontSize: 24,

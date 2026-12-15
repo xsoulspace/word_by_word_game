@@ -19,17 +19,17 @@ class SnowWeatherLayer extends Component
   final _paint = Paint();
   double _time = 0;
 
-  void _updateShader(final double dt) {
+  void _updateShader(double dt) {
     _time += dt; // Scale time by speed
     _shader?.setFloatUniforms(
-      (final setter) => setter
+      (setter) => setter
         ..setFloat(_time)
         ..setSize(game.size.toSize()),
     );
   }
 
   @override
-  void update(final double dt) {
+  void update(double dt) {
     _updateShader(dt);
     super.update(dt);
   }
@@ -37,7 +37,7 @@ class SnowWeatherLayer extends Component
   @override
   FutureOr<void> onLoad() async {
     final program = await ui.FragmentProgram.fromAsset(
-      'assets/shaders/snow_shader.frag',
+      'shaders/snow_shader.frag',
     );
     final image = await loadShaderTexture();
     _shader = program.fragmentShader();
@@ -47,7 +47,7 @@ class SnowWeatherLayer extends Component
   }
 
   @override
-  void render(final Canvas canvas) {
+  void render(Canvas canvas) {
     // canvas.drawRect(Rect.fromLTWH(0, 0, game.size.x, game.size.y), _paint);
   }
 }
@@ -64,10 +64,10 @@ class FogWeatherLayer extends Component
   final _paint = Paint();
   final double _time = 0;
 
-  void _updateShader(final double dt) {
+  void _updateShader(double dt) {
     // _time += dt; // Scale time by speed
     _shader?.setFloatUniforms(
-      (final setter) => setter
+      (setter) => setter
         ..setFloat(_time)
         ..setSize(game.size.toSize())
         ..setOffset(
@@ -81,7 +81,7 @@ class FogWeatherLayer extends Component
   }
 
   @override
-  void update(final double dt) {
+  void update(double dt) {
     _updateShader(dt);
     super.update(dt);
   }
@@ -89,7 +89,7 @@ class FogWeatherLayer extends Component
   @override
   FutureOr<void> onLoad() async {
     final program = await ui.FragmentProgram.fromAsset(
-      'assets/shaders/fog_shader.frag',
+      'shaders/fog_shader.frag',
     );
     final image = await loadShaderTexture();
     _shader = program.fragmentShader();
@@ -99,7 +99,7 @@ class FogWeatherLayer extends Component
   }
 
   @override
-  void render(final Canvas canvas) {
+  void render(Canvas canvas) {
     canvas.drawRect(Rect.fromLTWH(0, 0, game.size.x, game.size.y), _paint);
   }
 }

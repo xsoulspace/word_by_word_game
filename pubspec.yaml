@@ -30,7 +30,7 @@ workspace:
   - packages/map_editor
 
 environment:
-  sdk: ^3.9.0
+  sdk: ^3.14.0
 
 dependencies:
   animate_do: ^5.1.0
@@ -38,16 +38,16 @@ dependencies:
   bloc: ^9.2.1
   blur: ^4.0.2
   collection: ^1.19.1
-  cupertino_icons: ^1.0.9
+  cupertino_icons: ^2.0.0
   equatable: ^2.1.0
-  firebase_analytics: ^12.4.5
+  firebase_analytics: ^13.2.0
   firebase_analytics_web: ^0.6.1+11
-  firebase_core: ^4.12.1
-  firebase_core_web: ^3.9.1
-  firebase_crashlytics: ^5.2.6
+  firebase_core: ^5.3.0
+  firebase_core_web: ^4.3.0
+  firebase_crashlytics: ^6.2.0
   flame: ^1.38.0
   flame_bloc: ^1.12.24
-  flame_forge2d: ^0.19.3+7
+  flame_forge2d: ^0.20.0
   flutter:
     sdk: flutter
   flutter_animate: ^4.5.2
@@ -64,7 +64,7 @@ dependencies:
   form_builder_validators: ^11.3.0
   freezed_annotation: ^3.1.0
   get_it: ^9.2.1
-  go_router: ^17.3.0
+  go_router: ^18.2.1
   google_fonts: ^8.2.0
   intl: ^0.20.3
   is_dart_empty_or_not: ^0.4.0
@@ -74,7 +74,6 @@ dependencies:
   map_editor:
   nes_ui: ^0.31.0
   oka_web:
-    path: ../../oka/packages/oka_web
   package_info_plus: ^10.2.1
   path: ^1.9.1
   path_provider: ^2.1.6
@@ -84,10 +83,10 @@ dependencies:
   recase: ^4.1.0
   rxdart: ^0.28.0
   shared_preferences: ^2.5.5
-  tiled: ^0.11.1
-  universal_storage_filesystem: ^0.1.0-dev.12
-  universal_storage_local_db: ^0.1.0-dev.1
-  universal_storage_sync: ^0.1.0-dev.12
+  tiled: ^0.12.0
+  universal_storage_filesystem: ^1.0.0
+  universal_storage_local_db: ^1.0.0
+  universal_storage_sync: ^1.0.0
   universal_io: ^2.3.1
   url_launcher: ^6.3.2
   wbw_core:
@@ -100,7 +99,7 @@ dependencies:
 dev_dependencies:
   # ^14.1.0 conflicts with freezed ^3.2.5 (needs analyzer >=9 <11) and Flutter
   # bundles a Dart 3.13.0 beta that freezed 4.x rejects; dev-only pin.
-  analyzer: ^10.0.0
+  analyzer: ^14.7.0
   # 2.15.2 pins analyzer >=13.3, incompatible with the freezed-3.x-driven
   # analyzer ^10.0.0 pin; 2.15.1 allows analyzer <14 (dev-only).
   build_runner: ^2.15.1
@@ -108,11 +107,19 @@ dev_dependencies:
   flutter_gen_runner: ^5.15.0
   flutter_test:
     sdk: flutter
-  freezed: ^3.2.5
+  freezed: ^4.0.3
   json_serializable: ^6.14.0
   lints: ^6.1.0
   msix: ^3.18.0
   xsoulspace_lints: ^0.1.2
+
+# xsoulspace_ui_foundation 0.3.1 (latest) still pins old transitive versions.
+# The newer releases only add APIs, so force the versions the rest of the
+# workspace needs.
+dependency_overrides:
+  from_json_to_json: ^0.5.0
+  is_dart_empty_or_not: ^0.4.0
+  xsoulspace_foundation: ^0.4.0
 
 # flutter pub run flutter_launcher_icons:main
 flutter_icons:
@@ -160,10 +167,10 @@ flutter:
     # - assets/icons/
     # - assets/promo/
   shaders:
-    - assets/shaders/fragment_shader.frag
-    - assets/shaders/background_shader.frag
-    - assets/shaders/snow_shader.frag
-    - assets/shaders/fog_shader.frag
+    - shaders/fragment_shader.frag
+    - shaders/background_shader.frag
+    - shaders/snow_shader.frag
+    - shaders/fog_shader.frag
   # To add assets to your application, add an assets section, like this:
   # assets:
   #   - images/a_dot_burr.jpeg

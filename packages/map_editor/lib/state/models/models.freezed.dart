@@ -208,7 +208,7 @@ return $default(_that.frameIndex,_that.framesLength,_that.framesPaths);case _:
 
 
 class _AnimationEntryModel extends AnimationEntryModel {
-  const _AnimationEntryModel({this.frameIndex = 0, this.framesLength = 0, final  List<String> framesPaths = const []}): _framesPaths = framesPaths,super._();
+  const _AnimationEntryModel({this.frameIndex = 0, this.framesLength = 0,  List<String> framesPaths = const []}): _framesPaths = framesPaths,super._();
   
 
 @override@JsonKey() final  double frameIndex;

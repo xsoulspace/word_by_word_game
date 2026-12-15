@@ -7,16 +7,16 @@ void main() {
       final randomer = Randomizer();
       final resultList = List.generate(
         100,
-        (final index) => randomer.nextInt(max: 10),
-      ).where((final value) => value >= 10);
+        (index) => randomer.nextInt(max: 10),
+      ).where((value) => value >= 10);
       expect(resultList.isEmpty, isTrue);
     });
     test('next generates number within min', () {
       final randomer = Randomizer();
       final resultList = List.generate(
         100,
-        (final index) => randomer.nextInt(min: 10, max: 100),
-      ).where((final value) => value < 10);
+        (index) => randomer.nextInt(min: 10, max: 100),
+      ).where((value) => value < 10);
       expect(resultList.isEmpty, isTrue);
     });
   });

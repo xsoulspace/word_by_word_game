@@ -4,7 +4,7 @@ import 'package:word_by_word_game/common_imports.dart';
 import 'package:word_by_word_game/subgames/quick_game/dialogs/dialogs.dart';
 
 class _DialogStateDiDto {
-  _DialogStateDiDto.use(final Locator read)
+  _DialogStateDiDto.use(Locator read)
     : levelBloc = read(),
       levelPlayersBloc = read(),
       dialogController = read(),
@@ -23,7 +23,7 @@ class _DialogState extends ValueNotifier<bool> {
   }
   void onLoad() {
     WidgetsBinding.instance.addPostFrameCallback(
-      (final timeStamp) async => onTryAnotherWord(),
+      (timeStamp) async => onTryAnotherWord(),
     );
   }
 
@@ -84,14 +84,14 @@ class LevelWordSuggestionDialog extends HookWidget {
   final VoidCallback onClose;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final locale = useLocale(context);
     final state = useStateBuilder(
       () => _DialogState(dto: _DialogStateDiDto.use(context.read)),
     );
     final currentWord = context.select<LevelBloc, CurrentWordModel>(
-      (final c) => c.state.currentWord,
+      (c) => c.state.currentWord,
     );
     final fadeColor = context.colorScheme.onPrimaryContainer.withValues(
       alpha: 0.6,
@@ -138,7 +138,7 @@ class LevelWordSuggestionDialog extends HookWidget {
       ),
     );
     return DialogScaffold(
-      builder: (final context) {
+      builder: (context) {
         if (state._suggestedWord.isEmpty) {
           return ListView(
             shrinkWrap: true,
@@ -194,15 +194,15 @@ class LevelWordSuggestionDialog extends HookWidget {
                 fontWeight: FontWeight.bold,
               ),
               child: Builder(
-                builder: (final context) {
+                builder: (context) {
                   final children = <Widget>[];
                   final parts = state._suggestedWord
                       .split(currentWord.middlePart)
                       .map(
-                        (final e) => Padding(
+                        (e) => Padding(
                           padding: const EdgeInsets.only(top: 5),
                           child: Text(
-                            e.characters.map((final e) => '*').join(),
+                            e.characters.map((e) => '*').join(),
                           ),
                         ),
                       );
@@ -311,7 +311,7 @@ class UiCircleCloseButton extends StatelessWidget {
   final VoidCallback onPressed;
   final IconData? icon;
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final locale = useLocale(context);
     return UiStyledButton(
       tooltip: LocalizedMap({
@@ -346,7 +346,7 @@ class _UsePointsButton extends StatelessWidget {
   final String word;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final wordCost = costOfWord ~/ kScoreFactor;
     final fadeColor = context.colorScheme.onPrimaryContainer.withValues(
       alpha: 0.6,
@@ -401,12 +401,12 @@ class UiOutlinedButton extends StatelessWidget {
   final Widget child;
 
   @override
-  Widget build(final BuildContext context) => AnimatedOpacity(
+  Widget build(BuildContext context) => AnimatedOpacity(
     duration: 250.milliseconds,
     opacity: onPressed == null ? 0.2 : 1,
     child: UiBaseButton(
       onPressed: onPressed,
-      builder: (final context, final focused, final onlyFocused) =>
+      builder: (context, focused, onlyFocused) =>
           Card.outlined(
             elevation: onPressed == null ? null : 1,
             shape: BeveledRectangleBorder(

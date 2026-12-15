@@ -8,12 +8,12 @@ import 'package:flutter/material.dart';
 
 class LightningEffect extends ComputedParticle {
   LightningEffect({
-    required final Vector2 startPosition,
-    required final Vector2 endPosition,
+    required Vector2 startPosition,
+    required Vector2 endPosition,
   }) : _startPosition = startPosition,
        _endPosition = endPosition,
        super(
-         renderer: (final canvas, final progress) {
+         renderer: (canvas, progress) {
            final length = lerpDouble(
              _minLength,
              _maxLength,

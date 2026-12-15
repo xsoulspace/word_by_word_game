@@ -8,7 +8,7 @@ export 'analytics/analytics.dart';
 export 'online_status_service.dart';
 
 class ServicesCollection {
-  ServicesCollection(final BuildContext context)
+  ServicesCollection(BuildContext context)
     : gameRepository = context.read(),
       localDataService = context.read(),
       userWordsRepository = context.read(),

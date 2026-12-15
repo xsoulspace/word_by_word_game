@@ -763,7 +763,7 @@ return $default(_that.id,_that.currentWord,_that.words,_that.latestWord,_that.ph
 
 
 class _LevelBlocState implements LevelBlocState {
-  const _LevelBlocState({this.id = CanvasDataModelId.empty, this.currentWord = const CurrentWordModel(), final  Map<FullWordString, PlayerProfileModelId> words = const {}, this.latestWord = '', this.phaseType = GamePhaseType.entryWord, this.energyMultiplier = EnergyMultiplierType.m1, this.wordWarning = WordWarning.none, this.featuresSettings = LevelFeaturesSettingsModel.allDisabled, this.wordsLanguage = defaultLanguage}): _words = words;
+  const _LevelBlocState({this.id = CanvasDataModelId.empty, this.currentWord = const CurrentWordModel(),  Map<FullWordString, PlayerProfileModelId> words = const {}, this.latestWord = '', this.phaseType = GamePhaseType.entryWord, this.energyMultiplier = EnergyMultiplierType.m1, this.wordWarning = WordWarning.none, this.featuresSettings = LevelFeaturesSettingsModel.allDisabled, this.wordsLanguage = defaultLanguage}): _words = words;
   
 
 @override@JsonKey() final  CanvasDataModelId id;

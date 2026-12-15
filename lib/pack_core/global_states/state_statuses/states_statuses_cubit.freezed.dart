@@ -214,7 +214,7 @@ return $default(_that.loadedLevelParts,_that.levelStateStatus);case _:
 
 
 class _StatesStatusesCubitState implements StatesStatusesCubitState {
-  const _StatesStatusesCubitState({final  Set<LevelPartName> loadedLevelParts = const {}, this.levelStateStatus = LevelStateStatus.loading}): _loadedLevelParts = loadedLevelParts;
+  const _StatesStatusesCubitState({ Set<LevelPartName> loadedLevelParts = const {}, this.levelStateStatus = LevelStateStatus.loading}): _loadedLevelParts = loadedLevelParts;
   
 
 /// global statuses

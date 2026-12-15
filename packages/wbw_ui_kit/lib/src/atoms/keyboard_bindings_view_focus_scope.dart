@@ -38,11 +38,11 @@ class KeyboardBindingsViewFocusScope extends StatelessWidget {
   final Widget child;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final bindings = context.watch<KeyboardBindingsNotifier>();
     return FocusScope(
       autofocus: true,
-      onKeyEvent: (final node, final event) {
+      onKeyEvent: (node, event) {
         if (event is! KeyDownEvent) return KeyEventResult.ignored;
 
         final direction = _getDirectionFromKey(event.logicalKey, bindings);
@@ -62,8 +62,8 @@ class KeyboardBindingsViewFocusScope extends StatelessWidget {
   /// Returns the corresponding [TraversalDirection] if a valid key is pressed,
   /// or null if no matching key is found.
   TraversalDirection? _getDirectionFromKey(
-    final LogicalKeyboardKey key,
-    final KeyboardBindingsNotifier bindings,
+    LogicalKeyboardKey key,
+    KeyboardBindingsNotifier bindings,
   ) {
     if (bindings.getBindings(KeyboardBindingsType.mainMenuUp).contains(key)) {
       return TraversalDirection.up;

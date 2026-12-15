@@ -48,8 +48,8 @@ class EditorRendererGame extends FlameGame
         // replace to MouseMovementDetector (?)
         MouseMovementDetector {
   EditorRendererGame.use({
-    required final Locator read,
-    required final material.ThemeData theme,
+    required Locator read,
+    required material.ThemeData theme,
     this.config = const GameRendererConfig(),
   }) : diDto = GameRendererDiDto.use(read: read, theme: theme);
   final GameRendererConfig config;
@@ -101,7 +101,7 @@ class EditorRendererGame extends FlameGame
   }
 
   Future<void> _handleMapEditorBlocStateChanges(
-    final MapEditorBlocState state,
+    MapEditorBlocState state,
   ) async {}
 
   @override

@@ -7,12 +7,12 @@ class GuiOverlay extends StatelessWidget {
   const GuiOverlay({super.key});
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final isLoaded = context.select<StatesStatusesCubit, bool>(
-      (final bloc) => bloc.state.levelStateStatus != LevelStateStatus.loading,
+      (bloc) => bloc.state.levelStateStatus != LevelStateStatus.loading,
     );
     final currentLevelId = context.select<GlobalGameBloc, CanvasDataModelId>(
-      (final bloc) => bloc.state.currentLevelId,
+      (bloc) => bloc.state.currentLevelId,
     );
     return Stack(
       fit: StackFit.expand,
@@ -36,7 +36,7 @@ class GuiOverlay extends StatelessWidget {
           left: 0,
           right: 0,
           child: Builder(
-            builder: (final context) {
+            builder: (context) {
               final bottomDialog = isLoaded && currentLevelId.isNotEmpty
                   ? const GameBottomBar()
                   : const SizedBox();
@@ -66,9 +66,9 @@ class _Statistics extends StatelessWidget {
   const _Statistics();
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final isAllowedToBeVisible = context.select<StatesStatusesCubit, bool>(
-      (final cubit) => cubit.state.levelStateStatus == LevelStateStatus.playing,
+      (cubit) => cubit.state.levelStateStatus == LevelStateStatus.playing,
     );
     if (!isAllowedToBeVisible) {
       return const SizedBox.shrink();
@@ -88,9 +88,9 @@ class UiPhaseText extends StatelessWidget {
   const UiPhaseText({super.key});
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final phaseType = context.select<LevelBloc, GamePhaseType>(
-      (final s) => s.state.phaseType,
+      (s) => s.state.phaseType,
     );
     return Text(
       // TODO(arenukvern): l10n

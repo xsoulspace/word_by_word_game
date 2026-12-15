@@ -91,7 +91,7 @@ class UiBodyBuilder extends StatelessWidget {
   final Widget? bottom;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final top = this.top;
     final bottom = this.bottom;
     final Widget child;

@@ -6,13 +6,13 @@ part 'player_profile_creator.freezed.dart';
 @freezed
 abstract class PlayerProfileCreatorState with _$PlayerProfileCreatorState {
   const factory PlayerProfileCreatorState({
-    @Default('') final String nameErrorMessage,
-    @Default(Colors.teal) final Color color,
+    @Default('') String nameErrorMessage,
+    @Default(Colors.teal) Color color,
   }) = _PlayerProfileCreatorState;
 }
 
 class PlayerProfileCreatorNotifierDto {
-  PlayerProfileCreatorNotifierDto(final BuildContext context)
+  PlayerProfileCreatorNotifierDto(BuildContext context)
     : dictionariesRespository = context.read();
   final WordsRespository dictionariesRespository;
 }
@@ -34,19 +34,19 @@ enum PlayerProfileCreatorError {
     },
   };
 
-  String getLocalized(final Locale locale) =>
+  String getLocalized(Locale locale) =>
       LocalizedMap(locales[this]!).getValue(locale);
 }
 
 class PlayerProfileCreatorNotifier
     extends ValueNotifier<PlayerProfileCreatorState> {
-  PlayerProfileCreatorNotifier(final BuildContext context)
+  PlayerProfileCreatorNotifier(BuildContext context)
     : _dto = PlayerProfileCreatorNotifierDto(context),
       super(const PlayerProfileCreatorState());
   final PlayerProfileCreatorNotifierDto _dto;
   final nameController = TextEditingController();
   Color get color => value.color;
-  set color(final Color newColor) => value = value.copyWith(color: newColor);
+  set color(Color newColor) => value = value.copyWith(color: newColor);
 
   Future<PlayerProfileCreatorError?> _validateName() async {
     final name = nameController.text;
@@ -59,7 +59,7 @@ class PlayerProfileCreatorNotifier
   }
 
   Future<PlayerProfileModel?> onCreateProfile({
-    required final Locale locale,
+    required Locale locale,
   }) async {
     final errorMessage = await _validateName();
     if (errorMessage != null) {

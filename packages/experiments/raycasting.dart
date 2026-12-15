@@ -11,7 +11,7 @@ import 'package:flame_forge2d/flame_forge2d.dart';
 import 'package:flutter/material.dart' hide Image;
 
 ///https://github.com/flame-engine/flame/blob/main/examples/lib/stories/collision_detection/raycast_example.dart
-void main(final List<String> args) {
+void main(List<String> args) {
   runApp(GameWidget(game: RaycastExample()));
 }
 
@@ -63,7 +63,7 @@ class RaycastExample extends Forge2DGame with MouseMovementDetector {
   }
 
   @override
-  void onMouseMove(final PointerHoverInfo info) {
+  void onMouseMove(PointerHoverInfo info) {
     final rayStart = screenToWorld(
       Vector2(camera.viewport.size.x / 4, camera.viewport.size.y / 2),
     );
@@ -78,7 +78,7 @@ class RaycastExample extends Forge2DGame with MouseMovementDetector {
     super.onMouseMove(info);
   }
 
-  void fireBlueRay(final Vector2 rayStart, final Vector2 rayTarget) {
+  void fireBlueRay(Vector2 rayStart, Vector2 rayTarget) {
     bluePoints
       ..clear()
       ..add(rayStart);
@@ -94,7 +94,7 @@ class RaycastExample extends Forge2DGame with MouseMovementDetector {
     farthestBox = farthestCallback.box;
   }
 
-  void fireRedRay(final Vector2 rayStart, final Vector2 rayTarget) {
+  void fireRedRay(Vector2 rayStart, Vector2 rayTarget) {
     redPoints
       ..clear()
       ..add(rayStart);
@@ -111,9 +111,9 @@ class RaycastExample extends Forge2DGame with MouseMovementDetector {
   }
 
   @override
-  void update(final double dt) {
+  void update(double dt) {
     super.update(dt);
-    children.whereType<Box>().forEach((final component) {
+    children.whereType<Box>().forEach((component) {
       if ((component == nearestBox) && (component == farthestBox)) {
         component.paint.color = Colors.yellow;
       } else if (component == nearestBox) {
@@ -135,17 +135,17 @@ class LineComponent extends Component {
   final Path path = Path();
 
   @override
-  void update(final double dt) {
+  void update(double dt) {
     path
       ..reset()
       ..addPolygon(
-        points.map((final p) => p.toOffset()).toList(growable: false),
+        points.map((p) => p.toOffset()).toList(growable: false),
         false,
       );
   }
 
   @override
-  void render(final Canvas canvas) {
+  void render(Canvas canvas) {
     for (var i = 0; i < points.length - 1; ++i) {
       canvas.drawLine(points[i].toOffset(), points[i + 1].toOffset(), paint);
     }
@@ -173,10 +173,10 @@ class NearestBoxRayCastCallback extends RayCastCallback {
 
   @override
   double reportFixture(
-    final Fixture fixture,
-    final Vector2 point,
-    final Vector2 normal,
-    final double fraction,
+    Fixture fixture,
+    Vector2 point,
+    Vector2 normal,
+    double fraction,
   ) {
     nearestPoint = point.clone();
     normalAtInter = normal.clone();
@@ -197,10 +197,10 @@ class FarthestBoxRayCastCallback extends RayCastCallback {
 
   @override
   double reportFixture(
-    final Fixture fixture,
-    final Vector2 point,
-    final Vector2 normal,
-    final double fraction,
+    Fixture fixture,
+    Vector2 point,
+    Vector2 normal,
+    double fraction,
   ) {
     // Value of fraction is directly proportional to
     // the distance of fixture from ray start point.
@@ -218,8 +218,8 @@ class FarthestBoxRayCastCallback extends RayCastCallback {
 }
 
 List<Wall> createBoundaries(
-  final Forge2DGame game, {
-  final double? strokeWidth,
+  Forge2DGame game, {
+  double? strokeWidth,
 }) {
   final visibleRect = game.camera.visibleWorldRect;
   final topLeft = visibleRect.topLeft.toVector2();
@@ -236,7 +236,7 @@ List<Wall> createBoundaries(
 }
 
 class Wall extends BodyComponent {
-  Wall(this.start, this.end, {final double? strokeWidth})
+  Wall(this.start, this.end, {double? strokeWidth})
     : strokeWidth = strokeWidth ?? 1;
   final Vector2 start;
   final Vector2 end;

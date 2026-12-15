@@ -1,7 +1,7 @@
 part of 'level_start_dialog.dart';
 
 class _LevelStartDialogUiStateDiDto {
-  _LevelStartDialogUiStateDiDto.use(final Locator read)
+  _LevelStartDialogUiStateDiDto.use(Locator read)
     : globalGameBloc = read();
   final GlobalGameBloc globalGameBloc;
 }
@@ -10,7 +10,7 @@ enum LevelStartDialogView { choosePlayers, createPlayer }
 
 class LevelStartDialogUiState extends ValueNotifier<void> {
   LevelStartDialogUiState({
-    required final BuildContext context,
+    required BuildContext context,
     required this.uxState,
   }) : diDto = _LevelStartDialogUiStateDiDto.use(context.read),
        super(null);
@@ -35,7 +35,7 @@ class LevelStartDialogUiState extends ValueNotifier<void> {
     // unawaited(SoftKeyboard.open());
   }
 
-  void onPlayerCreated(final PlayerProfileModel profile) {
+  void onPlayerCreated(PlayerProfileModel profile) {
     onChoosePlayers();
     uxState.onPlayerProfileCreated(profile);
     // unawaited(SoftKeyboard.close());

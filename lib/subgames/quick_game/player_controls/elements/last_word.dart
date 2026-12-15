@@ -9,9 +9,9 @@ import 'package:word_by_word_game/pack_core/global_states/global_states.dart';
 class LastWordWidget extends StatelessWidget {
   const LastWordWidget({super.key});
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final latestWord = context.select<LevelBloc, String>(
-      (final state) => state.state.latestWord,
+      (state) => state.state.latestWord,
     );
     return LastWordText(latestWord: latestWord);
   }
@@ -30,7 +30,7 @@ class _LastWordTextState extends State<LastWordText> {
   late String _lastWord = widget.latestWord;
 
   @override
-  void didUpdateWidget(covariant final LastWordText oldWidget) {
+  void didUpdateWidget(covariant LastWordText oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (_lastWord != widget.latestWord) {
       if (mounted) {
@@ -50,7 +50,7 @@ class _LastWordTextState extends State<LastWordText> {
   }
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     const radius = Radius.elliptical(UiSpace.medium, UiSpace.medium);
     final theme = Theme.of(context);
     final textStyle = theme.textTheme.labelMedium;
@@ -89,7 +89,7 @@ class _LastWordTextState extends State<LastWordText> {
               borderRadius: const BorderRadius.all(radius),
             ),
             child: Text(_lastWord, style: textStyle)
-                .animate(onInit: (final controller) => _controller = controller)
+                .animate(onInit: (controller) => _controller = controller)
                 .slideY(begin: -0.1, end: 0)
                 .scale(begin: const Offset(1.1, 1.1)),
           ),

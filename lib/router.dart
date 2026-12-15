@@ -11,21 +11,21 @@ final router = GoRouter(
   redirect: _handleRootRedirect,
   routes: [
     ShellRoute(
-      builder: (final context, final state, final child) =>
+      builder: (context, state, child) =>
           DialogStack(child: child),
       routes: [
         AppRoute(
           ScreenPaths.root,
-          (final context, final state) => const PreloadingScreen(),
+          (context, state) => const PreloadingScreen(),
           routes: [
             GoRoute(
               path: ScreenPaths.playableLevel,
-              builder: (final context, final state) =>
+              builder: (context, state) =>
                   const WbwGameWidget(key: ValueKey('lvl')),
               routes: [
                 AppRoute(
                   'pause',
-                  (final context, final state) =>
+                  (context, state) =>
                       const PauseScreen(key: ValueKey(ScreenPaths.pause)),
                   isTransparent: true,
                   useFade: true,
@@ -40,8 +40,8 @@ final router = GoRouter(
 );
 
 String? _handleRootRedirect(
-  final BuildContext context,
-  final GoRouterState state,
+  BuildContext context,
+  GoRouterState state,
 ) {
   final appStatus = context.read<AppStatusNotifier>().value;
   final location = state.uri.toString();
@@ -57,15 +57,15 @@ String? _handleRootRedirect(
 /// Custom GoRoute sub-class to make the router declaration easier to read
 class AppRoute extends GoRoute {
   AppRoute(
-    final String path,
-    final Widget Function(BuildContext context, GoRouterState state) builder, {
-    final List<GoRoute> routes = const [],
-    final bool useFade = false,
-    final bool isTransparent = false,
+    String path,
+    Widget Function(BuildContext context, GoRouterState state) builder, {
+    List<GoRoute> routes = const [],
+    bool useFade = false,
+    bool isTransparent = false,
   }) : super(
          path: path,
          routes: routes,
-         pageBuilder: (final context, final state) {
+         pageBuilder: (context, state) {
            // final pageContent = Scaffold(
            //   body: builder(state),
            //   resizeToAvoidBottomInset: false,
@@ -79,10 +79,10 @@ class AppRoute extends GoRoute {
                barrierColor: Colors.transparent,
                transitionsBuilder:
                    (
-                     final context,
-                     final animation,
-                     final secondaryAnimation,
-                     final child,
+                     context,
+                     animation,
+                     secondaryAnimation,
+                     child,
                    ) => FadeTransition(opacity: animation, child: child),
              );
            }
@@ -96,10 +96,10 @@ class ScreenPaths {
   ScreenPaths._();
   static const root = '/';
   static const playableLevel = 'lvl/:levelId';
-  static String toPlayableLevel({required final CanvasDataModelId id}) =>
+  static String toPlayableLevel({required CanvasDataModelId id}) =>
       '/lvl/${id.value}';
   static const pause = 'lvl/:levelId/pause';
-  static String toPause({required final CanvasDataModelId id}) =>
+  static String toPause({required CanvasDataModelId id}) =>
       '/lvl/${id.value}/pause';
 
   static const routes = [root, playableLevel, pause];
@@ -109,7 +109,7 @@ class ScreenPaths {
 class AppPathsController {
   AppPathsController.of(this.context);
   final BuildContext context;
-  void toPlayableLevel({required final CanvasDataModelId id}) =>
+  void toPlayableLevel({required CanvasDataModelId id}) =>
       to(ScreenPaths.toPlayableLevel(id: id));
   void toLevels() {
     final gameBloc = context.read<GlobalGameBloc>();
@@ -117,7 +117,7 @@ class AppPathsController {
     to(ScreenPaths.toPause(id: currentLevelId));
   }
 
-  void toPauseOrRoot({required final GlobalGameBloc globalGameBloc}) {
+  void toPauseOrRoot({required GlobalGameBloc globalGameBloc}) {
     final levelId = globalGameBloc.state.currentLevelId;
     final isGameIsRunning = levelId.isNotEmpty;
     if (isGameIsRunning) {
@@ -127,9 +127,9 @@ class AppPathsController {
     }
   }
 
-  void to(final String path) => context.go(path);
+  void to(String path) => context.go(path);
 
-  void toPause({required final CanvasDataModelId id}) =>
+  void toPause({required CanvasDataModelId id}) =>
       to(ScreenPaths.toPause(id: id));
 }
 

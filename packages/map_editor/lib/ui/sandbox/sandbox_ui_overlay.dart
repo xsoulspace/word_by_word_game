@@ -10,13 +10,12 @@ import 'package:map_editor/ui/sandbox/tech_tree_dialog.dart';
 import 'package:map_editor/ui/sandbox/tileset_direction_generator.dart';
 import 'package:provider/provider.dart';
 import 'package:recase/recase.dart';
-import 'package:universal_io/io.dart' as io;
 import 'package:wbw_ui_kit/wbw_ui_kit.dart';
 
 class SandboxUiOverlay extends StatelessWidget {
   const SandboxUiOverlay({super.key});
   @override
-  Widget build(final BuildContext context) => Stack(
+  Widget build(BuildContext context) => Stack(
     fit: StackFit.passthrough,
     children: [
       Align(
@@ -43,7 +42,7 @@ class TileButtons extends StatelessWidget {
   const TileButtons({super.key});
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final drawerCubit = context.watch<EditorDrawerCubit>();
     final mapEditorBloc = context.watch<MapEditorCubit>();
     final tilesResources = drawerCubit.tilesPresetResources;
@@ -51,7 +50,7 @@ class TileButtons extends StatelessWidget {
 
     return UiScrollbarBuilder(
       thumbVisibility: true,
-      builder: (final context, final scrollController) => ListView(
+      builder: (context, scrollController) => ListView(
         controller: scrollController,
         primary: true,
         shrinkWrap: true,
@@ -65,7 +64,7 @@ class TileButtons extends StatelessWidget {
                 child: SwitchListTile(
                   contentPadding: EdgeInsets.zero,
                   value: mapEditorBloc.state.isEditing,
-                  onChanged: (final isEditing) async {
+                  onChanged: (isEditing) async {
                     await mapEditorBloc.onChangeIsEditing(isEditing);
                   },
                   title: const Text('Is Editing'),
@@ -78,12 +77,12 @@ class TileButtons extends StatelessWidget {
                   Flexible(
                     child: ValueListenableBuilder(
                       valueListenable: drawerCubit.levelsMapsNotifier,
-                      builder: (final context, final levels, final child) {
+                      builder: (context, levels, child) {
                         final name = drawerCubit.state.canvasData.name;
                         return MenuAnchor(
                           menuChildren: levels
                               .map(
-                                (final canvasData) => MenuItemButton(
+                                (canvasData) => MenuItemButton(
                                   child: Text(
                                     canvasData.name.getValue(context.read()),
                                   ),
@@ -94,9 +93,9 @@ class TileButtons extends StatelessWidget {
                               .toList(),
                           builder:
                               (
-                                final context,
-                                final controller,
-                                final child,
+                                context,
+                                controller,
+                                child,
                               ) => TextButton(
                                 onPressed: () {
                                   if (controller.isOpen) {
@@ -143,14 +142,14 @@ class TileButtons extends StatelessWidget {
               MenuAnchor(
                 menuChildren: drawerCubit.state.tilesetsConfigs
                     .map(
-                      (final tilesetConig) => MenuItemButton(
+                      (tilesetConig) => MenuItemButton(
                         child: Text(tilesetConig.type.name),
                         onPressed: () async =>
                             drawerCubit.changeTilesetType(tilesetConig.type),
                       ),
                     )
                     .toList(),
-                builder: (final context, final controller, final child) =>
+                builder: (context, controller, child) =>
                     TextButton(
                       onPressed: () {
                         if (controller.isOpen) {
@@ -179,11 +178,11 @@ class TileButtons extends StatelessWidget {
             ),
             children: [
               ...tilesResources.tiles.values.toList().reversed.map(
-                (final e) => TileSpriteButton(tileResource: e),
+                (e) => TileSpriteButton(tileResource: e),
               ),
               ...tilesResources.objects.values
                   .where(
-                    (final e) => switch (e.tile.category) {
+                    (e) => switch (e.tile.category) {
                       DataCategoryType.plants ||
                       DataCategoryType.buildings => true,
                       _ => false,
@@ -191,7 +190,7 @@ class TileButtons extends StatelessWidget {
                   )
                   .toList()
                   .reversed
-                  .map((final e) => TileSpriteButton(tileResource: e)),
+                  .map((e) => TileSpriteButton(tileResource: e)),
             ],
           ),
           ConstrainedBox(
@@ -208,7 +207,7 @@ class TileButtons extends StatelessWidget {
                   constraints: const BoxConstraints(maxWidth: 150),
                   child: CheckboxListTile(
                     value: drawerCubit.state.isDeleteSelection,
-                    onChanged: (final isDeleteSelection) {
+                    onChanged: (isDeleteSelection) {
                       drawerCubit.onChangeIsDeleteSelection(
                         isDeleteSelection ?? false,
                       );
@@ -257,23 +256,23 @@ class TileButtons extends StatelessWidget {
                   consts.images!.prefix = '';
                   for (final presetTile in tiles) {
                     final tile = presetTile.tile;
-                    Future<void> saveFile(final String tileName) async {
+                    Future<void> saveFile(String tileName) async {
                       final filename = '${tile.path}${tileName.snakeCase}';
                       if (consts.images!.containsKey(filename)) {
                         final image = await consts.images!.load(filename);
-                        final path = await FilePicker.platform.saveFile(
-                          fileName: '$filename.png',
-                          type: FileType.custom,
-                          allowedExtensions: ['.png'],
-                        );
-                        if (path == null) {
-                          consts.images!.prefix = oldPrefix;
-                          return;
-                        }
                         final bytes = (await image.toByteData(
                           format: ImageByteFormat.png,
                         ))!.buffer.asUint8List();
-                        await io.File(path).writeAsBytes(bytes);
+                        final savedPath = await FilePicker.saveFile(
+                          fileName: '$filename.png',
+                          bytes: bytes,
+                          type: FileType.custom,
+                          allowedExtensions: ['png'],
+                        );
+                        if (savedPath == null) {
+                          consts.images!.prefix = oldPrefix;
+                          return;
+                        }
                       }
                     }
 
@@ -323,7 +322,7 @@ class TileSpriteButton extends StatelessWidget {
   final PresetTileResource tileResource;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final drawerCubit = context.watch<EditorDrawerCubit>();

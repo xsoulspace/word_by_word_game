@@ -30,7 +30,7 @@ class _TechnologyTile extends StatelessWidget {
   final TechnologyProgressModel? progress;
   final UiLanguage language;
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final mechanics = context.read<MechanicsCollection>();
     final unlockCondition = progress?.unlockCondition;
     final wordsProgress = unlockCondition?.languageWords[language];
@@ -51,7 +51,7 @@ class _TechnologyTile extends StatelessWidget {
     void onTechnologyPressed() =>
         onHover((technology: value, uiWord: null, languageWord: null));
     return FocusableActionDetector(
-      onShowHoverHighlight: (final isHovered) {
+      onShowHoverHighlight: (isHovered) {
         if (!isHovered) return;
         onTechnologyPressed();
       },
@@ -77,7 +77,7 @@ class _TechnologyTile extends StatelessWidget {
                   UiBaseButton(
                     onPressed: onTechnologyPressed,
                     builder:
-                        (final context, final focused, final onlyFocused) =>
+                        (context, focused, onlyFocused) =>
                             Icon(Icons.info_outline, color: textColor),
                   ),
                   if (kDebugMode)
@@ -121,14 +121,14 @@ class _TechnologyTile extends StatelessWidget {
             height: 48,
             child: ListView(
               scrollDirection: Axis.horizontal,
-              children: allWords.mapIndexed((final index, final word) {
+              children: allWords.mapIndexed((index, word) {
                 void onWordPressed() => onHover((
                   technology: value,
                   uiWord: allUiWords[index],
                   languageWord: word,
                 ));
                 return FocusableActionDetector(
-                  onShowHoverHighlight: (final isHovered) {
+                  onShowHoverHighlight: (isHovered) {
                     if (!isHovered) return;
                     onWordPressed();
                   },
@@ -177,7 +177,7 @@ class _TechnologyPanelViewState extends State<_TechnologyPanelView> {
 
   late final _wbwDictionary = context.read<WbwDictionary>();
   late final _appSettingsNotifier = context.read<AppSettingsResource>();
-  Future<void> _updateWordMeaning(final TechnologyWordInfoTuple word) async {
+  Future<void> _updateWordMeaning(TechnologyWordInfoTuple word) async {
     final uiWord = word.uiWord;
     final languageWord = word.languageWord;
     if (languageWord == null) return;
@@ -206,7 +206,7 @@ class _TechnologyPanelViewState extends State<_TechnologyPanelView> {
   }
 
   @override
-  void didUpdateWidget(covariant final _TechnologyPanelView oldWidget) {
+  void didUpdateWidget(covariant _TechnologyPanelView oldWidget) {
     super.didUpdateWidget(oldWidget);
     final technologyWord = widget.technologyWord;
     final newWord = technologyWord?.languageWord;
@@ -216,7 +216,7 @@ class _TechnologyPanelViewState extends State<_TechnologyPanelView> {
   }
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final technology = widget.technologyWord?.technology;
     final locale = useLocale(context);
     return Card.filled(

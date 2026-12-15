@@ -6,11 +6,11 @@ import 'package:word_by_word_game/subgames/quick_game/overlays/gui_widgets/gui_w
 import 'package:word_by_word_game/subgames/subgames.dart';
 
 class UiPlayersStateDiDto {
-  UiPlayersStateDiDto.use(final Locator read) : levelPlayersBloc = read();
+  UiPlayersStateDiDto.use(Locator read) : levelPlayersBloc = read();
   final LevelPlayersBloc levelPlayersBloc;
 }
 
-UiPlayersState useUiPlayersState({required final Locator read}) => use(
+UiPlayersState useUiPlayersState({required Locator read}) => use(
   LifeHook(
     debugLabel: 'UiPlayersState',
     state: UiPlayersState(diDto: UiPlayersStateDiDto.use(read)),
@@ -32,19 +32,19 @@ class UiPlayersState extends LifeState {
     super.initState();
   }
 
-  void _onLevelPlayersBlocChange(final LevelPlayersBlocState state) {
+  void _onLevelPlayersBlocChange(LevelPlayersBlocState state) {
     if (state.isEmpty) {
       players.clear();
       setState();
     } else {
       final newPlayers = state.players;
       final isPlayersListEquals = DeepCollectionEquality.unordered(
-        EqualityBy<PlayerProfileModel, String>((final e) => e.id),
+        EqualityBy<PlayerProfileModel, String>((e) => e.id),
       ).equals(newPlayers, players);
       if (isPlayersListEquals) {
         // accurately update all players
         final updatedPlayers = [...players];
-        final playersIndexedMap = newPlayers.toIndexedMap((final e) => e.id);
+        final playersIndexedMap = newPlayers.toIndexedMap((e) => e.id);
 
         for (var i = 0; i < players.length; i++) {
           final oldPlayer = players[i];
@@ -54,7 +54,7 @@ class UiPlayersState extends LifeState {
         }
         final isPlayersListSame = DeepCollectionEquality(
           EqualityBy<PlayerProfileModel, double>(
-            (final e) => e.highscore.score.value,
+            (e) => e.highscore.score.value,
           ),
         ).equals(updatedPlayers, players);
         if (!isPlayersListSame) {
@@ -85,7 +85,7 @@ class UIPlayersSideBar extends HookWidget {
   const UIPlayersSideBar({super.key});
   static const maxWidth = 220.0;
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final state = useUiPlayersState(read: context.read);
     final size = MediaQuery.of(context).size;
 
@@ -100,7 +100,7 @@ class UIPlayersSideBar extends HookWidget {
       ),
       child: ListView.separated(
         shrinkWrap: true,
-        itemBuilder: (final context, final index) {
+        itemBuilder: (context, index) {
           final player = players[index];
           return UiPlayerAndScoreTile(
             player: player,
@@ -108,7 +108,7 @@ class UIPlayersSideBar extends HookWidget {
             key: ValueKey(player.id),
           );
         },
-        separatorBuilder: (final context, final index) =>
+        separatorBuilder: (context, index) =>
             const SizedBox(height: 3),
         itemCount: players.length,
         padding: EdgeInsets.zero,
@@ -127,7 +127,7 @@ class UiPlayerAndScoreTile extends StatelessWidget {
   final bool isCurrent;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     // final surfaceColorScheme = theme.extension<SurfaceColorScheme>()!;
@@ -212,7 +212,7 @@ class _UiAvatarBookmarkState extends State<UiAvatarBookmark>
   late int _score = widget.player.highscore.score.value ~/ kScoreFactor;
 
   @override
-  void didUpdateWidget(covariant final UiAvatarBookmark oldWidget) {
+  void didUpdateWidget(covariant UiAvatarBookmark oldWidget) {
     super.didUpdateWidget(oldWidget);
     final newScore = widget.player.highscore.score.value ~/ kScoreFactor;
     if (newScore != _score) {
@@ -231,7 +231,7 @@ class _UiAvatarBookmarkState extends State<UiAvatarBookmark>
   }
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     const radius = Radius.elliptical(UiSpace.medium, UiSpace.medium);
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
@@ -264,7 +264,7 @@ class _UiAvatarBookmarkState extends State<UiAvatarBookmark>
           ),
           Animate(
             autoPlay: false,
-            onInit: (final controller) =>
+            onInit: (controller) =>
                 _decreaseScoreAnimationController = controller,
             effects: [ShakeEffect(duration: 1.seconds, hz: 10)],
             child:
@@ -279,7 +279,7 @@ class _UiAvatarBookmarkState extends State<UiAvatarBookmark>
                     .animate(
                       key: ValueKey(_score),
                       autoPlay: true,
-                      onInit: (final controller) =>
+                      onInit: (controller) =>
                           _appearanceScoreAnimationController = controller,
                     )
                     .fadeIn()

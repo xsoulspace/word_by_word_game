@@ -5,7 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:wbw_core/wbw_core.dart';
 
 Future<PrefsDb> _buildFilePrefsDb({
-  final bool migrateFromAlternative = false,
+  bool migrateFromAlternative = false,
 }) async {
   final directory = await Directory.systemTemp.createTemp(
     'wbw_core_file_db_test',

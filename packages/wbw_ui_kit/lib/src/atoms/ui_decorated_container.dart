@@ -47,7 +47,7 @@ class UiDecoratedContainer extends StatelessWidget {
   final EdgeInsetsGeometry padding;
 
   @override
-  Widget build(final BuildContext context) => Stack(
+  Widget build(BuildContext context) => Stack(
     children: [
       const Positioned(top: 4, left: 0, right: 0, child: _HorizontalLine()),
       const Positioned(bottom: 4, left: 0, right: 0, child: _HorizontalLine()),
@@ -63,7 +63,7 @@ class _HorizontalLine extends StatelessWidget {
   const _HorizontalLine();
 
   @override
-  Widget build(final BuildContext context) => const Row(
+  Widget build(BuildContext context) => const Row(
     children: [
       Gap(8),
       UiTriangle(color: UiColors.mediumLight),
@@ -81,6 +81,6 @@ class _VerticalLine extends StatelessWidget {
   const _VerticalLine();
 
   @override
-  Widget build(final BuildContext context) =>
+  Widget build(BuildContext context) =>
       const Column(children: [Expanded(child: UiVerticalDivider())]);
 }

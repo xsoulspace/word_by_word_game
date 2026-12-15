@@ -19,10 +19,10 @@ const int _migrationStateVersion = 1;
 /// {@endtemplate}
 class PrefsDb implements xs_foundation.LocalDbI {
   PrefsDb({
-    final String? backend,
-    final bool? migrateFromAlternative,
-    final String? fileDirectory,
-    final String? fileNamespace,
+    String? backend,
+    bool? migrateFromAlternative,
+    String? fileDirectory,
+    String? fileNamespace,
   }) : _backendMode = backend ?? _backendModeEnv,
        _migrateFromAlternative = migrateFromAlternative ?? _migrationEnabledEnv,
        _fileDirectory = fileDirectory,
@@ -75,7 +75,7 @@ class PrefsDb implements xs_foundation.LocalDbI {
   }
 
   Future<_StorageBackend> _initializeBackend(
-    final _StorageBackendKind requested,
+    _StorageBackendKind requested,
   ) async {
     var backendKind = requested;
     if (backendKind == _StorageBackendKind.file && kIsWeb) {
@@ -138,7 +138,7 @@ class PrefsDb implements xs_foundation.LocalDbI {
   }
 
   Future<_StorageBackend?> _initMigrationSource(
-    final _StorageBackendKind kind,
+    _StorageBackendKind kind,
   ) async {
     if (kind == _StorageBackendKind.file && kIsWeb) return null;
 
@@ -151,7 +151,7 @@ class PrefsDb implements xs_foundation.LocalDbI {
     }
   }
 
-  Future<_StorageBackend> _buildBackend(final _StorageBackendKind kind) async {
+  Future<_StorageBackend> _buildBackend(_StorageBackendKind kind) async {
     switch (kind) {
       case _StorageBackendKind.file:
         return _FileStorageBackend(
@@ -171,9 +171,9 @@ class PrefsDb implements xs_foundation.LocalDbI {
   }
 
   Future<void> _copyKnownKey({
-    required final _StorageBackend source,
-    required final _StorageBackend target,
-    required final _MigrationSpec spec,
+    required _StorageBackend source,
+    required _StorageBackend target,
+    required _MigrationSpec spec,
   }) async {
     switch (spec.valueKind) {
       case _LegacyValueKind.bool:
@@ -196,7 +196,7 @@ class PrefsDb implements xs_foundation.LocalDbI {
           key: spec.key,
           value: await source
               .getStringsIterable(key: spec.key)
-              .then((final iterable) => List<String>.from(iterable)),
+              .then((iterable) => List<String>.from(iterable)),
         );
       case _LegacyValueKind.map:
         await target.setMap(
@@ -209,7 +209,7 @@ class PrefsDb implements xs_foundation.LocalDbI {
           value: await source
               .getMapIterable(key: spec.key)
               .then(
-                (final iterable) => List<Map<String, dynamic>>.from(iterable),
+                (iterable) => List<Map<String, dynamic>>.from(iterable),
               ),
         );
     }
@@ -227,94 +227,94 @@ class PrefsDb implements xs_foundation.LocalDbI {
   Future<void> clear() => _engine.clear();
 
   @override
-  Future<void> clearKey({required final String key}) =>
+  Future<void> clearKey({required String key}) =>
       _engine.clearKey(key: key);
 
   @override
-  Future<Map<String, dynamic>> getMap(final String key) => _engine.getMap(key);
+  Future<Map<String, dynamic>> getMap(String key) => _engine.getMap(key);
 
   @override
   Future<void> setMap({
-    required final String key,
-    required final Map<String, dynamic> value,
+    required String key,
+    required Map<String, dynamic> value,
   }) => _engine.setMap(key: key, value: value);
 
   @override
   Future<String> getString({
-    required final String key,
-    final String defaultValue = '',
+    required String key,
+    String defaultValue = '',
   }) => _engine.getString(key: key, defaultValue: defaultValue);
 
   @override
   Future<void> setString({
-    required final String key,
-    required final String value,
+    required String key,
+    required String value,
   }) => _engine.setString(key: key, value: value);
 
   @override
   Future<bool> getBool({
-    required final String key,
-    final bool defaultValue = false,
+    required String key,
+    bool defaultValue = false,
   }) => _engine.getBool(key: key, defaultValue: defaultValue);
 
   @override
   Future<void> setBool({
-    required final String key,
-    required final bool value,
+    required String key,
+    required bool value,
   }) => _engine.setBool(key: key, value: value);
 
   @override
-  Future<int> getInt({required final String key, final int defaultValue = 0}) =>
+  Future<int> getInt({required String key, int defaultValue = 0}) =>
       _engine.getInt(key: key, defaultValue: defaultValue);
 
   @override
-  Future<void> setInt({required final String key, final int value = 0}) =>
+  Future<void> setInt({required String key, int value = 0}) =>
       _engine.setInt(key: key, value: value);
 
   @override
   Future<Iterable<Map<String, dynamic>>> getMapIterable({
-    required final String key,
-    final List<Map<String, dynamic>> defaultValue = const [],
+    required String key,
+    List<Map<String, dynamic>> defaultValue = const [],
   }) => _engine.getMapIterable(key: key, defaultValue: defaultValue);
 
   @override
   Future<void> setMapList({
-    required final String key,
-    required final List<Map<String, dynamic>> value,
+    required String key,
+    required List<Map<String, dynamic>> value,
   }) => _engine.setMapList(key: key, value: value);
 
   @override
   Future<Iterable<String>> getStringsIterable({
-    required final String key,
-    final List<String> defaultValue = const [],
+    required String key,
+    List<String> defaultValue = const [],
   }) => _engine.getStringsIterable(key: key, defaultValue: defaultValue);
 
   @override
   Future<void> setStringList({
-    required final String key,
-    required final List<String> value,
+    required String key,
+    required List<String> value,
   }) => _engine.setStringList(key: key, value: value);
 
   @override
   Future<T> getItem<T>({
-    required final String key,
-    required final T? Function(Map<String, dynamic>) fromJson,
-    required final T defaultValue,
+    required String key,
+    required T? Function(Map<String, dynamic>) fromJson,
+    required T defaultValue,
   }) =>
       _engine.getItem(key: key, fromJson: fromJson, defaultValue: defaultValue);
 
   @override
   Future<void> setItem<T>({
-    required final String key,
-    required final T value,
-    required final Map<String, dynamic> Function(T) toJson,
+    required String key,
+    required T value,
+    required Map<String, dynamic> Function(T) toJson,
   }) => _engine.setItem(key: key, value: value, toJson: toJson);
 
   @override
   Future<Iterable<T>> getItemsIterable<T>({
-    required final String key,
-    required final T Function(Map<String, dynamic>) fromJson,
-    final List<T> defaultValue = const [],
+    required String key,
+    required T Function(Map<String, dynamic>) fromJson,
+    List<T> defaultValue = const [],
   }) => _engine.getItemsIterable(
     key: key,
     fromJson: fromJson,
@@ -323,9 +323,9 @@ class PrefsDb implements xs_foundation.LocalDbI {
 
   @override
   Future<void> setItemsList<T>({
-    required final String key,
-    required final List<T> value,
-    required final Map<String, dynamic> Function(T) toJson,
+    required String key,
+    required List<T> value,
+    required Map<String, dynamic> Function(T) toJson,
   }) => _engine.setItemsList(key: key, value: value, toJson: toJson);
 }
 
@@ -360,8 +360,8 @@ class _MigrationState {
   final _StorageBackendKind sourceBackend;
 
   bool matches(
-    final _StorageBackendKind active,
-    final _StorageBackendKind source,
+    _StorageBackendKind active,
+    _StorageBackendKind source,
   ) =>
       version == _migrationStateVersion &&
       activeBackend == active &&
@@ -373,7 +373,7 @@ class _MigrationState {
     'source': sourceBackend.name,
   });
 
-  static _MigrationState? fromString(final String raw) {
+  static _MigrationState? fromString(String raw) {
     if (raw.isEmpty) return null;
     try {
       final decoded = jsonDecode(raw) as Map<String, dynamic>;
@@ -395,7 +395,7 @@ class _MigrationState {
 }
 
 abstract interface class _StorageBackend implements xs_foundation.LocalDbI {
-  Future<bool> hasKey(final String key);
+  Future<bool> hasKey(String key);
   Future<void> clear();
   Future<void> clearKey({required String key});
 }
@@ -407,7 +407,7 @@ class _PrefsStorageBackend implements _StorageBackend {
   Future<void> init() => _prefs.init();
 
   @override
-  Future<bool> hasKey(final String key) async {
+  Future<bool> hasKey(String key) async {
     try {
       return _prefs.prefs.getKeys().contains(key);
     } catch (_) {
@@ -424,95 +424,95 @@ class _PrefsStorageBackend implements _StorageBackend {
   }
 
   @override
-  Future<void> clearKey({required final String key}) async {
+  Future<void> clearKey({required String key}) async {
     await _prefs.prefs.remove(key);
   }
 
   @override
-  Future<Map<String, dynamic>> getMap(final String key) => _prefs.getMap(key);
+  Future<Map<String, dynamic>> getMap(String key) => _prefs.getMap(key);
 
   @override
   Future<void> setMap({
-    required final String key,
-    required final Map<String, dynamic> value,
+    required String key,
+    required Map<String, dynamic> value,
   }) => _prefs.setMap(key: key, value: value);
 
   @override
   Future<String> getString({
-    required final String key,
-    final String defaultValue = '',
+    required String key,
+    String defaultValue = '',
   }) => _prefs.getString(key: key, defaultValue: defaultValue);
 
   @override
   Future<void> setString({
-    required final String key,
-    required final String value,
+    required String key,
+    required String value,
   }) => _prefs.setString(key: key, value: value);
 
   @override
   Future<bool> getBool({
-    required final String key,
-    final bool defaultValue = false,
+    required String key,
+    bool defaultValue = false,
   }) => _prefs.getBool(key: key, defaultValue: defaultValue);
 
   @override
   Future<void> setBool({
-    required final String key,
-    required final bool value,
+    required String key,
+    required bool value,
   }) => _prefs.setBool(key: key, value: value);
 
   @override
-  Future<int> getInt({required final String key, final int defaultValue = 0}) =>
+  Future<int> getInt({required String key, int defaultValue = 0}) =>
       _prefs.getInt(key: key, defaultValue: defaultValue);
 
   @override
-  Future<void> setInt({required final String key, final int value = 0}) =>
+  Future<void> setInt({required String key, int value = 0}) =>
       _prefs.setInt(key: key, value: value);
 
   @override
   Future<Iterable<Map<String, dynamic>>> getMapIterable({
-    required final String key,
-    final List<Map<String, dynamic>> defaultValue = const [],
+    required String key,
+    List<Map<String, dynamic>> defaultValue = const [],
   }) => _prefs.getMapIterable(key: key, defaultValue: defaultValue);
 
   @override
   Future<void> setMapList({
-    required final String key,
-    required final List<Map<String, dynamic>> value,
+    required String key,
+    required List<Map<String, dynamic>> value,
   }) => _prefs.setMapList(key: key, value: value);
 
   @override
   Future<Iterable<String>> getStringsIterable({
-    required final String key,
-    final List<String> defaultValue = const [],
+    required String key,
+    List<String> defaultValue = const [],
   }) => _prefs.getStringsIterable(key: key, defaultValue: defaultValue);
 
   @override
   Future<void> setStringList({
-    required final String key,
-    required final List<String> value,
+    required String key,
+    required List<String> value,
   }) => _prefs.setStringList(key: key, value: value);
 
   @override
   Future<T> getItem<T>({
-    required final String key,
-    required final T? Function(Map<String, dynamic>) fromJson,
-    required final T defaultValue,
+    required String key,
+    required T? Function(Map<String, dynamic>) fromJson,
+    required T defaultValue,
   }) =>
       _prefs.getItem(key: key, fromJson: fromJson, defaultValue: defaultValue);
 
   @override
   Future<void> setItem<T>({
-    required final String key,
-    required final T value,
-    required final Map<String, dynamic> Function(T) toJson,
+    required String key,
+    required T value,
+    required Map<String, dynamic> Function(T) toJson,
   }) => _prefs.setItem(key: key, value: value, toJson: toJson);
 
   @override
   Future<Iterable<T>> getItemsIterable<T>({
-    required final String key,
-    required final T Function(Map<String, dynamic>) fromJson,
-    final List<T> defaultValue = const [],
+    required String key,
+    required T Function(Map<String, dynamic>) fromJson,
+    List<T> defaultValue = const [],
   }) => _prefs.getItemsIterable(
     key: key,
     fromJson: fromJson,
@@ -521,16 +521,16 @@ class _PrefsStorageBackend implements _StorageBackend {
 
   @override
   Future<void> setItemsList<T>({
-    required final String key,
-    required final List<T> value,
-    required final Map<String, dynamic> Function(T) toJson,
+    required String key,
+    required List<T> value,
+    required Map<String, dynamic> Function(T) toJson,
   }) => _prefs.setItemsList(key: key, value: value, toJson: toJson);
 }
 
 class _FileStorageBackend implements _StorageBackend {
   _FileStorageBackend({
-    required final String namespace,
-    final String? forcedDirectoryPath,
+    required String namespace,
+    String? forcedDirectoryPath,
   }) : _namespace = namespace,
        _forcedDirectoryPath = forcedDirectoryPath;
 
@@ -579,9 +579,9 @@ class _FileStorageBackend implements _StorageBackend {
   }
 
   @override
-  Future<bool> hasKey(final String key) async {
+  Future<bool> hasKey(String key) async {
     for (final type in _FileValueType.values) {
-      if (await _fileFor(key, type).exists()) return true;
+      if (_fileFor(key, type).existsSync()) return true;
     }
     return false;
   }
@@ -591,26 +591,26 @@ class _FileStorageBackend implements _StorageBackend {
     await for (final entity in _baseDirectory.list(recursive: false)) {
       if (entity is File) {
         try {
-          await entity.delete();
+          entity.deleteSync();
         } catch (_) {}
       }
     }
   }
 
   @override
-  Future<void> clearKey({required final String key}) async {
+  Future<void> clearKey({required String key}) async {
     for (final type in _FileValueType.values) {
       final file = _fileFor(key, type);
-      if (await file.exists()) {
+      if (file.existsSync()) {
         try {
-          await file.delete();
+          file.deleteSync();
         } catch (_) {}
       }
     }
   }
 
   @override
-  Future<Map<String, dynamic>> getMap(final String key) async {
+  Future<Map<String, dynamic>> getMap(String key) async {
     final raw = await _readRawContent(key, _FileValueType.map);
     if (raw == null || raw.isEmpty) return <String, dynamic>{};
 
@@ -622,8 +622,8 @@ class _FileStorageBackend implements _StorageBackend {
 
   @override
   Future<void> setMap({
-    required final String key,
-    required final Map<String, dynamic> value,
+    required String key,
+    required Map<String, dynamic> value,
   }) => _writeRawContent(
     key: key,
     type: _FileValueType.map,
@@ -632,8 +632,8 @@ class _FileStorageBackend implements _StorageBackend {
 
   @override
   Future<String> getString({
-    required final String key,
-    final String defaultValue = '',
+    required String key,
+    String defaultValue = '',
   }) async {
     final raw = await _readRawContent(key, _FileValueType.string);
     return raw ?? defaultValue;
@@ -641,14 +641,14 @@ class _FileStorageBackend implements _StorageBackend {
 
   @override
   Future<void> setString({
-    required final String key,
-    required final String value,
+    required String key,
+    required String value,
   }) => _writeRawContent(key: key, type: _FileValueType.string, content: value);
 
   @override
   Future<bool> getBool({
-    required final String key,
-    final bool defaultValue = false,
+    required String key,
+    bool defaultValue = false,
   }) async {
     final raw = await _readRawContent(key, _FileValueType.boolean);
     if (raw == null) return defaultValue;
@@ -659,8 +659,8 @@ class _FileStorageBackend implements _StorageBackend {
 
   @override
   Future<void> setBool({
-    required final String key,
-    required final bool value,
+    required String key,
+    required bool value,
   }) => _writeRawContent(
     key: key,
     type: _FileValueType.boolean,
@@ -669,8 +669,8 @@ class _FileStorageBackend implements _StorageBackend {
 
   @override
   Future<int> getInt({
-    required final String key,
-    final int defaultValue = 0,
+    required String key,
+    int defaultValue = 0,
   }) async {
     final raw = await _readRawContent(key, _FileValueType.integer);
     if (raw == null) return defaultValue;
@@ -678,7 +678,7 @@ class _FileStorageBackend implements _StorageBackend {
   }
 
   @override
-  Future<void> setInt({required final String key, final int value = 0}) =>
+  Future<void> setInt({required String key, int value = 0}) =>
       _writeRawContent(
         key: key,
         type: _FileValueType.integer,
@@ -687,8 +687,8 @@ class _FileStorageBackend implements _StorageBackend {
 
   @override
   Future<Iterable<Map<String, dynamic>>> getMapIterable({
-    required final String key,
-    final List<Map<String, dynamic>> defaultValue = const [],
+    required String key,
+    List<Map<String, dynamic>> defaultValue = const [],
   }) async {
     final raw = await _readRawContent(key, _FileValueType.mapList);
     if (raw == null || raw.isEmpty) return defaultValue;
@@ -700,8 +700,8 @@ class _FileStorageBackend implements _StorageBackend {
 
   @override
   Future<void> setMapList({
-    required final String key,
-    required final List<Map<String, dynamic>> value,
+    required String key,
+    required List<Map<String, dynamic>> value,
   }) => _writeRawContent(
     key: key,
     type: _FileValueType.mapList,
@@ -710,8 +710,8 @@ class _FileStorageBackend implements _StorageBackend {
 
   @override
   Future<Iterable<String>> getStringsIterable({
-    required final String key,
-    final List<String> defaultValue = const [],
+    required String key,
+    List<String> defaultValue = const [],
   }) async {
     final raw = await _readRawContent(key, _FileValueType.stringList);
     if (raw == null || raw.isEmpty) return defaultValue;
@@ -723,8 +723,8 @@ class _FileStorageBackend implements _StorageBackend {
 
   @override
   Future<void> setStringList({
-    required final String key,
-    required final List<String> value,
+    required String key,
+    required List<String> value,
   }) => _writeRawContent(
     key: key,
     type: _FileValueType.stringList,
@@ -733,9 +733,9 @@ class _FileStorageBackend implements _StorageBackend {
 
   @override
   Future<T> getItem<T>({
-    required final String key,
-    required final T? Function(Map<String, dynamic>) fromJson,
-    required final T defaultValue,
+    required String key,
+    required T? Function(Map<String, dynamic>) fromJson,
+    required T defaultValue,
   }) async {
     final map = await getMap(key);
     if (map.isEmpty) return defaultValue;
@@ -744,16 +744,16 @@ class _FileStorageBackend implements _StorageBackend {
 
   @override
   Future<void> setItem<T>({
-    required final String key,
-    required final T value,
-    required final Map<String, dynamic> Function(T) toJson,
+    required String key,
+    required T value,
+    required Map<String, dynamic> Function(T) toJson,
   }) => setMap(key: key, value: toJson(value));
 
   @override
   Future<Iterable<T>> getItemsIterable<T>({
-    required final String key,
-    required final T Function(Map<String, dynamic>) fromJson,
-    final List<T> defaultValue = const [],
+    required String key,
+    required T Function(Map<String, dynamic>) fromJson,
+    List<T> defaultValue = const [],
   }) async {
     final values = await getMapIterable(key: key, defaultValue: const []);
     if (values.isEmpty) return defaultValue;
@@ -762,17 +762,17 @@ class _FileStorageBackend implements _StorageBackend {
 
   @override
   Future<void> setItemsList<T>({
-    required final String key,
-    required final List<T> value,
-    required final Map<String, dynamic> Function(T) toJson,
+    required String key,
+    required List<T> value,
+    required Map<String, dynamic> Function(T) toJson,
   }) => setMapList(key: key, value: value.map(toJson).toList());
 
   Future<String?> _readRawContent(
-    final String key,
-    final _FileValueType type,
+    String key,
+    _FileValueType type,
   ) async {
     final file = _fileFor(key, type);
-    if (!await file.exists()) return null;
+    if (!file.existsSync()) return null;
     try {
       return await file.readAsString();
     } catch (_) {
@@ -781,15 +781,15 @@ class _FileStorageBackend implements _StorageBackend {
   }
 
   Future<void> _writeRawContent({
-    required final String key,
-    required final _FileValueType type,
-    required final String content,
+    required String key,
+    required _FileValueType type,
+    required String content,
   }) async {
     final file = _fileFor(key, type);
     await file.writeAsString(content);
   }
 
-  File _fileFor(final String key, final _FileValueType type) {
+  File _fileFor(String key, _FileValueType type) {
     final normalized = base64UrlEncode(utf8.encode(key)).replaceAll('=', '');
     final fileName = '${normalized}_${type.name}.json';
     return File(p.join(_baseDirectory.path, fileName));

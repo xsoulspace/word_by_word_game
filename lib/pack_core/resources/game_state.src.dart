@@ -25,24 +25,24 @@ class GameStateResource extends ValueResource<GameStateData> {
   GameStateResource() : super(GameStateData.initial());
 
   /// Updates the game phase
-  void updatePhase(final GamePhase phase) {
+  void updatePhase(GamePhase phase) {
     value = value.copyWith(phase: phase);
   }
 
   /// Updates the current level
-  void updateLevel(final LevelModel level) {
+  void updateLevel(LevelModel level) {
     value = value.copyWith(currentLevel: level);
   }
 
   /// Updates game difficulty
-  void updateDifficulty(final GameDifficulty difficulty) {
+  void updateDifficulty(GameDifficulty difficulty) {
     value = value.copyWith(difficulty: difficulty);
   }
 
   /// Starts a new game with given settings
   void startNewGame({
-    required final GameDifficulty difficulty,
-    required final LevelModel level,
+    required GameDifficulty difficulty,
+    required LevelModel level,
   }) {
     value = GameStateData.newGame(difficulty: difficulty, level: level);
   }

@@ -8,10 +8,10 @@ class WbwDictionaryRemoteSource {
   const WbwDictionaryRemoteSource({required this.client});
   final AppServerpodClient client;
 
-  Future<String> getWordMeaning(final WordMeaningRequestTuple tuple) async =>
+  Future<String> getWordMeaning(WordMeaningRequestTuple tuple) async =>
       client.word.getWordMeaning(tuple.toWordRequest());
 
-  Future<bool> checkWord(final WordMeaningRequestTuple tuple) async =>
+  Future<bool> checkWord(WordMeaningRequestTuple tuple) async =>
       client.word.checkWord(tuple.toWordRequest());
 }
 

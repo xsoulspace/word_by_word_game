@@ -13,39 +13,39 @@ abstract class PlayerCharacterModel with _$PlayerCharacterModel {
   const factory PlayerCharacterModel({
     /// unique id which used to identify unqiue set of following params:
     /// [balloonPowers] [balloonParams] [color] [localizedName] etc
-    @Default(Gid.empty) final Gid id,
+    @Default(Gid.empty) Gid id,
 
     /// is assigning during game start to pick required tileId's
     /// reference from the canvasCubit
-    @Default(Gid.empty) final Gid gid,
-    @Default('') final String description,
-    @Default(0) final int color,
+    @Default(Gid.empty) Gid gid,
+    @Default('') String description,
+    @Default(0) int color,
     @JsonKey(
       fromJson: LocalizedMap.fromJson,
       toJson: LocalizedMap.toJsonValueMap,
     )
     @Default(LocalizedMap.empty)
-    final LocalizedMap localizedName,
-    @Default('') final String characterIcon,
-    @Default(SerializedVector2.zero) final SerializedVector2 distanceToOrigin,
+    LocalizedMap localizedName,
+    @Default('') String characterIcon,
+    @Default(SerializedVector2.zero) SerializedVector2 distanceToOrigin,
 
     /// use this vector, to restore object position
     /// after object was deleted. For example, if player had
     /// crashed, then we need to restore
     /// his position to the last checkpoint if it is exists.
     @Default(SerializedVector2.zero)
-    final SerializedVector2 checkpointDistanceToOrigin,
+    SerializedVector2 checkpointDistanceToOrigin,
     @Default(BalloonLiftPowersModel.initial)
-    final BalloonLiftPowersModel balloonPowers,
+    BalloonLiftPowersModel balloonPowers,
     @Default(BalloonLiftParamsModel.initial)
-    final BalloonLiftParamsModel balloonParams,
+    BalloonLiftParamsModel balloonParams,
 
     /// If is true, then it means that the balloon is on the ground and
     /// cannot be moved.
-    @Default(true) final bool isAnchored,
+    @Default(true) bool isAnchored,
   }) = _PlayerCharacterModel;
   const PlayerCharacterModel._();
-  factory PlayerCharacterModel.fromJson(final Map<String, dynamic> json) =>
+  factory PlayerCharacterModel.fromJson(Map<String, dynamic> json) =>
       _$PlayerCharacterModelFromJson(json);
   static const empty = PlayerCharacterModel();
   SerializedVector2 get restorationDistanceToOrigin =>
@@ -60,11 +60,11 @@ abstract class PlayerCharacterModel with _$PlayerCharacterModel {
 abstract class SerializedVector2 with _$SerializedVector2 {
   @JsonSerializable(explicitToJson: true)
   const factory SerializedVector2({
-    @Default(0) final double x,
-    @Default(0) final double y,
+    @Default(0) double x,
+    @Default(0) double y,
   }) = _SerializedVector2;
   const SerializedVector2._();
-  factory SerializedVector2.fromJson(final Map<String, dynamic> json) =>
+  factory SerializedVector2.fromJson(Map<String, dynamic> json) =>
       _$SerializedVector2FromJson(json);
   static const zero = SerializedVector2();
   bool get isZero => x == 0 && y == 0;

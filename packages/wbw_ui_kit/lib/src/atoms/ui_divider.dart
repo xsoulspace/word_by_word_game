@@ -81,7 +81,7 @@ class UiDivider extends StatelessWidget {
   final Size size;
 
   @override
-  Widget build(final BuildContext context) => horizontal
+  Widget build(BuildContext context) => horizontal
       ? UiHorizontalDivider(size: size)
       : UiVerticalDivider(size: size);
 }
@@ -123,7 +123,7 @@ class UiHorizontalDivider extends StatelessWidget {
   final Size size;
 
   @override
-  Widget build(final BuildContext context) =>
+  Widget build(BuildContext context) =>
       CustomPaint(painter: _HorizontalDividerPainter(), size: size);
 }
 
@@ -141,7 +141,7 @@ class _HorizontalDividerPainter extends CustomPainter {
   _HorizontalDividerPainter();
 
   @override
-  void paint(final Canvas canvas, final Size size) {
+  void paint(Canvas canvas, Size size) {
     final paint = Paint()
       ..color = UiColors.mediumLight.withValues(alpha: 0.5)
       ..strokeWidth = 1
@@ -177,7 +177,7 @@ class _HorizontalDividerPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant final CustomPainter oldDelegate) => false;
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
 /// A vertical divider with an optional triangle in the middle.
@@ -213,7 +213,7 @@ class UiVerticalDivider extends StatelessWidget {
   final Size size;
 
   @override
-  Widget build(final BuildContext context) => CustomPaint(
+  Widget build(BuildContext context) => CustomPaint(
     painter: _VerticalDividerPainter(includeTriangle: includeTriangle),
     size: size,
   );
@@ -224,7 +224,7 @@ class _VerticalDividerPainter extends CustomPainter {
   final bool includeTriangle;
 
   @override
-  void paint(final Canvas canvas, final Size size) {
+  void paint(Canvas canvas, Size size) {
     final paint = Paint()
       ..color = UiColors.mediumLight.withValues(alpha: 0.5)
       ..strokeWidth = 1
@@ -262,5 +262,5 @@ class _VerticalDividerPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant final CustomPainter oldDelegate) => false;
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }

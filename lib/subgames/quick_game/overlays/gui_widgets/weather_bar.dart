@@ -8,14 +8,14 @@ import 'package:word_by_word_game/pack_core/global_states/weather/weather_cubit.
 mixin TechLevelMixin on StatelessWidget {
   ({bool isUnblocked, bool isPlaying, bool isAdvancedGame})
   useTechLevelAvailable(
-    final BuildContext context,
-    final TechnologyLevelIndex levelIndex,
+    BuildContext context,
+    TechnologyLevelIndex levelIndex,
   ) {
     final isPlaying = context.select<StatesStatusesCubit, bool>(
-      (final cubit) => cubit.state.levelStateStatus == LevelStateStatus.playing,
+      (cubit) => cubit.state.levelStateStatus == LevelStateStatus.playing,
     );
     final isAdvancedGame = context.select<LevelBloc, bool>(
-      (final cubit) => cubit.featuresSettings.isAdvancedGame,
+      (cubit) => cubit.featuresSettings.isAdvancedGame,
     );
     final technologiesCubit = context.watch<TechnologiesCubit>();
     final (
@@ -36,18 +36,18 @@ mixin TechLevelMixin on StatelessWidget {
   }
 
   bool useBuildingTechAvailable(
-    final BuildContext context,
-    final GuiBuildingTypeEnum buildingType,
+    BuildContext context,
+    GuiBuildingTypeEnum buildingType,
   ) {
     final isPlaying = context.select<StatesStatusesCubit, bool>(
-      (final cubit) => cubit.state.levelStateStatus == LevelStateStatus.playing,
+      (cubit) => cubit.state.levelStateStatus == LevelStateStatus.playing,
     );
     final isAdvancedGame = context.select<LevelBloc, bool>(
-      (final cubit) => cubit.featuresSettings.isAdvancedGame,
+      (cubit) => cubit.featuresSettings.isAdvancedGame,
     );
 
     final isBuildingExists = context.select<CanvasCubit, bool>(
-      (final cubit) => cubit.isBuildingExists(buildingType),
+      (cubit) => cubit.isBuildingExists(buildingType),
     );
     return isPlaying && (!isAdvancedGame || isBuildingExists);
   }
@@ -57,7 +57,7 @@ class UIWeatherBar extends StatelessWidget with TechLevelMixin {
   const UIWeatherBar({super.key});
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final isAllowedToBeVisible = useBuildingTechAvailable(
       context,
       GuiBuildingTypeEnum.windWaterTower,
@@ -154,7 +154,7 @@ class _NextWeathersRow extends StatelessWidget {
   final List<WeatherModel> weathers;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     Iterable<WeatherModel> allNextWeathers = [...weathers].skip(1);
     final locale = useLocale(context);
     final state = context.watch<WeatherCubit>().state;
@@ -207,7 +207,7 @@ class _NextWeathersRow extends StatelessWidget {
           child: Row(
             children: allNextWeathers
                 .map(
-                  (final e) => Tooltip(
+                  (e) => Tooltip(
                     message: e.windScale.toLocalizedName(context),
                     child: ConstrainedBox(
                       constraints: const BoxConstraints(minWidth: 24),
@@ -251,7 +251,7 @@ class _CurrentWeatherText extends StatelessWidget {
   final WeatherModel weather;
   final String tooltipMessage;
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final windScale = weather.windScale;
     return Tooltip(
       message: tooltipMessage,
@@ -288,7 +288,7 @@ class WindDirectionBadge extends StatelessWidget {
   final Axis direction;
   final String tooltipMessage;
   @override
-  Widget build(final BuildContext context) => Tooltip(
+  Widget build(BuildContext context) => Tooltip(
     message: tooltipMessage,
     child: Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -316,7 +316,7 @@ class WindDirectionArrow extends StatelessWidget {
     super.key,
   });
   factory WindDirectionArrow.fromWeather({
-    required final WeatherModel weather,
+    required WeatherModel weather,
   }) => WindDirectionArrow(
     value: weather.windDirection.sign.toDouble(),
     direction: Axis.horizontal,
@@ -325,7 +325,7 @@ class WindDirectionArrow extends StatelessWidget {
   final Axis direction;
 
   @override
-  Widget build(final BuildContext context) => Transform.rotate(
+  Widget build(BuildContext context) => Transform.rotate(
     angle: () {
       final degree = switch (direction) {
         Axis.vertical => 90,

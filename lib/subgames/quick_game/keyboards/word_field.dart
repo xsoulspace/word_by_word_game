@@ -7,7 +7,7 @@ import 'package:word_by_word_game/subgames/quick_game/player_controls/elements/e
 import 'package:word_by_word_game/subgames/quick_game/player_controls/elements/word_composition_bar/word_composition_bar.dart';
 
 class WordFieldController extends ChangeNotifier {
-  WordFieldController({required final CurrentWordModel currentWord}) {
+  WordFieldController({required CurrentWordModel currentWord}) {
     split(
       inactiveIndexes: currentWord.inactiveIndexes,
       text: currentWord.fullWord,
@@ -19,13 +19,13 @@ class WordFieldController extends ChangeNotifier {
     fullWord: controller.text,
     inactiveIndexes: _inactiveCharacters
         .map(
-          (final inactiveChar) =>
-              _items.indexWhere((final char) => char.id == inactiveChar.id),
+          (inactiveChar) =>
+              _items.indexWhere((char) => char.id == inactiveChar.id),
         )
-        .where((final i) => i >= 0)
+        .where((i) => i >= 0)
         .toList(),
   );
-  set currentWord(final CurrentWordModel currentWord) {
+  set currentWord(CurrentWordModel currentWord) {
     split(
       inactiveIndexes: currentWord.inactiveIndexes,
       text: currentWord.fullWord,
@@ -35,7 +35,7 @@ class WordFieldController extends ChangeNotifier {
   final _inactiveCharacters = <LetterModel>[];
   UnmodifiableListView<LetterModel> get inactiveCharacters =>
       UnmodifiableListView(_inactiveCharacters);
-  set inactiveCharacters(final List<LetterModel> characters) {
+  set inactiveCharacters(List<LetterModel> characters) {
     _inactiveCharacters
       ..clear()
       ..addAll(characters);
@@ -51,7 +51,7 @@ class WordFieldController extends ChangeNotifier {
 
   final List<LetterModel> _items = [];
   UnmodifiableListView<LetterModel> get items => UnmodifiableListView(_items);
-  set items(final List<LetterModel> values) {
+  set items(List<LetterModel> values) {
     _items
       ..clear()
       ..addAll(values);
@@ -60,13 +60,13 @@ class WordFieldController extends ChangeNotifier {
   }
 
   String join() {
-    final text = _items.map((final e) => e.title).join();
+    final text = _items.map((e) => e.title).join();
     controller.text = text;
     notifyListeners();
     return text;
   }
 
-  void changeInactiveIndexes({required final List<int> inactiveIndexes}) {
+  void changeInactiveIndexes({required List<int> inactiveIndexes}) {
     final inactiveCharacterIndexes = <int, LetterModel>{};
     for (var i = 0; i < controller.text.length; i++) {
       final letter = _items[i];
@@ -75,7 +75,7 @@ class WordFieldController extends ChangeNotifier {
       }
     }
     final inactiveCharacters = inactiveCharacterIndexes
-      ..removeWhere((final key, final value) => !inactiveIndexes.contains(key));
+      ..removeWhere((key, value) => !inactiveIndexes.contains(key));
     _inactiveCharacters
       ..clear()
       ..addAll(inactiveCharacters.values);
@@ -83,8 +83,8 @@ class WordFieldController extends ChangeNotifier {
   }
 
   List<LetterModel> split({
-    required final List<int> inactiveIndexes,
-    required final String text,
+    required List<int> inactiveIndexes,
+    required String text,
   }) {
     _items.clear();
     _inactiveCharacters.clear();
@@ -129,22 +129,22 @@ class WordField extends StatefulWidget {
 class _WordFieldState extends State<WordField> {
   UnmodifiableListView<LetterModel> get _inactiveCharacters =>
       UnmodifiableListView(_controller.inactiveCharacters);
-  set _inactiveCharacters(final List<LetterModel> values) {
+  set _inactiveCharacters(List<LetterModel> values) {
     _controller.inactiveCharacters = values;
     setState(() {});
   }
 
   StreamSubscription<UiKeyboardEvent>? _keyboardSubscription;
   UnmodifiableListView<LetterModel> get _items => _controller.items;
-  set _items(final List<LetterModel> values) {
+  set _items(List<LetterModel> values) {
     _controller.items = values;
   }
 
   WordFieldController get _controller => widget.controller;
 
   void _onCaretIndexChanged(
-    final int eNewIndex, {
-    final KeyboardDirection direction = KeyboardDirection.right,
+    int eNewIndex, {
+    KeyboardDirection direction = KeyboardDirection.right,
   }) {
     final int newIndex = eNewIndex;
     if (newIndex > _items.length) return;
@@ -158,8 +158,8 @@ class _WordFieldState extends State<WordField> {
   }
 
   int _protectCaretIndex({
-    required final int newIndex,
-    required final KeyboardDirection direction,
+    required int newIndex,
+    required KeyboardDirection direction,
   }) {
     int? leftIndex;
     int? rightIndex;
@@ -185,7 +185,7 @@ class _WordFieldState extends State<WordField> {
     return newIndex;
   }
 
-  void _onLetterPressed(final String letter) {
+  void _onLetterPressed(String letter) {
     _onItemsChanged(
       [..._items]..insert(_controller._caretIndex, LetterModel(title: letter)),
     );
@@ -216,11 +216,11 @@ class _WordFieldState extends State<WordField> {
     }
   }
 
-  void _onUnblockCharacter(final int index, final LetterModel character) {
+  void _onUnblockCharacter(int index, LetterModel character) {
     context.read<LevelBloc>().onUnblockIndex(index: index);
   }
 
-  void _onItemsChanged(final List<LetterModel> items) {
+  void _onItemsChanged(List<LetterModel> items) {
     _items = items;
     setState(() {});
   }
@@ -234,7 +234,7 @@ class _WordFieldState extends State<WordField> {
     _keyboardSubscription = context
         .read<UiKeyboardController>()
         .keyEventsStream
-        .listen((final event) {
+        .listen((event) {
           switch (event) {
             case UiKeyboardEventAddCharacter(:final character):
               _onLetterPressed(character);
@@ -254,7 +254,7 @@ class _WordFieldState extends State<WordField> {
   }
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final wordCompositionState = context.read<GuiWordCompositionCubit>();
     final keyboardSwitcherButton = DeviceRuntimeType.isDesktop
         ? IconButton(
@@ -345,7 +345,7 @@ class ReorderableLetterCard extends StatelessWidget {
   final LetterModel letter;
 
   @override
-  Widget build(final BuildContext context) => ReorderableDragStartListener(
+  Widget build(BuildContext context) => ReorderableDragStartListener(
     index: index,
     child: InputLetterCard(letter: letter),
   );
@@ -376,7 +376,7 @@ class _InputInactiveLetterCardState extends State<InputInactiveLetterCard> {
       -1;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final isUnlockingAvailable = widget.userScore.value >= _decreaseScore.value;
     return MenuAnchor(
       onClose: () => setState(() {}),
@@ -419,9 +419,9 @@ class _InputInactiveLetterCardState extends State<InputInactiveLetterCard> {
           ),
       ],
       key: ValueKey(widget.letter),
-      builder: (final context, final controller, final child) => UiBaseButton(
+      builder: (context, controller, child) => UiBaseButton(
         onPressed: controller.open,
-        builder: (final context, final focused, final onlyFocused) => Card(
+        builder: (context, focused, onlyFocused) => Card(
           elevation: controller.isOpen ? 3 : 0,
           shape: RoundedRectangleBorder(
             side: BorderSide(color: Theme.of(context).colorScheme.outline),
@@ -443,7 +443,7 @@ class _UnlockPopup extends StatelessWidget {
   final String title;
   final List<Widget> actions;
   @override
-  Widget build(final BuildContext context) => ConstrainedBox(
+  Widget build(BuildContext context) => ConstrainedBox(
     constraints: const BoxConstraints(maxWidth: 140),
     child: Column(
       mainAxisSize: MainAxisSize.min,
@@ -471,7 +471,7 @@ class InputLetterCard extends StatelessWidget {
   final VoidCallback? onPressed;
   final LetterModel letter;
   @override
-  Widget build(final BuildContext context) => Container(
+  Widget build(BuildContext context) => Container(
     alignment: Alignment.center,
     child: Text(
       letter.title,
@@ -500,9 +500,9 @@ class GameplayEditableText extends StatelessWidget {
   final void Function(int index, LetterModel character) onUnblock;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final userScore = context.select<LevelPlayersBloc, ScoreModel>(
-      (final cubit) => cubit.state.currentPlayer.highscore.score,
+      (cubit) => cubit.state.currentPlayer.highscore.score,
     );
     return Container(
       alignment: Alignment.center,
@@ -513,9 +513,9 @@ class GameplayEditableText extends StatelessWidget {
         buildDefaultDragHandles: false,
         itemCount: items.length + 1,
         shrinkWrap: true,
-        proxyDecorator: (final child, final index, final animation) => child,
+        proxyDecorator: (child, index, animation) => child,
         padding: EdgeInsets.zero,
-        itemBuilder: (final context, final index) {
+        itemBuilder: (context, index) {
           int i = index;
           if (i == caretIndex) {
             return ReorderableDragStartListener(
@@ -542,7 +542,7 @@ class GameplayEditableText extends StatelessWidget {
             index: index,
           );
         },
-        onReorder: (final eOldIndex, final eNewIndex) {
+        onReorder: (eOldIndex, eNewIndex) {
           var (oldIndex: oldIndex, newIndex: newIndex) =
               KeyboardReoderer.prepare(eNewIndex, eOldIndex);
 
@@ -573,8 +573,8 @@ class GameplayEditableText extends StatelessWidget {
 class KeyboardReoderer {
   KeyboardReoderer._();
   static ({int oldIndex, int newIndex}) prepare(
-    final int iNewIndex,
-    final int oldIndex,
+    int iNewIndex,
+    int oldIndex,
   ) {
     int newIndex = iNewIndex;
     if (oldIndex < newIndex) {
@@ -586,9 +586,9 @@ class KeyboardReoderer {
   }
 
   static ({int oldIndex, int newIndex, int exceptionIndex}) onReorder({
-    required final int eOldIndex,
-    required final int eNewIndex,
-    required final int eExceptionIndex,
+    required int eOldIndex,
+    required int eNewIndex,
+    required int eExceptionIndex,
   }) {
     int oldIndex = eOldIndex;
     int newIndex = eNewIndex;

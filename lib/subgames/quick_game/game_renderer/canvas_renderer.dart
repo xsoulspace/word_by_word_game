@@ -23,7 +23,7 @@ class CanvasRenderer extends Component
   CanvasCubit get canvasCubit => game.dto.canvasCubit;
   DrawerCubitState get canvasCubitState => canvasCubit.state;
   Vector2 get origin => canvasCubitState.origin;
-  set origin(final Vector2 value) => canvasCubit.changeOrigin(value);
+  set origin(Vector2 value) => canvasCubit.changeOrigin(value);
   Vector2 getOffsetOrigin() => canvasCubitState.getOffsetOrigin();
   // Vector2 get gameSize => game.camera.gameSize;
   // Rect get gameSize => game.worldCamera.visibleWorldRect;
@@ -67,13 +67,13 @@ class CanvasRenderer extends Component
   }
 
   @override
-  void onDragStart(final events.DragStartEvent event) {
+  void onDragStart(events.DragStartEvent event) {
     _dragOffset = event.canvasPosition - origin;
     return super.onDragStart(event);
   }
 
   @override
-  void onDragUpdate(final events.DragUpdateEvent event) {
+  void onDragUpdate(events.DragUpdateEvent event) {
     if (!game.dto.debugCubit.state.isCameraFollowingFocusedObject) {
       final eventPosition = event.canvasStartPosition;
       origin = eventPosition - _dragOffset;
@@ -86,24 +86,24 @@ class CanvasRenderer extends Component
   material.Paint get _redPaint => Palette.red.paint();
   material.Paint get _greenPaint => Palette.green.paint();
 
-  void _renderOrigin(final material.Canvas canvas) {
+  void _renderOrigin(material.Canvas canvas) {
     canvas.drawCircle(origin.toOffset(), 15, _redPaint);
   }
 
-  void _renderOffsetOrigin(final material.Canvas canvas) {
+  void _renderOffsetOrigin(material.Canvas canvas) {
     canvas.drawCircle(getOffsetOrigin().toOffset(), 15, _greenPaint);
   }
 
   /// For cursor rendering
   Vector2 mousePosition = Vector2.zero();
   @override
-  void onPointerMove(final events.PointerMoveEvent event) {
+  void onPointerMove(events.PointerMoveEvent event) {
     mousePosition = event.canvasPosition;
     return super.onPointerMove(event);
   }
 
   @override
-  void render(final material.Canvas canvas) {
+  void render(material.Canvas canvas) {
     super.render(canvas);
 
     if (game.dto.debugCubit.state.isDebugLinesVisible) {
@@ -113,7 +113,7 @@ class CanvasRenderer extends Component
   }
 
   @override
-  void update(final double dt) {
+  void update(double dt) {
     super.update(dt);
     if (game.dto.debugCubit.state.isCameraFollowingFocusedObject) {
       final object = game.dto.levelPlayersBloc.focusedObject;
@@ -138,7 +138,7 @@ class CanvasRenderer extends Component
   }
 
   @override
-  bool containsLocalPoint(final Vector2 point) => true;
+  bool containsLocalPoint(Vector2 point) => true;
 }
 
 mixin HasCanvasRendererRef on Component, HasGameRef<CanvasRendererGame> {
@@ -149,7 +149,7 @@ mixin HasCanvasRendererRef on Component, HasGameRef<CanvasRendererGame> {
   GameOrigins get origins => GameOrigins(origin, getOffsetOrigin());
   @useResult
   Vector2 getOffsetOrigin() => canvasRenderer.getOffsetOrigin();
-  set origin(final Vector2 value) => canvasRenderer.origin = value;
+  set origin(Vector2 value) => canvasRenderer.origin = value;
   double get windowHeight => canvasRenderer.windowHeight;
   double get windowWidth => canvasRenderer.windowWidth;
   double get tileColumns => canvasRenderer.tileColumns;
@@ -158,7 +158,7 @@ mixin HasCanvasRendererRef on Component, HasGameRef<CanvasRendererGame> {
   GuiFocusableObjectsNotifier get guiFocusableObjectsNotifier =>
       gameDto.guiFocusableObjectsNotifier;
   CanvasDataModel get canvasData => canvasCubit.canvasData;
-  set canvasData(final CanvasDataModel value) => canvasCubit.canvasData = value;
+  set canvasData(CanvasDataModel value) => canvasCubit.canvasData = value;
   TilesetPresetResources get presetResources =>
       canvasCubit.tilesPresetResources;
   Map<TileId, PresetTileResource> get tilesResources => presetResources.tiles;
@@ -193,12 +193,12 @@ class CanvasTilesRenderer extends Component
     return super.onLoad();
   }
 
-  void _onNewDrawerState(final DrawerCubitState state) {}
+  void _onNewDrawerState(DrawerCubitState state) {}
 
   final _painter = TilesPainterInterface.getImpl();
 
   @override
-  void render(final Canvas canvas) {
+  void render(Canvas canvas) {
     _painter.render(
       canvas: canvas,
       tilesetConstants: gameDto.canvasCubit.resourcesLoader.tilesetConstants,
@@ -221,7 +221,7 @@ class CanvasDebugSurface extends Component
     with HasGameRef<CanvasRendererGame>, HasCanvasRendererRef {
   material.Paint get _paint => Palette.grey.withAlpha(60).paint();
 
-  void _renderLines(final material.Canvas canvas) {
+  void _renderLines(material.Canvas canvas) {
     final offsetOrigin = getOffsetOrigin();
     for (var col = 0; col < tileColumns; col++) {
       final double x = offsetOrigin.x + (col * kTileDimension).toDouble();
@@ -235,7 +235,7 @@ class CanvasDebugSurface extends Component
   }
 
   @override
-  void render(final material.Canvas canvas) {
+  void render(material.Canvas canvas) {
     super.render(canvas);
     if (game.dto.debugCubit.state.isDebugLinesVisible) _renderLines(canvas);
   }

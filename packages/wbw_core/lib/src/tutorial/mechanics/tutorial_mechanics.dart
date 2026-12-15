@@ -3,8 +3,8 @@ import '../bloc/tutorial_bloc.dart';
 
 class TutorialMechanics {
   TutorialCollectionsProgressModel resetProgress({
-    required final TutorialCollectionsProgressModel progress,
-    required final TutorialCollectionsName tutorial,
+    required TutorialCollectionsProgressModel progress,
+    required TutorialCollectionsName tutorial,
   }) {
     if (progress.indexes.containsKey(tutorial)) {
       final newIndexes = {...progress.indexes}..remove(tutorial);
@@ -15,8 +15,8 @@ class TutorialMechanics {
   }
 
   bool checkIsTutorialPlayed({
-    required final TutorialCollectionsProgressModel progress,
-    required final TutorialCollectionsName tutorial,
+    required TutorialCollectionsProgressModel progress,
+    required TutorialCollectionsName tutorial,
   }) {
     if (progress.indexes.containsKey(tutorial)) {
       return (progress.indexes[tutorial] ?? 0) > 0;
@@ -26,15 +26,15 @@ class TutorialMechanics {
   }
 
   TutorialEventModel verifyCompletion({
-    required final TutorialEventModel tutorialEvent,
-    required final TutorialUiActionEvent uiEvent,
+    required TutorialEventModel tutorialEvent,
+    required TutorialUiActionEvent uiEvent,
   }) {
     if (tutorialEvent.isCompleted) return tutorialEvent;
 
     final completeActions = [...tutorialEvent.completeActions];
     final gamePostEffects = [...tutorialEvent.gamePostEffects];
     final index = completeActions.indexWhere(
-      (final action) => action.action == uiEvent.action,
+      (action) => action.action == uiEvent.action,
     );
 
     if (index >= 0) {

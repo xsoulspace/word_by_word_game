@@ -57,7 +57,7 @@ class _UiAnimatedFocusManagerState extends State<UiAnimatedFocusManager>
     super.dispose();
   }
 
-  void _onFocusChange(final int index, final Offset position) {
+  void _onFocusChange(int index, Offset position) {
     setState(() {
       if (_focusedIndex == null) {
         _focusedIndex = index;
@@ -72,12 +72,12 @@ class _UiAnimatedFocusManagerState extends State<UiAnimatedFocusManager>
   }
 
   @override
-  Widget build(final BuildContext context) => Stack(
+  Widget build(BuildContext context) => Stack(
     children: [
       Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisAlignment: MainAxisAlignment.center,
-        children: widget.children.map((final child) {
+        children: widget.children.map((child) {
           if (child is UiStyledButton) {
             return UiFocusableWidget(
               index: widget.children.indexOf(child),
@@ -91,7 +91,7 @@ class _UiAnimatedFocusManagerState extends State<UiAnimatedFocusManager>
       if (_startPosition != null && _endPosition != null)
         AnimatedBuilder(
           animation: _controller,
-          builder: (final context, final child) {
+          builder: (context, child) {
             final position = Offset.lerp(
               _startPosition,
               _endPosition,
@@ -131,8 +131,8 @@ class _UiFocusableWidgetState extends State<UiFocusableWidget> {
   final GlobalKey _key = GlobalKey();
 
   @override
-  Widget build(final BuildContext context) => Focus(
-    onFocusChange: (final hasFocus) {
+  Widget build(BuildContext context) => Focus(
+    onFocusChange: (hasFocus) {
       if (hasFocus) {
         final RenderBox renderBox =
             _key.currentContext!.findRenderObject()! as RenderBox;

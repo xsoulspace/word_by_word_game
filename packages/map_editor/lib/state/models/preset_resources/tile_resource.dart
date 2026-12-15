@@ -10,16 +10,15 @@ typedef SpriteCode = String;
 @freezed
 abstract class PresetTileResource with _$PresetTileResource {
   const factory PresetTileResource({
-    required final PresetTileModel tile,
-    @Default({})
-    final Map<TileBehaviourType, AnimationEntryModel> behaviourPaths,
-    @Default({}) final Map<SpriteCode, AnimationEntryModel> directionalPaths,
+    required PresetTileModel tile,
+    @Default({}) Map<TileBehaviourType, AnimationEntryModel> behaviourPaths,
+    @Default({}) Map<SpriteCode, AnimationEntryModel> directionalPaths,
   }) = _PresetTileResource;
   const PresetTileResource._();
   factory PresetTileResource.fromTile({
-    required final PresetTileModel tile,
-    required final ResourcesLoader resourcesLoader,
-    required final TilesetConfigModel tilesetConfig,
+    required PresetTileModel tile,
+    required ResourcesLoader resourcesLoader,
+    required TilesetConfigModel tilesetConfig,
   }) {
     final behaviourPaths = resourcesLoader.getPathsForPresetCharacterGraphics(
       tile: tile,
@@ -37,15 +36,12 @@ abstract class PresetTileResource with _$PresetTileResource {
     );
   }
 
-  Future<void> loadToCache({required final Images images}) async =>
-      Future.wait([
-        images.loadAll(
-          behaviourPaths.values.expand((final e) => e.framesPaths).toList(),
-        ),
-        images.loadAll(
-          directionalPaths.values.expand((final e) => e.framesPaths).toList(),
-        ),
-      ]);
+  Future<void> loadToCache({required Images images}) => Future.wait([
+    images.loadAll(behaviourPaths.values.expand((e) => e.framesPaths).toList()),
+    images.loadAll(
+      directionalPaths.values.expand((e) => e.framesPaths).toList(),
+    ),
+  ]);
 
   TileId get id => tile.id;
 }

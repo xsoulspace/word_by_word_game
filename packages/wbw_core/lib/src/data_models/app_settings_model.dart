@@ -8,14 +8,14 @@ abstract class AppSettingsModel with _$AppSettingsModel {
   @JsonSerializable(explicitToJson: true)
   const factory AppSettingsModel({
     @JsonKey(fromJson: localeFromString, toJson: localeToString)
-    final Locale? locale,
-    @Default(BrightnessMode.system) final BrightnessMode brightnessMode,
-    @Default(WindowSizePreset.auto) final WindowSizePreset windowSizePreset,
+    Locale? locale,
+    @Default(BrightnessMode.system) BrightnessMode brightnessMode,
+    @Default(WindowSizePreset.auto) WindowSizePreset windowSizePreset,
   }) = _AppSettingsModel;
 
   const AppSettingsModel._();
 
-  factory AppSettingsModel.fromJson(final Map<String, dynamic> json) =>
+  factory AppSettingsModel.fromJson(Map<String, dynamic> json) =>
       _$AppSettingsModelFromJson(json);
   static const empty = AppSettingsModel();
 }

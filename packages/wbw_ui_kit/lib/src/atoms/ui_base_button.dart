@@ -124,13 +124,13 @@ class _UiBaseButtonState extends State<UiBaseButton>
     _focusNode = widget.focusNode ?? FocusNode();
   }
 
-  void _handleTapDown(final TapDownDetails details) {
+  void _handleTapDown(TapDownDetails details) {
     if (!_isPressed) {
       setState(() => _isPressed = true);
     }
   }
 
-  void _handleTapUp(final TapUpDetails details) {
+  void _handleTapUp(TapUpDetails details) {
     if (_isPressed) {
       setState(() => _isPressed = false);
     }
@@ -143,21 +143,21 @@ class _UiBaseButtonState extends State<UiBaseButton>
   }
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final focused = _isFocused || _isHovered;
     return FocusableActionDetector(
       focusNode: _focusNode,
-      onShowHoverHighlight: (final isHovered) {
+      onShowHoverHighlight: (isHovered) {
         setState(() => _isHovered = isHovered);
         _focusNode.requestFocus();
       },
-      onFocusChange: (final isFocused) {
+      onFocusChange: (isFocused) {
         setState(() => _isFocused = isFocused);
       },
       actions: {
         ...widget.actions,
         ActivateIntent: CallbackAction<ActivateIntent>(
-          onInvoke: (final _) => widget.onPressed?.call(),
+          onInvoke: (_) => widget.onPressed?.call(),
         ),
       },
       child: GestureDetector(

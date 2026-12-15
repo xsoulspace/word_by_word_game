@@ -11,7 +11,7 @@ class WindowSizeSelector extends StatelessWidget {
   const WindowSizeSelector({super.key});
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     // Only show on desktop platforms
     if (!DeviceRuntimeType.isNativeDesktop) {
       return const SizedBox.shrink();
@@ -63,7 +63,7 @@ class WindowSizeSelector extends StatelessWidget {
                     uiLanguages.ru: 'Выберите размер окна',
                     uiLanguages.it: 'Seleziona dimensione finestra',
                   }).getValue(locale),
-                  onSelected: (final newPreset) async {
+                  onSelected: (newPreset) async {
                     await UpdateWindowSizeCommand(
                       appSettingsResource: appSettingsNotifier,
                       windowSizePreset: newPreset,
@@ -73,9 +73,9 @@ class WindowSizeSelector extends StatelessWidget {
                     borderRadius: BorderRadius.circular(8),
                   ),
                   color: UiColors.offWhite,
-                  itemBuilder: (final context) => WindowSizePreset.values
+                  itemBuilder: (context) => WindowSizePreset.values
                       .map(
-                        (final preset) => PopupMenuItem<WindowSizePreset>(
+                        (preset) => PopupMenuItem<WindowSizePreset>(
                           value: preset,
                           child: Text(
                             LocalizedMap({

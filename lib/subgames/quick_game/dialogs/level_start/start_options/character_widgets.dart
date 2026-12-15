@@ -8,15 +8,15 @@ class CharactersDialog extends StatelessWidget {
   const CharactersDialog({super.key});
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final globalGameBloc = context.watch<GlobalGameBloc>();
     final liveState = globalGameBloc.state;
     final playersCharacters = liveState.playersCharacters;
 
     return CharactersRow(
       characters: playersCharacters,
-      checkIsCharacterSelected: (final playerCharacter) => false,
-      onCharacterPressed: (final value) {},
+      checkIsCharacterSelected: (playerCharacter) => false,
+      onCharacterPressed: (value) {},
     );
   }
 }
@@ -32,10 +32,10 @@ class CharactersRow extends StatelessWidget {
   final CheckFunction<PlayerCharacterModel> checkIsCharacterSelected;
   final List<PlayerCharacterModel> characters;
   @override
-  Widget build(final BuildContext context) => ListView.builder(
+  Widget build(BuildContext context) => ListView.builder(
     scrollDirection: Axis.horizontal,
     itemCount: characters.length,
-    itemBuilder: (final context, final index) {
+    itemBuilder: (context, index) {
       final character = characters[index];
       return CharacterCard(
         selected: checkIsCharacterSelected(character),
@@ -53,7 +53,7 @@ class CharacterAvatarButton extends StatelessWidget {
   CharacterAvatarButton.useDefault({super.key}) : isDefault = true;
   final bool isDefault;
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final globalGameBloc = context.watch<GlobalGameBloc>();
     final liveState = globalGameBloc.state;
     final locale = useLocale(context);
@@ -105,7 +105,7 @@ class CharacterCard extends StatelessWidget {
   final ValueChanged<PlayerCharacterModel> onPressed;
   final bool selected;
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final locale = useLocale(context);
     return Card(

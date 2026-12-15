@@ -19,10 +19,10 @@ class SimpleRouterDelegate extends RouterDelegate<ParsedRoute>
   final GlobalKey<NavigatorState> navigatorKey;
 
   @override
-  Widget build(final BuildContext context) => builder(context);
+  Widget build(BuildContext context) => builder(context);
 
   @override
-  Future<void> setNewRoutePath(final ParsedRoute configuration) async {
+  Future<void> setNewRoutePath(ParsedRoute configuration) async {
     routeState.route = configuration;
     return SynchronousFuture(null);
   }

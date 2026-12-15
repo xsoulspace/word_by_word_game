@@ -3,7 +3,7 @@ part of 'debug_side_bar.dart';
 class UiDebugSideBarCubitState {}
 
 class UiDebugSideBarCubitDto {
-  UiDebugSideBarCubitDto({required final BuildContext context})
+  UiDebugSideBarCubitDto({required BuildContext context})
     : gameConstantsCubit = context.read(),
       levelPlayersBloc = context.read();
   final GameConstantsCubit gameConstantsCubit;
@@ -19,7 +19,7 @@ class UiDebugSideBarCubit extends Cubit<UiDebugSideBarCubitState> {
 
   final UiDebugSideBarCubitDto dto;
   double get volume => _character.balloonPowers.volume;
-  void onVolumeChange(final String? value) {
+  void onVolumeChange(String? value) {
     changePowers(
       _character.balloonPowers.copyWith(
         volume: double.tryParse(value ?? '') ?? 0,
@@ -28,7 +28,7 @@ class UiDebugSideBarCubit extends Cubit<UiDebugSideBarCubitState> {
   }
 
   double get power => _character.balloonPowers.power;
-  void onPowerChange(final String? value) {
+  void onPowerChange(String? value) {
     changePowers(
       _character.balloonPowers.copyWith(
         power: double.tryParse(value ?? '') ?? 0,
@@ -37,7 +37,7 @@ class UiDebugSideBarCubit extends Cubit<UiDebugSideBarCubitState> {
   }
 
   double get maxVolume => _character.balloonParams.maxVolume;
-  void onMaxVolumeChange(final String? value) {
+  void onMaxVolumeChange(String? value) {
     changeParams(
       _character.balloonParams.copyWith(
         maxVolume: double.tryParse(value ?? '') ?? 0,
@@ -46,7 +46,7 @@ class UiDebugSideBarCubit extends Cubit<UiDebugSideBarCubitState> {
   }
 
   double get maxPower => _character.balloonParams.maxPower;
-  void onMaxPowerChange(final String? value) {
+  void onMaxPowerChange(String? value) {
     changeParams(
       _character.balloonParams.copyWith(
         maxPower: double.tryParse(value ?? '') ?? 0,
@@ -55,7 +55,7 @@ class UiDebugSideBarCubit extends Cubit<UiDebugSideBarCubitState> {
   }
 
   double get gravityForce => _gameConstants.forces.gravityForce;
-  void onGravityForceChange(final String? value) {
+  void onGravityForceChange(String? value) {
     changeForces(
       _gameConstants.forces.copyWith(
         gravityForce: double.tryParse(value ?? '') ?? 0,
@@ -64,7 +64,7 @@ class UiDebugSideBarCubit extends Cubit<UiDebugSideBarCubitState> {
   }
 
   double get volumeDecreaseRatio => _gameConstants.forces.volumeDecreaseRatio;
-  void onVolumeDecreaseRatioChange(final String? value) {
+  void onVolumeDecreaseRatioChange(String? value) {
     changeForces(
       _gameConstants.forces.copyWith(
         volumeDecreaseRatio: double.tryParse(value ?? '') ?? 0,
@@ -73,7 +73,7 @@ class UiDebugSideBarCubit extends Cubit<UiDebugSideBarCubitState> {
   }
 
   double get volumeIncreaseRatio => _gameConstants.forces.volumeIncreaseRatio;
-  void onVolumeIncreaseRatioChange(final String? value) {
+  void onVolumeIncreaseRatioChange(String? value) {
     changeForces(
       _gameConstants.forces.copyWith(
         volumeIncreaseRatio: double.tryParse(value ?? '') ?? 0,
@@ -82,7 +82,7 @@ class UiDebugSideBarCubit extends Cubit<UiDebugSideBarCubitState> {
   }
 
   double get volumeToLiftRatio => _gameConstants.forces.volumeToLiftRatio;
-  void onVolumeToLiftRatioChange(final String? value) {
+  void onVolumeToLiftRatioChange(String? value) {
     changeForces(
       _gameConstants.forces.copyWith(
         volumeToLiftRatio: double.tryParse(value ?? '') ?? 0,
@@ -90,19 +90,19 @@ class UiDebugSideBarCubit extends Cubit<UiDebugSideBarCubitState> {
     );
   }
 
-  void changePowers(final BalloonLiftPowersModel balloonPowers) {
+  void changePowers(BalloonLiftPowersModel balloonPowers) {
     dto.levelPlayersBloc.onChangeCharacter(
       _character.copyWith(balloonPowers: balloonPowers),
     );
   }
 
-  void changeParams(final BalloonLiftParamsModel balloonParams) {
+  void changeParams(BalloonLiftParamsModel balloonParams) {
     dto.levelPlayersBloc.onChangeCharacter(
       _character.copyWith(balloonParams: balloonParams),
     );
   }
 
-  void changeForces(final ForcesConstantsModel forces) {
+  void changeForces(ForcesConstantsModel forces) {
     gameConstantsCubit.changeState(
       gameConstantsCubit.state.copyWith(forces: forces),
     );

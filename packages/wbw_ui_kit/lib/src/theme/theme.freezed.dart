@@ -190,8 +190,8 @@ class _$UiThemeSchemeImpl extends _UiThemeScheme with DiagnosticableTreeMixin {
 
 abstract class _UiThemeScheme extends UiThemeScheme {
   const factory _UiThemeScheme({
-    required final UiTextTheme text,
-    required final UiCustomizableFormFactors customizableFormFactors,
+    required UiTextTheme text,
+    required UiCustomizableFormFactors customizableFormFactors,
   }) = _$UiThemeSchemeImpl;
   const _UiThemeScheme._() : super._();
 
@@ -395,9 +395,9 @@ class _$UiPersistentFormFactorsImpl extends _UiPersistentFormFactors
 
 abstract class _UiPersistentFormFactors extends UiPersistentFormFactors {
   const factory _UiPersistentFormFactors({
-    required final WidthFormFactor width,
-    required final DeviceWindowFormFactor deviceWindow,
-    required final Size screenSize,
+    required WidthFormFactor width,
+    required DeviceWindowFormFactor deviceWindow,
+    required Size screenSize,
   }) = _$UiPersistentFormFactorsImpl;
   const _UiPersistentFormFactors._() : super._();
 
@@ -573,8 +573,8 @@ class _$UiCustomizableFormFactorsImpl extends _UiCustomizableFormFactors
 
 abstract class _UiCustomizableFormFactors extends UiCustomizableFormFactors {
   const factory _UiCustomizableFormFactors({
-    required final PerformanceFormFactor performance,
-    required final ControlsFormFactor controls,
+    required PerformanceFormFactor performance,
+    required ControlsFormFactor controls,
   }) = _$UiCustomizableFormFactorsImpl;
   const _UiCustomizableFormFactors._() : super._();
 

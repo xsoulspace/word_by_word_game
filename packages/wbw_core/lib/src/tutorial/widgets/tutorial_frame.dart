@@ -15,8 +15,8 @@ class TutorialFrame extends StatelessWidget {
   final TutorialUiItem uiKey;
   final Widget child;
   static void sendOnClickEvent({
-    required final TutorialUiItem uiKey,
-    required final BuildContext context,
+    required TutorialUiItem uiKey,
+    required BuildContext context,
   }) {
     final event = TutorialUiActionEvent(
       action: TutorialCompleteAction.onClick,
@@ -26,9 +26,9 @@ class TutorialFrame extends StatelessWidget {
   }
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final highlighted = context.select<TutorialBloc, bool>((
-      final tutorialBloc,
+      tutorialBloc,
     ) {
       if (tutorialBloc.state is! TutorialBlocStateLive) return false;
       final tutorialEvent = tutorialBloc.getTutorialEvent();
@@ -97,7 +97,7 @@ class _TutorialEntryOverlayState extends State<TutorialEntryOverlay> {
     assert(_overlayEntry == null, '');
 
     _overlayEntry = OverlayEntry(
-      builder: (final context) {
+      builder: (context) {
         MediaQuery.sizeOf(context);
         final RenderBox? renderBox =
             globalKey.currentContext!.findRenderObject() as RenderBox?;
@@ -106,7 +106,7 @@ class _TutorialEntryOverlayState extends State<TutorialEntryOverlay> {
         return Positioned(
           left: offset.dx,
           bottom: renderBox.size.height,
-          child: Builder(builder: (final context) => widget.overlayChild),
+          child: Builder(builder: (context) => widget.overlayChild),
         );
       },
     );
@@ -116,9 +116,9 @@ class _TutorialEntryOverlayState extends State<TutorialEntryOverlay> {
   }
 
   @override
-  void didUpdateWidget(covariant final TutorialEntryOverlay oldWidget) {
+  void didUpdateWidget(covariant TutorialEntryOverlay oldWidget) {
     super.didUpdateWidget(oldWidget);
-    WidgetsBinding.instance.addPostFrameCallback((final timeStamp) {
+    WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
       final visible = widget.visible;
       if (oldWidget.visible != visible) {
         if (visible) {
@@ -138,6 +138,6 @@ class _TutorialEntryOverlayState extends State<TutorialEntryOverlay> {
   }
 
   @override
-  Widget build(final BuildContext context) =>
+  Widget build(BuildContext context) =>
       SizedBox(key: globalKey, child: widget.child);
 }

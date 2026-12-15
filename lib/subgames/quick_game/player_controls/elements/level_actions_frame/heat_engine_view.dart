@@ -14,7 +14,7 @@ class HeatEngineView extends StatelessWidget with TechLevelMixin {
   const HeatEngineView({super.key});
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final (isUnblocked: isEngineUnblocked, isPlaying: _, isAdvancedGame: _) =
         useTechLevelAvailable(context, TechnologyLevelIndex.takeOffAndLanding);
     if (!isEngineUnblocked) return const SizedBox();
@@ -31,7 +31,7 @@ class UiCompletableText extends StatelessWidget {
   final bool isCompleted;
   final String text;
   @override
-  Widget build(final BuildContext context) => Text(
+  Widget build(BuildContext context) => Text(
     text,
     style: DefaultTextStyle.of(context).style.copyWith(
       decoration: isCompleted ? TextDecoration.lineThrough : null,
@@ -48,7 +48,7 @@ class TechnologyLockedCard extends StatelessWidget {
   final List<Widget> children;
   final bool isLocked;
   @override
-  Widget build(final BuildContext context) => Visibility(
+  Widget build(BuildContext context) => Visibility(
     visible: isLocked,
     child: Stack(
       children: [
@@ -124,7 +124,7 @@ class _HeatEngineViewBodyState extends State<HeatEngineViewBody> {
     _engineCrystals.length = _engineMechanics.crystalsCount;
     final crystals = List<EngineCrystalModel?>.generate(
       totalCrystalsCount,
-      (final i) => EngineCrystalModel(id: '$i'),
+      (i) => EngineCrystalModel(id: '$i'),
     );
     for (var i = 0; i < totalCrystalsCount; i++) {
       final crystal = crystals[i];
@@ -137,8 +137,8 @@ class _HeatEngineViewBodyState extends State<HeatEngineViewBody> {
   }
 
   void _onCrystalPlacedToEngine({
-    required final int index,
-    required final EngineCrystalModel crystal,
+    required int index,
+    required EngineCrystalModel crystal,
   }) {
     _engineCrystals[index] = crystal;
     _cellsCrystals[index] = null;
@@ -147,8 +147,8 @@ class _HeatEngineViewBodyState extends State<HeatEngineViewBody> {
   }
 
   void _onCrystalPlacedToStorage({
-    required final int index,
-    required final EngineCrystalModel crystal,
+    required int index,
+    required EngineCrystalModel crystal,
   }) {
     _cellsCrystals[index] = crystal;
     _engineCrystals[index] = null;
@@ -161,14 +161,14 @@ class _HeatEngineViewBodyState extends State<HeatEngineViewBody> {
       _engineCrystals.nonNulls.length,
     );
     _levelPlayerBloc.onPowerUsageChange('$powerUsage');
-    WidgetsBinding.instance.addPostFrameCallback((final _) async {
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
       await Future.delayed(500.milliseconds);
       _wordCompositionCubit.onCrystalMoved(kEnergyMovementMultiplier);
     });
   }
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final composable = useApplyingScoreComposable(
       type: kEnergyMovementMultiplier,
       context: context,
@@ -189,7 +189,7 @@ class _HeatEngineViewBodyState extends State<HeatEngineViewBody> {
                 child: Column(
                   children: [
                     const Gap(4),
-                    ...List.generate(_cellsCrystals.length, (final index) {
+                    ...List.generate(_cellsCrystals.length, (index) {
                       final crystal = _cellsCrystals[index];
                       return _EngineCrystalCell(
                         key: ValueKey(index),
@@ -197,7 +197,7 @@ class _HeatEngineViewBodyState extends State<HeatEngineViewBody> {
                         index: index,
                         movementScore: movementScore,
                         cellDimension: _crystalCellDimension,
-                        onCrystalPlaced: (final crystal) =>
+                        onCrystalPlaced: (crystal) =>
                             _onCrystalPlacedToStorage(
                               index: index,
                               crystal: crystal,
@@ -216,7 +216,7 @@ class _HeatEngineViewBodyState extends State<HeatEngineViewBody> {
                   children: [
                     Column(
                       children: [
-                        ...List.generate(_engineCrystals.length, (final index) {
+                        ...List.generate(_engineCrystals.length, (index) {
                           final crystal = _engineCrystals[index];
                           return _EngineWaveRow(
                             key: ValueKey(index),
@@ -224,7 +224,7 @@ class _HeatEngineViewBodyState extends State<HeatEngineViewBody> {
                             movementScore: movementScore,
                             crystal: crystal,
                             index: index,
-                            onCrystalPlaced: (final crystal) =>
+                            onCrystalPlaced: (crystal) =>
                                 _onCrystalPlacedToEngine(
                                   index: index,
                                   crystal: crystal,
@@ -276,10 +276,10 @@ class _EngineCrystalCell extends StatelessWidget {
   final ValueChanged<EngineCrystalModel> onCrystalPlaced;
   final double cellDimension;
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final isFilled = crystal != null;
     return DragTarget<EngineCrystalModel>(
-      builder: (final context, final candidateData, final rejectedData) {
+      builder: (context, candidateData, rejectedData) {
         final isActive = candidateData.isNotEmpty || isFilled;
         return _CrystalCell(
           cellDimension: cellDimension,
@@ -290,7 +290,7 @@ class _EngineCrystalCell extends StatelessWidget {
           isForEngine: false,
         );
       },
-      onAcceptWithDetails: (final details) {
+      onAcceptWithDetails: (details) {
         if (isFilled) return;
         final newCrystal = details.data;
         onCrystalPlaced(newCrystal);
@@ -316,7 +316,7 @@ class _CrystalCell extends StatelessWidget {
   final ApplyingScoreType movementScore;
   final double cellDimension;
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final Color activeColor;
     final Color color;
     if (isForEngine) {
@@ -362,7 +362,7 @@ class _EngineCrystalWidget extends StatelessWidget {
   final bool isActive;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     const borderRadius = BorderRadius.all(Radius.elliptical(8, 8));
     final crystalWidget = MouseRegion(
       cursor: SystemMouseCursors.grab,
@@ -412,10 +412,10 @@ class _EngineWaveRow extends StatelessWidget {
   final ApplyingScoreType movementScore;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final isFilled = crystal != null;
     return DragTarget<EngineCrystalModel>(
-      builder: (final context, final candidateData, final rejectedData) {
+      builder: (context, candidateData, rejectedData) {
         final isActive = candidateData.isNotEmpty || isFilled;
         return _CrystalCell(
           cellDimension: cellDimension,
@@ -426,7 +426,7 @@ class _EngineWaveRow extends StatelessWidget {
           isForEngine: true,
         );
       },
-      onAcceptWithDetails: (final details) {
+      onAcceptWithDetails: (details) {
         if (isFilled) return;
         final newCrystal = details.data;
         onCrystalPlaced(newCrystal);
@@ -459,7 +459,7 @@ class UiTechnologyCircle extends StatelessWidget {
   final Map<UiLanguage, String> tooltipMessage;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final shadows = [
       Shadow(blurRadius: 0.2, color: borderColor),
       Shadow(blurRadius: 0.2, color: borderColor),
@@ -471,7 +471,7 @@ class UiTechnologyCircle extends StatelessWidget {
       message: LocalizedMap(tooltipMessage).getValue(locale),
       child: UiBaseButton(
         onPressed: onPressed,
-        builder: (final context, final focused, final onlyFocused) => Column(
+        builder: (context, focused, onlyFocused) => Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             Stack(

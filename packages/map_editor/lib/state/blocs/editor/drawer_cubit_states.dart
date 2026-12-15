@@ -4,22 +4,22 @@ part of 'drawer_cubit.dart';
 abstract class DrawerCubitState with _$DrawerCubitState {
   const factory DrawerCubitState({
     /// Real origin for all elements
-    required final Vector2 origin,
-    final PresetTileResource? tileToDraw,
-    @Default(false) final bool isDeleteSelection,
-    @Default(false) final bool isDeleteSelectionCompletely,
-    @Default(CanvasDataModel.empty) final CanvasDataModel canvasData,
+    required Vector2 origin,
+    PresetTileResource? tileToDraw,
+    @Default(false) bool isDeleteSelection,
+    @Default(false) bool isDeleteSelectionCompletely,
+    @Default(CanvasDataModel.empty) CanvasDataModel canvasData,
 
     /// use to get or update layer [canvasData]
     ///
     /// shortcut - [drawLayer]
-    @Default(LayerModelId.empty) final LayerModelId drawLayerId,
+    @Default(LayerModelId.empty) LayerModelId drawLayerId,
 
     /// Never changable in runtime tileset, like grass, water and data
     /// to instantiate objects
     @Default(TilesetPresetResources.empty)
-    final TilesetPresetResources tileResources,
-    @Default([]) final List<TilesetConfigModel> tilesetsConfigs,
+    TilesetPresetResources tileResources,
+    @Default([]) List<TilesetConfigModel> tilesetsConfigs,
   }) = _DrawerCubitState;
   const DrawerCubitState._();
   static final empty = DrawerCubitState(origin: Vector2.zero());
@@ -36,6 +36,6 @@ abstract class DrawerCubitState with _$DrawerCubitState {
     if (layers.isEmpty || (drawLayerId.isEmpty)) {
       return LayerModel.empty;
     }
-    return layers.firstWhere((final e) => e.id == drawLayerId);
+    return layers.firstWhere((e) => e.id == drawLayerId);
   }
 }

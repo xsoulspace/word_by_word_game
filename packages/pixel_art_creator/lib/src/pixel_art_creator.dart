@@ -16,7 +16,7 @@ class PixelArtCreator extends StatefulWidget {
 
 class _PixelArtCreatorState extends State<PixelArtCreator> {
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final pixelProvider = Provider.of<PixelProvider>(context);
 
     return Column(

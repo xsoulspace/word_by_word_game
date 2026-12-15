@@ -18,8 +18,8 @@ void main() {
       final bootstrap = WordByWordStorageKernelBootstrap(
         storageRootPath: tempDir.path,
       );
-      final initialized = await bootstrap.initialize();
-      expect(initialized, isTrue);
+      await bootstrap.initialize();
+      expect(bootstrap.isReady, isTrue);
 
       final kernel = bootstrap.kernel;
       expect(kernel, isNotNull);
@@ -65,15 +65,21 @@ final class _InMemoryLocalDb implements LocalDbI {
   Future<void> init() async {}
 
   @override
+  Future<void> clear() async => _store.clear();
+
+  @override
+  Future<void> clearKey({required String key}) async => _store.remove(key);
+
+  @override
   Future<void> setMap({
-    required final String key,
-    required final Map<String, dynamic> value,
+    required String key,
+    required Map<String, dynamic> value,
   }) async {
     _store[key] = Map<String, dynamic>.from(value);
   }
 
   @override
-  Future<Map<String, dynamic>> getMap(final String key) async {
+  Future<Map<String, dynamic>> getMap(String key) async {
     final value = _store[key];
     if (value is Map<String, dynamic>) {
       return Map<String, dynamic>.from(value);
@@ -86,16 +92,16 @@ final class _InMemoryLocalDb implements LocalDbI {
 
   @override
   Future<void> setString({
-    required final String key,
-    required final String value,
+    required String key,
+    required String value,
   }) async {
     _store[key] = value;
   }
 
   @override
   Future<String> getString({
-    required final String key,
-    final String defaultValue = '',
+    required String key,
+    String defaultValue = '',
   }) async {
     final value = _store[key];
     return value is String ? value : defaultValue;
@@ -103,30 +109,30 @@ final class _InMemoryLocalDb implements LocalDbI {
 
   @override
   Future<void> setBool({
-    required final String key,
-    required final bool value,
+    required String key,
+    required bool value,
   }) async {
     _store[key] = value;
   }
 
   @override
   Future<bool> getBool({
-    required final String key,
-    final bool defaultValue = false,
+    required String key,
+    bool defaultValue = false,
   }) async {
     final value = _store[key];
     return value is bool ? value : defaultValue;
   }
 
   @override
-  Future<void> setInt({required final String key, final int value = 0}) async {
+  Future<void> setInt({required String key, int value = 0}) async {
     _store[key] = value;
   }
 
   @override
   Future<int> getInt({
-    required final String key,
-    final int defaultValue = 0,
+    required String key,
+    int defaultValue = 0,
   }) async {
     final value = _store[key];
     return value is int ? value : defaultValue;
@@ -134,18 +140,18 @@ final class _InMemoryLocalDb implements LocalDbI {
 
   @override
   Future<void> setItem<T>({
-    required final String key,
-    required final T value,
-    required final Map<String, dynamic> Function(T) toJson,
+    required String key,
+    required T value,
+    required Map<String, dynamic> Function(T) toJson,
   }) async {
     _store[key] = toJson(value);
   }
 
   @override
   Future<T> getItem<T>({
-    required final String key,
-    required final T? Function(Map<String, dynamic>) fromJson,
-    required final T defaultValue,
+    required String key,
+    required T? Function(Map<String, dynamic>) fromJson,
+    required T defaultValue,
   }) async {
     final map = await getMap(key);
     return fromJson(map) ?? defaultValue;
@@ -153,18 +159,18 @@ final class _InMemoryLocalDb implements LocalDbI {
 
   @override
   Future<void> setItemsList<T>({
-    required final String key,
-    required final List<T> value,
-    required final Map<String, dynamic> Function(T) toJson,
+    required String key,
+    required List<T> value,
+    required Map<String, dynamic> Function(T) toJson,
   }) async {
     _store[key] = value.map(toJson).toList(growable: false);
   }
 
   @override
   Future<Iterable<T>> getItemsIterable<T>({
-    required final String key,
-    required final T Function(Map<String, dynamic>) fromJson,
-    final List<T> defaultValue = const [],
+    required String key,
+    required T Function(Map<String, dynamic>) fromJson,
+    List<T> defaultValue = const [],
   }) async {
     final value = _store[key];
     if (value is! List) return defaultValue;
@@ -180,16 +186,16 @@ final class _InMemoryLocalDb implements LocalDbI {
 
   @override
   Future<void> setMapList({
-    required final String key,
-    required final List<Map<String, dynamic>> value,
+    required String key,
+    required List<Map<String, dynamic>> value,
   }) async {
     _store[key] = value.map(Map<String, dynamic>.from).toList(growable: false);
   }
 
   @override
   Future<Iterable<Map<String, dynamic>>> getMapIterable({
-    required final String key,
-    final List<Map<String, dynamic>> defaultValue = const [],
+    required String key,
+    List<Map<String, dynamic>> defaultValue = const [],
   }) async {
     final value = _store[key];
     if (value is! List) return defaultValue;
@@ -205,16 +211,16 @@ final class _InMemoryLocalDb implements LocalDbI {
 
   @override
   Future<void> setStringList({
-    required final String key,
-    required final List<String> value,
+    required String key,
+    required List<String> value,
   }) async {
     _store[key] = List<String>.from(value);
   }
 
   @override
   Future<Iterable<String>> getStringsIterable({
-    required final String key,
-    final List<String> defaultValue = const [],
+    required String key,
+    List<String> defaultValue = const [],
   }) async {
     final value = _store[key];
     if (value is List<String>) {

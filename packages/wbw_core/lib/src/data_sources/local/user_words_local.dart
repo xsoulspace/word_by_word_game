@@ -49,7 +49,7 @@ class UserWordsLocalDataSourceImpl implements UserWordsLocalDataSource {
   }
 
   @override
-  Future<void> saveUserWords(final WordsType words) async =>
+  Future<void> saveUserWords(WordsType words) async =>
       localDb.setStringList(key: _persistenceKey, value: words.words.toList());
 
   Set<String> _profanities = {};
@@ -57,7 +57,7 @@ class UserWordsLocalDataSourceImpl implements UserWordsLocalDataSource {
   Future<void> preloadProfanities() async {
     final values = await assetBundle.loadStructuredData<Set<String>>(
       Assets.dictionaries.wrongWords,
-      (final value) async => compute((final v) {
+      (value) async => compute((v) {
         final list = List.castFrom<dynamic, String>(jsonDecode(v));
         return list.toSet();
       }, value),
@@ -66,7 +66,7 @@ class UserWordsLocalDataSourceImpl implements UserWordsLocalDataSource {
   }
 
   @override
-  Future<bool> verifyNonProfanityWord(final String word) async {
+  Future<bool> verifyNonProfanityWord(String word) async {
     final isWrong = _profanities.contains(word.toLowerCase());
     return !isWrong;
   }

@@ -13,15 +13,15 @@ class GameBottomBar extends StatelessWidget {
   const GameBottomBar({super.key});
 
   @override
-  Widget build(final BuildContext context) => MultiProvider(
+  Widget build(BuildContext context) => MultiProvider(
     providers: [ChangeNotifierProvider(create: BottomActionsNotifier.new)],
-    builder: (final context, final child) => Stack(
+    builder: (context, child) => Stack(
       children: [
         const Positioned.fill(
           child: IgnorePointer(child: UiBottomEnergyAnimation()),
         ),
         UiGameBottomBarCard(
-          builder: (final context) =>
+          builder: (context) =>
               const Column(children: [UILevelCenterBar(), UiWordActions()]),
         ),
       ],
@@ -34,9 +34,9 @@ class UiGameBottomBarCard extends StatelessWidget {
   final WidgetBuilder builder;
   static const maxWidth = 365.0;
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final isAllowedToBeVisible = context.select<StatesStatusesCubit, bool>(
-      (final cubit) => cubit.state.levelStateStatus == LevelStateStatus.playing,
+      (cubit) => cubit.state.levelStateStatus == LevelStateStatus.playing,
     );
     final guiBuildingNotifier = context.watch<GuiBuildingNotifier>();
     final guiFocusableObjectsNotifier = context
@@ -55,7 +55,7 @@ class UiGameBottomBarCard extends StatelessWidget {
           : const BoxConstraints(maxWidth: maxWidth);
     }
     final isCardVisible = context.select<BottomActionsNotifier, bool>(
-      (final cubit) => cubit.value.isCardVisible,
+      (cubit) => cubit.value.isCardVisible,
     );
     final effectiveIsCardVisible = isCardVisible && isAllowedToBeVisible;
     if (isPlacingBuilding) return const _UiBuildingPlacementText();
@@ -80,7 +80,7 @@ class UiGameBottomBarCard extends StatelessWidget {
                       child: Align(
                         alignment: Alignment.centerLeft,
                         child: Builder(
-                          builder: (final context) {
+                          builder: (context) {
                             void onTap() => context
                                 .read<BottomActionsNotifier>()
                                 .changeCardVisiblity();
@@ -93,9 +93,9 @@ class UiGameBottomBarCard extends StatelessWidget {
                                 onPressed: () {},
                                 builder:
                                     (
-                                      final context,
-                                      final focused,
-                                      final onlyFocused,
+                                      context,
+                                      focused,
+                                      onlyFocused,
                                     ) => effectiveIsCardVisible
                                     ? TextButton(
                                         onPressed: onTap,
@@ -160,7 +160,7 @@ class _UiBuildingPlacementText extends StatelessWidget {
   const _UiBuildingPlacementText({super.key});
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final guiBuildingNotifier = context.watch<GuiBuildingNotifier>();
     return Column(
       children: [
@@ -203,7 +203,7 @@ class _UiFocusableObjectsRow extends StatelessWidget {
   const _UiFocusableObjectsRow({super.key});
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final guiFocusableObjectsNotifier = context
         .watch<GuiFocusableObjectsNotifier>();
     final canvasCubit = context.watch<CanvasCubit>();
@@ -240,8 +240,8 @@ class _UiFocusableObjectsRow extends StatelessWidget {
               shrinkWrap: true,
               scrollDirection: Axis.horizontal,
               itemCount: nearestObjectIds.length + 1,
-              separatorBuilder: (final context, final index) => const Gap(12),
-              itemBuilder: (final context, final index) {
+              separatorBuilder: (context, index) => const Gap(12),
+              itemBuilder: (context, index) {
                 if (index == 0) {
                   return _UiToFocusCard(
                     onPressed: guiFocusableObjectsNotifier.choosePlayer,
@@ -296,11 +296,11 @@ class _UiToFocusCard extends StatelessWidget {
   final VoidCallback onPressed;
   final bool isFocused;
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final locale = useLocale(context);
     return UiBaseButton(
       onPressed: onPressed,
-      builder: (final context, final focused, final onlyFocused) => Container(
+      builder: (context, focused, onlyFocused) => Container(
         decoration: BoxDecoration(
           color: context.colorScheme.surface,
           borderRadius: BorderRadius.circular(24),
@@ -326,7 +326,7 @@ class UiCurrentPlayerCard extends StatelessWidget {
   const UiCurrentPlayerCard({super.key});
 
   @override
-  Widget build(final BuildContext context) => Column(
+  Widget build(BuildContext context) => Column(
     children: [
       Card(
         elevation: 1,

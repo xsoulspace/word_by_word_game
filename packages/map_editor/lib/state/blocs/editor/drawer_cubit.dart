@@ -22,7 +22,7 @@ part 'drawer_cubit.freezed.dart';
 part 'drawer_cubit_states.dart';
 
 class DrawerCubitDto {
-  DrawerCubitDto.use({required final BuildContext context})
+  DrawerCubitDto.use({required BuildContext context})
     : localDb = context.read();
   final LocalDbI localDb;
 }
@@ -41,34 +41,34 @@ abstract base class DrawerCubit extends Cubit<DrawerCubitState> {
   final String rootPath;
   final DrawerCubitDto dto;
   PresetTileResource? get tileToDraw => state.tileToDraw;
-  set tileToDraw(final PresetTileResource? data) =>
+  set tileToDraw(PresetTileResource? data) =>
       emit(state.copyWith(tileToDraw: data));
 
   final ResourcesLoader resourcesLoader;
-  void changeOrigin(final Vector2 value) => emit(state.copyWith(origin: value));
+  void changeOrigin(Vector2 value) => emit(state.copyWith(origin: value));
 
   /// This function should be triggered before game is started to renderc
   @mustBeOverridden
   Future<void> loadInitialData();
 
-  Future<void> prepareTilesetForLevel({required final LevelModel level}) async {
+  Future<void> prepareTilesetForLevel({required LevelModel level}) async {
     final tilesetConfig = getTilesetConfig(type: level.tilesetType);
     await loadTileset(tilesetConfig);
   }
 
-  TilesetConfigModel getTilesetConfig({required final TilesetType type}) {
+  TilesetConfigModel getTilesetConfig({required TilesetType type}) {
     TilesetConfigModel? tilesetConfig = state.tilesetsConfigs.firstWhereOrNull(
-      (final config) => config.type == type,
+      (config) => config.type == type,
     );
     return tilesetConfig ??= state.tilesetsConfigs.firstWhere(
-      (final e) => e.cleanPath.endsWith(TilesetType.whiteBlack.name),
+      (e) => e.cleanPath.endsWith(TilesetType.whiteBlack.name),
     );
   }
 
   void loadTilesets() {
     final tilesetsPresetsConfigs = Assets.images.tilesets.values
-        .where((final e) => e.contains('preset_data.json'))
-        .map((final e) => TilesetConfigModel(path: e))
+        .where((e) => e.contains('preset_data.json'))
+        .map((e) => TilesetConfigModel(path: e))
         .toList();
     emit(state.copyWith(tilesetsConfigs: tilesetsPresetsConfigs));
   }
@@ -77,7 +77,7 @@ abstract base class DrawerCubit extends Cubit<DrawerCubitState> {
     await resourcesLoader.onLoad();
   }
 
-  Future<void> loadTileset(final TilesetConfigModel tilesetConfig) async {
+  Future<void> loadTileset(TilesetConfigModel tilesetConfig) async {
     final jsonStr = await rootBundle.loadString(
       '$rootPath${tilesetConfig.presetPath}',
     );
@@ -105,10 +105,10 @@ abstract base class DrawerCubit extends Cubit<DrawerCubitState> {
   Images? _images;
 
   /// This function should be triggered when game.onLoad happening
-  Future<void> loadCache({required final Images images}) async {
+  Future<void> loadCache({required Images images}) async {
     images.clearCache();
     final eImages = _images ??= images;
-    Future<void> load(final PresetTileResource resource) =>
+    Future<void> load(PresetTileResource resource) =>
         resource.loadToCache(images: eImages);
 
     await Future.wait([
@@ -122,11 +122,11 @@ abstract base class DrawerCubit extends Cubit<DrawerCubitState> {
   }
 
   TilesetPresetResources get tilesPresetResources => state.tileResources;
-  set tilesPresetResources(final TilesetPresetResources presetResources) =>
+  set tilesPresetResources(TilesetPresetResources presetResources) =>
       emit(state.copyWith(tileResources: presetResources));
 
   CanvasDataModel get canvasData => state.canvasData;
-  set canvasData(final CanvasDataModel value) =>
+  set canvasData(CanvasDataModel value) =>
       emit(state.copyWith(canvasData: value));
 
   Map<Gid, RenderObjectModel> get objects => {
@@ -135,16 +135,16 @@ abstract base class DrawerCubit extends Cubit<DrawerCubitState> {
   };
   RenderObjectModel get player => canvasData.playerObject;
 
-  set player(final RenderObjectModel value) {
+  set player(RenderObjectModel value) {
     canvasData = canvasData.copyWith(playerObject: value);
   }
 
   List<LayerModel> get layers => state.canvasData.layers;
-  set layers(final List<LayerModel> value) => emit(
+  set layers(List<LayerModel> value) => emit(
     state.copyWith(canvasData: state.canvasData.copyWith(layers: value)),
   );
   List<TechnologyModel> get techologies => state.canvasData.technologies;
-  set techologies(final List<TechnologyModel> values) => emit(
+  set techologies(List<TechnologyModel> values) => emit(
     state.copyWith(canvasData: state.canvasData.copyWith(technologies: values)),
   );
 }
@@ -176,7 +176,7 @@ final class EditorDrawerCubit extends DrawerCubit {
 
   /// reloads the canvas data completely, with tileset
   /// resources, layers, players & objects
-  Future<void> changeCurrentLevelMap(final CanvasDataModel canvasData) async {
+  Future<void> changeCurrentLevelMap(CanvasDataModel canvasData) async {
     await saveData();
     await loadCanvasData(canvasData);
   }
@@ -199,11 +199,11 @@ final class EditorDrawerCubit extends DrawerCubit {
     await saveData();
   }
 
-  Future<void> removeLevelMap(final BuildContext context) async {
+  Future<void> removeLevelMap(BuildContext context) async {
     if (levelsMapsNotifier.value.length <= 1) return;
     final shouldProceedToDelete = await showAdaptiveDialog<bool>(
       context: context,
-      builder: (final context) => AlertDialog.adaptive(
+      builder: (context) => AlertDialog.adaptive(
         title: const Text('Are you sure want to delete this level?'),
         actions: [
           TextButton(
@@ -220,7 +220,7 @@ final class EditorDrawerCubit extends DrawerCubit {
     if (shouldProceedToDelete == null || !shouldProceedToDelete) return;
     final canvasDatas = [...levelsMapsNotifier.value];
     final index = levelsMapsNotifier.value.indexWhere(
-      (final e) => e.id == canvasData.id,
+      (e) => e.id == canvasData.id,
     );
     canvasDatas.removeAt(index);
     levelsMapsNotifier.value = canvasDatas;
@@ -236,7 +236,7 @@ final class EditorDrawerCubit extends DrawerCubit {
   }
 
   /// Changes tileset type in current canvas data
-  Future<void> changeTilesetType(final TilesetType type) async {
+  Future<void> changeTilesetType(TilesetType type) async {
     final updatedCanvasData = canvasData.copyWith(
       tilesetType: type,
       layers: [],
@@ -253,7 +253,7 @@ final class EditorDrawerCubit extends DrawerCubit {
         .toList();
   }
 
-  Future<void> loadCanvasData(final CanvasDataModel newCanvasData) async {
+  Future<void> loadCanvasData(CanvasDataModel newCanvasData) async {
     final tilesetConfig = getTilesetConfig(type: newCanvasData.tilesetType);
     await loadTileset(tilesetConfig);
 
@@ -266,14 +266,14 @@ final class EditorDrawerCubit extends DrawerCubit {
     );
   }
 
-  Future<void> copy({required final BuildContext context}) async {
+  Future<void> copy({required BuildContext context}) async {
     final messenger = ScaffoldMessenger.of(context);
     final cleanCanvasData = canvasData.copyWith(
       layers: canvasData.layers
           .map(
-            (final layer) => layer.copyWith(
+            (layer) => layer.copyWith(
               tiles: {...layer.tiles}
-                ..removeWhere((final key, final value) => value.isEmpty),
+                ..removeWhere((key, value) => value.isEmpty),
             ),
           )
           .toList(),
@@ -294,7 +294,7 @@ final class EditorDrawerCubit extends DrawerCubit {
     );
   }
 
-  Future<void> paste({required final BuildContext context}) async {
+  Future<void> paste({required BuildContext context}) async {
     final messenger = ScaffoldMessenger.of(context);
     final data = await Clipboard.getData('text/plain');
     final text = data?.text ?? '';
@@ -316,13 +316,13 @@ final class EditorDrawerCubit extends DrawerCubit {
 
   Future<void> saveData() async {
     final levels = [...levelsMapsNotifier.value];
-    final index = levels.indexWhere((final e) => e.id == canvasData.id);
+    final index = levels.indexWhere((e) => e.id == canvasData.id);
     if (index < 0) {
       levels.add(canvasData);
     } else {
       levels[index] = canvasData;
     }
-    final eLevels = levels.map((final e) => e.toJson()).toList();
+    final eLevels = levels.map((e) => e.toJson()).toList();
     await dto.localDb.setMapList(
       key: _levelsMapsPersistanceKet,
       value: eLevels,
@@ -330,22 +330,22 @@ final class EditorDrawerCubit extends DrawerCubit {
     levelsMapsNotifier.value = levels;
   }
 
-  Future<void> onChangeName(final LocalizedMap name) async {
+  Future<void> onChangeName(LocalizedMap name) async {
     emit(state.copyWith(canvasData: state.canvasData.copyWith(name: name)));
   }
 
-  void selectLayer({required final LayerModelId? id}) {
+  void selectLayer({required LayerModelId? id}) {
     if (id == null) return;
     emit(state.copyWith(drawLayerId: id));
   }
 
   LayerModel get drawLayer => state.drawLayer;
-  set drawLayer(final LayerModel layer) {
-    final index = layers.indexWhere((final e) => e.id == layer.id);
+  set drawLayer(LayerModel layer) {
+    final index = layers.indexWhere((e) => e.id == layer.id);
     layers = [...state.canvasData.layers]..[index] = layer;
   }
 
-  void createNewLayer({required final String title}) {
+  void createNewLayer({required String title}) {
     final layer = LayerModel(title: title, id: LayerModelId.create());
     if (drawLayer.id.isEmpty) {
       emit(state.copyWith(drawLayerId: layer.id));
@@ -353,21 +353,21 @@ final class EditorDrawerCubit extends DrawerCubit {
     layers = [...state.canvasData.layers, layer];
   }
 
-  void deleteLayer({required final LayerModel layer}) {
-    final index = layers.indexWhere((final e) => e.id == layer.id);
+  void deleteLayer({required LayerModel layer}) {
+    final index = layers.indexWhere((e) => e.id == layer.id);
     layers = [...state.canvasData.layers]..removeAt(index);
     selectLayer(id: layers.first.id);
   }
 
-  void reorderLayers(final int oldIndex, final int newIndex) {
+  void reorderLayers(int oldIndex, int newIndex) {
     layers = [...layers]..reorder(oldIndex, newIndex);
   }
 
-  void reorderTechnologies(final int oldIndex, final int newIndex) {
+  void reorderTechnologies(int oldIndex, int newIndex) {
     techologies = [...techologies]..reorder(oldIndex, newIndex);
   }
 
-  void onResetTechnology(final int index) {
+  void onResetTechnology(int index) {
     final tech = techologies[index];
     techologies = techologies
       ..[index] = TechnologyModel(
@@ -379,18 +379,18 @@ final class EditorDrawerCubit extends DrawerCubit {
       );
   }
 
-  void onTechnologyChanged(final TechnologyModel technology, final int index) {
+  void onTechnologyChanged(TechnologyModel technology, int index) {
     techologies = [...techologies]..[index] = technology;
   }
 
   void changeLayer({
-    required final LayerModel layer,
-    required final int index,
+    required LayerModel layer,
+    required int index,
   }) {
     layers = [...state.canvasData.layers]..[index] = layer;
   }
 
-  void addTile({required final CellPointModel cell}) {
+  void addTile({required CellPointModel cell}) {
     final resourceTile = state.tileToDraw;
     if (resourceTile == null) return;
     final updatedTileCell = (drawLayer.tiles[cell] ?? CellTileModel.empty)
@@ -401,12 +401,12 @@ final class EditorDrawerCubit extends DrawerCubit {
   }
 
   // ignore: avoid_positional_boolean_parameters
-  void onChangeIsDeleteSelection(final bool isDeleteSelection) {
+  void onChangeIsDeleteSelection(bool isDeleteSelection) {
     emit(state.copyWith(isDeleteSelection: isDeleteSelection));
   }
 
   // ignore: avoid_positional_boolean_parameters
-  void onChangeGravity(final GravityModel gravity) {
+  void onChangeGravity(GravityModel gravity) {
     emit(
       state.copyWith(canvasData: state.canvasData.copyWith(gravity: gravity)),
     );

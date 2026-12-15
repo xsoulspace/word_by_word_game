@@ -6,7 +6,7 @@ import 'package:word_by_word_game/subgames/quick_game/player_controls/elements/s
 
 class UiPowerPointsAnimationNotifier extends PointsNotifier {
   // ignore: avoid_unused_constructor_parameters
-  UiPowerPointsAnimationNotifier(final BuildContext context);
+  UiPowerPointsAnimationNotifier(BuildContext context);
 }
 
 class UiPowerPointsAnimation extends StatefulWidget {
@@ -39,7 +39,7 @@ class _UiPowerPointsAnimationState extends State<UiPowerPointsAnimation>
     final maxRightOffsetX = minRightOffsetX + techProgressBarWidth;
     final tweenSequence = _fadeInTweenSequence();
 
-    Timer.periodic(const Duration(milliseconds: 20), (final timer) {
+    Timer.periodic(const Duration(milliseconds: 20), (timer) {
       if (count == 0) {
         timer.cancel();
       } else {
@@ -51,7 +51,7 @@ class _UiPowerPointsAnimationState extends State<UiPowerPointsAnimation>
         );
         final key = 'l$count';
         _icons[key] = icon;
-        tuple.animation.addStatusListener((final status) {
+        tuple.animation.addStatusListener((status) {
           if (status == AnimationStatus.completed ||
               status == AnimationStatus.dismissed) {
             tuple.controller.dispose();
@@ -102,7 +102,7 @@ class _UiPowerPointsAnimationState extends State<UiPowerPointsAnimation>
   }
 
   AnimationControllerTuple _createAnimation({
-    required final Animatable<double> tweenSequence,
+    required Animatable<double> tweenSequence,
   }) {
     final controller = AnimationController(
       vsync: this,
@@ -119,7 +119,7 @@ class _UiPowerPointsAnimationState extends State<UiPowerPointsAnimation>
   }
 
   @override
-  Widget build(final BuildContext context) =>
+  Widget build(BuildContext context) =>
       Stack(fit: StackFit.expand, children: _icons.values.toList());
 }
 
@@ -134,7 +134,7 @@ class _UiTechPointIcon extends HookWidget {
   final MinMaxOffsetTuple rightOffset;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final icon = Icon(
       Icons.circle,
       size: 8,

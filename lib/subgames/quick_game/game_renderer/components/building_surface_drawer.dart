@@ -66,8 +66,8 @@ class BuildingSurfaceDrawer extends Component
     final drawableObjects = <_PlacingSurfaceComponent>[];
 
     void checkAndVerify({
-      required final Vector2 mapVector2,
-      required final int index,
+      required Vector2 mapVector2,
+      required int index,
     }) {
       final gameVector2 = GameVector2.fromMapVector2(mapVector2);
       final mapTileCell = gameVector2.toMapTileCell(isCorrectNegatives: false);
@@ -116,8 +116,8 @@ class BuildingSurfaceDrawer extends Component
   int? _selectedIndex;
   // ignore: use_setters_to_change_properties
   void _onSelect({
-    required final int index,
-    required final GameVector2 gameVector2,
+    required int index,
+    required GameVector2 gameVector2,
   }) {
     _selectedIndex = index;
     print('gameVector2: ${gameVector2.getPrintableString(origins)}');
@@ -173,7 +173,7 @@ class _PlacingSurfaceComponent extends PositionComponent
       game.dto.canvasCubit.state.tileResources.objects[type.tileId]!;
 
   @override
-  void update(final double dt) {
+  void update(double dt) {
     final newIsSelected = index == parent._selectedIndex;
     if (newIsSelected != _isSelected) {
       _isSelected = newIsSelected;
@@ -218,7 +218,7 @@ class _PlacingSurfaceComponent extends PositionComponent
   }
 
   @override
-  void render(final Canvas canvas) {
+  void render(Canvas canvas) {
     canvas.drawRRect(
       RRect.fromRectAndRadius(_rect, const Radius.circular(4)),
       isHovered ? _selectedBorderPaint : _borderPaint,
@@ -237,7 +237,7 @@ class _PlacingSurfaceComponent extends PositionComponent
   }
 
   @override
-  void onTapUp(final TapUpEvent event) {
+  void onTapUp(TapUpEvent event) {
     event.continuePropagation = true;
     onSelect();
     super.onTapUp(event);
@@ -246,8 +246,8 @@ class _PlacingSurfaceComponent extends PositionComponent
 
 class GuiFlatButton extends ButtonComponent {
   GuiFlatButton(
-    final String text, {
-    required final Color color,
+    String text, {
+    required Color color,
     super.size,
     super.onReleased,
     super.position,
@@ -274,7 +274,7 @@ class GuiFlatButton extends ButtonComponent {
 
 class GuiButtonBackground extends PositionComponent
     with HasAncestor<GuiFlatButton> {
-  GuiButtonBackground(final Color color) {
+  GuiButtonBackground(Color color) {
     _paint.color = color;
   }
   final _paint = Paint()..style = PaintingStyle.stroke;
@@ -295,7 +295,7 @@ class GuiButtonBackground extends PositionComponent
   );
 
   @override
-  void render(final Canvas canvas) {
+  void render(Canvas canvas) {
     canvas.drawRRect(_background, _paint);
   }
 }

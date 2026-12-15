@@ -22,7 +22,7 @@ class GlobalStatesProvider extends StatelessWidget {
   final GlobalServicesInitializer initializer;
 
   @override
-  Widget build(final BuildContext context) => MultiProvider(
+  Widget build(BuildContext context) => MultiProvider(
     providers: [
       ChangeNotifierProvider(create: UiTechPointsAnimationNotifier.new),
       ChangeNotifierProvider(create: UiPowerPointsAnimationNotifier.new),
@@ -30,9 +30,9 @@ class GlobalStatesProvider extends StatelessWidget {
       ChangeNotifierProvider.value(value: Di.get<UiLocaleResource>()),
       ChangeNotifierProvider(create: OnlineStatusService.new),
       Provider(
-        create: (final context) => AppServerpodClient(url: Envs.serverUrl),
+        create: (context) => AppServerpodClient(url: Envs.serverUrl),
       ),
-      Provider(create: (final context) => initializer.analyticsService),
+      Provider(create: (context) => initializer.analyticsService),
       Provider<WordByWordStorageKernelBootstrap>.value(value: Di.get()),
       Provider<LocalDbI>.value(value: Di.get()),
       ChangeNotifierProvider(create: WbwDictionary.provide),
@@ -41,14 +41,14 @@ class GlobalStatesProvider extends StatelessWidget {
       Provider(create: WordsRespository.new),
       Provider<AppSettingsRepository>.value(value: Di.get()),
       Provider(create: MechanicsCollection.getV1),
-      Provider(create: (final context) => AdManager()),
+      Provider(create: (context) => AdManager()),
       const BlocProvider(create: StatesStatusesCubit.new),
       Provider(create: ServicesCollection.new),
       Provider(create: UiThemeScheme.m3),
-      Provider(create: (final context) => context.read<UiThemeScheme>().text),
+      Provider(create: (context) => context.read<UiThemeScheme>().text),
       ChangeNotifierProvider<AppSettingsResource>.value(value: Di.get()),
     ],
-    builder: (final context, final child) => MultiBlocProvider(
+    builder: (context, child) => MultiBlocProvider(
       providers: [
         ChangeNotifierProvider(create: LevelFeaturesNotifier.new),
         ChangeNotifierProvider(create: UiKeyboardController.new),

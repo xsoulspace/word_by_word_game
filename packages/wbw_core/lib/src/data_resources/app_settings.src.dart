@@ -14,7 +14,7 @@ class AppSettingsResource extends ValueNotifier<AppSettingsModel> {
   final AppSettingsRepository appSettingsRepository;
   final UiLocaleResource uiLocaleResource;
 
-  Future<void> setSettings(final AppSettingsModel value) async {
+  Future<void> setSettings(AppSettingsModel value) async {
     this.value = value;
     await appSettingsRepository.setSettings(value);
   }
@@ -27,7 +27,7 @@ class AppSettingsResource extends ValueNotifier<AppSettingsModel> {
 
   ValueListenable<Locale> get locale => uiLocaleResource;
   UiLanguage get language => locale.value.language;
-  Future<void> updateLocale(final Locale? locale) async {
+  Future<void> updateLocale(Locale? locale) async {
     final result = await const LocaleLogic().updateLocale(
       newLocale: locale,
       oldLocale: value.locale,

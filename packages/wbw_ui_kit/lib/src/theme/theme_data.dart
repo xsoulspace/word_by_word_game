@@ -3,8 +3,8 @@ part of 'theme.dart';
 class AppThemeData {
   AppThemeData._();
   static ThemeData from({
-    required final ColorScheme colorScheme,
-    required final SurfaceColorScheme surfaceColorScheme,
+    required ColorScheme colorScheme,
+    required SurfaceColorScheme surfaceColorScheme,
   }) {
     final theme = ThemeData.from(
       colorScheme: colorScheme,

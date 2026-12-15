@@ -11,7 +11,7 @@ alwaysApply: false
 - Do not rely on strings, use enums.
 - Use context.read/context.select to subscribe to observable state in build methods.
 - If you create new file, make sure to check its intent. If it doesn't have an intent - create it.
-- Use EquatableMixin for classes.
+- Use Equatable for classes.
 
 **Intent and Implementation Consistency**
   *   Ensure that the implementation of `Resources`, `Commands`, and `UI components` strictly adheres to the definitions provided in their corresponding `SemanticIntents`.

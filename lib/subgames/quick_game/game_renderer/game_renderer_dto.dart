@@ -2,7 +2,7 @@ part of 'game_renderer.dart';
 
 class GameRendererDiDto {
   GameRendererDiDto.use({
-    required final BuildContext context,
+    required BuildContext context,
     required this.theme,
     required this.dialogController,
   }) : levelBloc = context.read(),
@@ -37,7 +37,7 @@ class GameRendererDiDto {
   final DialogController dialogController;
 
   FlameMultiBlocProvider getBlocsProviderComponent({
-    required final List<Component>? children,
+    required List<Component>? children,
   }) {
     final providers = <FlameBlocProvider<BlocBase<dynamic>, dynamic>>[
       FlameBlocProvider<LevelBloc, LevelBlocState>.value(value: levelBloc),

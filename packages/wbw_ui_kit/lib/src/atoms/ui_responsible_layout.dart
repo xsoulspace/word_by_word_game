@@ -70,8 +70,8 @@ class UiResponsiveLayout extends StatelessWidget {
   final Widget? desktop;
 
   @override
-  Widget build(final BuildContext context) => LayoutBuilder(
-    builder: (final context, final constraints) {
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) {
       final formFactor = UiPersistentFormFactors.of(context);
       if (formFactor.width case WidthFormFactor.desktop) {
         return desktop ?? tablet ?? mobile;

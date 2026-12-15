@@ -13,6 +13,6 @@ class UiCheckboxListTile extends StatelessWidget {
   final Widget? title;
 
   @override
-  Widget build(final BuildContext context) =>
+  Widget build(BuildContext context) =>
       CheckboxListTile(value: value, onChanged: onChanged, title: title);
 }

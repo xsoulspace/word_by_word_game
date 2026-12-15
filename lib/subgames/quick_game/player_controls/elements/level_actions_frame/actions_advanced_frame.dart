@@ -10,7 +10,7 @@ class UIActionFrameAdvanced extends StatelessWidget with TechLevelMixin {
   const UIActionFrameAdvanced({super.key});
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final locale = useLocale(context);
     final playersBloc = context.watch<LevelPlayersBloc>();
     final isPlayerFocused = playersBloc.isPlayerFocused;
@@ -18,7 +18,7 @@ class UIActionFrameAdvanced extends StatelessWidget with TechLevelMixin {
       'tent',
     );
     final isPoweringEngineAvailable = context.select<TechnologiesCubit, bool>(
-      (final cubit) =>
+      (cubit) =>
           cubit.isTechLevelUnlocked(TechnologyLevelIndex.takeOffAndLanding),
     );
     final hotAirBalloonActions = [
@@ -70,8 +70,8 @@ class UIActionFrameAdvanced extends StatelessWidget with TechLevelMixin {
     ];
 
     final views = [
-      if (isPlayerFocused) ...hotAirBalloonActions.map((final e) => e.tabView),
-      if (isTentFocused) ...tentActions.map((final e) => e.tabView),
+      if (isPlayerFocused) ...hotAirBalloonActions.map((e) => e.tabView),
+      if (isTentFocused) ...tentActions.map((e) => e.tabView),
       // const _TechnologyTabView(),
     ];
     final tabs = [
@@ -96,7 +96,7 @@ class UIActionFrameAdvanced extends StatelessWidget with TechLevelMixin {
     return DefaultTabController(
       length: tabs.length,
       child: Builder(
-        builder: (final context) => Column(
+        builder: (context) => Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             ConstrainedBox(
@@ -112,10 +112,10 @@ class UIActionFrameAdvanced extends StatelessWidget with TechLevelMixin {
                     isScrollable: true,
                     tabs: tabs
                         .mapIndexed(
-                          (final index, final e) => Tab(
+                          (index, e) => Tab(
                             height: 36,
                             child: FocusableActionDetector(
-                              onShowHoverHighlight: (final isHovered) {
+                              onShowHoverHighlight: (isHovered) {
                                 if (isHovered) {
                                   DefaultTabController.of(
                                     context,
@@ -157,7 +157,7 @@ class _ActionsTabView extends StatelessWidget {
   const _ActionsTabView({super.key});
 
   @override
-  Widget build(final BuildContext context) => const Row(
+  Widget build(BuildContext context) => const Row(
     children: [
       Flexible(child: HeatEngineView()),
       HotAirBaloonActionsView(),

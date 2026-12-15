@@ -12,23 +12,23 @@ typedef PlayerProfileModelId = String;
 abstract class PlayerProfileModel with _$PlayerProfileModel {
   @JsonSerializable(explicitToJson: true)
   const factory PlayerProfileModel({
-    required final PlayerProfileModelId id,
-    required final int colorValue,
-    required final String name,
+    required PlayerProfileModelId id,
+    required int colorValue,
+    required String name,
     @JsonKey(
       fromJson: PlayerProfileModel._highscoreFromJson,
       toJson: PlayerProfileModel._highscoreToJson,
     )
     @Default({})
-    final Map<CanvasDataModelId, PlayerLevelHighscoreModel> levelsHighscores,
-    @Default(PlayerHighscoreModel.empty) final PlayerHighscoreModel highscore,
+    Map<CanvasDataModelId, PlayerLevelHighscoreModel> levelsHighscores,
+    @Default(PlayerHighscoreModel.empty) PlayerHighscoreModel highscore,
   }) = _PlayerProfileModel;
   const PlayerProfileModel._();
-  factory PlayerProfileModel.fromJson(final Map<String, dynamic> json) =>
+  factory PlayerProfileModel.fromJson(Map<String, dynamic> json) =>
       _$PlayerProfileModelFromJson(json);
   factory PlayerProfileModel.create({
-    required final String name,
-    required final int colorValue,
+    required String name,
+    required int colorValue,
   }) => PlayerProfileModel(
     colorValue: colorValue,
     id: IdCreator.create(),
@@ -43,17 +43,17 @@ abstract class PlayerProfileModel with _$PlayerProfileModel {
   Color get color => Color(colorValue);
 
   static Map<CanvasDataModelId, PlayerLevelHighscoreModel> _highscoreFromJson(
-    final Map<String, dynamic> json,
+    Map<String, dynamic> json,
   ) => json.map(
-    (final key, final value) => MapEntry(
+    (key, value) => MapEntry(
       CanvasDataModelId.fromJson(key),
       PlayerLevelHighscoreModel.fromJson(value),
     ),
   );
 
   static Map<String, dynamic> _highscoreToJson(
-    final Map<CanvasDataModelId, PlayerLevelHighscoreModel> map,
-  ) => map.map((final key, final value) => MapEntry(key.value, value.toJson()));
+    Map<CanvasDataModelId, PlayerLevelHighscoreModel> map,
+  ) => map.map((key, value) => MapEntry(key.value, value.toJson()));
 }
 
 @immutable
@@ -61,14 +61,14 @@ abstract class PlayerProfileModel with _$PlayerProfileModel {
 abstract class PlayerHighscoreModel with _$PlayerHighscoreModel {
   @JsonSerializable(explicitToJson: true)
   const factory PlayerHighscoreModel({
-    @Default(0) final int maxWordsCount,
-    @Default(0) final int maxLettersCount,
-    @Default(0) final int totalWordsCount,
-    @Default(0) final int totalLettersCount,
-    @Default(ScoreModel.zero) final ScoreModel score,
+    @Default(0) int maxWordsCount,
+    @Default(0) int maxLettersCount,
+    @Default(0) int totalWordsCount,
+    @Default(0) int totalLettersCount,
+    @Default(ScoreModel.zero) ScoreModel score,
   }) = _PlayerHighscoreModel;
   const PlayerHighscoreModel._();
-  factory PlayerHighscoreModel.fromJson(final Map<String, dynamic> json) =>
+  factory PlayerHighscoreModel.fromJson(Map<String, dynamic> json) =>
       _$PlayerHighscoreModelFromJson(json);
 
   static const empty = PlayerHighscoreModel();
@@ -82,13 +82,13 @@ abstract class PlayerHighscoreModel with _$PlayerHighscoreModel {
 abstract class PlayerLevelHighscoreModel with _$PlayerLevelHighscoreModel {
   @JsonSerializable(explicitToJson: true)
   const factory PlayerLevelHighscoreModel({
-    required final CanvasDataModelId levelId,
-    @Default(0) final double maxDistance,
-    @Default(0) final double totalDistance,
-    @Default(0) final double landingsCount,
-    @Default(0) final double flightTime,
+    required CanvasDataModelId levelId,
+    @Default(0) double maxDistance,
+    @Default(0) double totalDistance,
+    @Default(0) double landingsCount,
+    @Default(0) double flightTime,
   }) = _PlayerLevelHighscoreModel;
   const PlayerLevelHighscoreModel._();
-  factory PlayerLevelHighscoreModel.fromJson(final Map<String, dynamic> json) =>
+  factory PlayerLevelHighscoreModel.fromJson(Map<String, dynamic> json) =>
       _$PlayerLevelHighscoreModelFromJson(json);
 }

@@ -1,7 +1,7 @@
 part of 'level_start_dialog.dart';
 
 class _LevelStartDialogUxStateDiDto {
-  _LevelStartDialogUxStateDiDto.use(final BuildContext context)
+  _LevelStartDialogUxStateDiDto.use(BuildContext context)
     : globalGameBloc = context.read(),
       mechanics = context.read(),
       appSettingsNotifier = context.read(),
@@ -19,7 +19,7 @@ class _LevelStartDialogUxStateDiDto {
 }
 
 class LevelStartDialogUxNotifier extends ValueNotifier<String> {
-  LevelStartDialogUxNotifier({required final BuildContext context})
+  LevelStartDialogUxNotifier({required BuildContext context})
     : dto = _LevelStartDialogUxStateDiDto.use(context),
       super('') {
     onLoad();
@@ -43,15 +43,15 @@ class LevelStartDialogUxNotifier extends ValueNotifier<String> {
 
   PlayerCharacterModel? character;
 
-  bool checkIsCharacterSelected(final PlayerCharacterModel char) =>
+  bool checkIsCharacterSelected(PlayerCharacterModel char) =>
       character?.id == char.id;
-  void onCharacterPressed(final PlayerCharacterModel newCharacter) {
+  void onCharacterPressed(PlayerCharacterModel newCharacter) {
     character = newCharacter;
     notifyListeners();
   }
 
   final playersIds = <PlayerProfileModelId>[];
-  void onPlayerSelected(final PlayerProfileModel profile) {
+  void onPlayerSelected(PlayerProfileModel profile) {
     final index = playersIds.indexOf(profile.id);
     if (index >= 0) {
       playersIds.removeAt(index);
@@ -61,10 +61,10 @@ class LevelStartDialogUxNotifier extends ValueNotifier<String> {
     notifyListeners();
   }
 
-  bool checkIsPlayerSelected(final PlayerProfileModel player) =>
+  bool checkIsPlayerSelected(PlayerProfileModel player) =>
       playersIds.contains(player.id);
 
-  void onPlayerProfileCreated(final PlayerProfileModel profile) {
+  void onPlayerProfileCreated(PlayerProfileModel profile) {
     unawaited(
       dto.globalGameBloc.onCreatePlayerProfile(
         CreatePlayerProfileEvent(profile: profile),
@@ -75,7 +75,7 @@ class LevelStartDialogUxNotifier extends ValueNotifier<String> {
 
   bool shouldStartTutorial = false;
   // ignore: avoid_positional_boolean_parameters
-  void changeShouldStartTutorial(final bool? isTutorialEnabled) {
+  void changeShouldStartTutorial(bool? isTutorialEnabled) {
     shouldStartTutorial = isTutorialEnabled ?? false;
     notifyListeners();
   }
@@ -84,7 +84,7 @@ class LevelStartDialogUxNotifier extends ValueNotifier<String> {
       .allDisabled
       .copyWith(isTechnologiesEnabled: kDebugMode);
   void changeFeaturesSettings(
-    final LevelFeaturesSettingsModel Function(LevelFeaturesSettingsModel old)
+    LevelFeaturesSettingsModel Function(LevelFeaturesSettingsModel old)
     update,
   ) {
     featuresSettings = update(featuresSettings);
@@ -94,7 +94,7 @@ class LevelStartDialogUxNotifier extends ValueNotifier<String> {
   /// target language is used to show associated words in that language
   /// for example in technologies
   late UiLanguage wordsLanguage = dto.appSettingsNotifier.language;
-  void changeWordsLanguage(final UiLanguage lang) {
+  void changeWordsLanguage(UiLanguage lang) {
     wordsLanguage = lang;
     notifyListeners();
   }
@@ -102,8 +102,8 @@ class LevelStartDialogUxNotifier extends ValueNotifier<String> {
   /// !imporant:
   /// this function will always start completely new game
   Future<void> onStartNewGame({
-    required final BuildContext context,
-    required final CanvasDataModelId canvasId,
+    required BuildContext context,
+    required CanvasDataModelId canvasId,
   }) async {
     if (dto.statesStatusesCubit.isLoading) return;
     dto.statesStatusesCubit.onChangeLevelStateStatus(
@@ -132,13 +132,13 @@ class LevelStartDialogUxNotifier extends ValueNotifier<String> {
     pathsController.toPlayableLevel(id: level.id);
   }
 
-  Future<void> onDeleteLevel(final CanvasDataModelId id) async {
+  Future<void> onDeleteLevel(CanvasDataModelId id) async {
     await dto.globalGameBloc.onRemoveLevelSave(id);
   }
 
   Future<void> onContinueFromSamePlace({
-    required final CanvasDataModelId id,
-    required final BuildContext context,
+    required CanvasDataModelId id,
+    required BuildContext context,
   }) async {
     if (dto.statesStatusesCubit.isLoading) return;
     dto.statesStatusesCubit.onChangeLevelStateStatus(
@@ -172,7 +172,7 @@ class LevelStartDialogUxNotifier extends ValueNotifier<String> {
     pathsController.toPlayableLevel(id: id);
   }
 
-  void onReturnToLevels(final BuildContext context) {
+  void onReturnToLevels(BuildContext context) {
     AppPathsController.of(context).toLevels();
   }
 

@@ -8,10 +8,10 @@ import 'package:word_by_word_game/subgames/subgames.dart';
 class UiWordActions extends StatelessWidget {
   const UiWordActions({super.key});
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final state = context.read<GuiWordCompositionCubit>();
     final phaseType = context.select<LevelBloc, GamePhaseType>(
-      (final s) => s.state.phaseType,
+      (s) => s.state.phaseType,
     );
     final List<Widget> children = switch (phaseType) {
       GamePhaseType.entryWord => [
@@ -55,9 +55,9 @@ class ActionConfirmWordButton extends StatelessWidget {
   const ActionConfirmWordButton({super.key});
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final phaseType = context.select<LevelBloc, GamePhaseType>(
-      (final s) => s.state.phaseType,
+      (s) => s.state.phaseType,
     );
     if (phaseType case GamePhaseType.entryWord) {
       return TutorialFrame(
@@ -76,9 +76,9 @@ class UIAddWordToDictionaryButton extends StatelessWidget {
   const UIAddWordToDictionaryButton({required this.onPressed, super.key});
   final VoidCallback onPressed;
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final warning = context.select<LevelBloc, WordWarning>(
-      (final s) => s.state.wordWarning,
+      (s) => s.state.wordWarning,
     );
     return Tooltip(
       message: S.of(context).addToDictionary,
@@ -94,12 +94,12 @@ class UiConfirmWordButton extends StatelessWidget {
   const UiConfirmWordButton({required this.onPressed, super.key});
   final VoidCallback onPressed;
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final warning = context.select<LevelBloc, WordWarning>(
-      (final s) => s.state.wordWarning,
+      (s) => s.state.wordWarning,
     );
     final currentWord = context.select<LevelBloc, String>(
-      (final s) => s.state.currentWord.fullWord,
+      (s) => s.state.currentWord.fullWord,
     );
     final textTheme = context.textTheme;
     final mechanics = context.read<MechanicsCollection>();
@@ -147,7 +147,7 @@ class UIToEndTurnButton extends StatelessWidget {
   const UIToEndTurnButton({required this.onPressed, super.key});
   final VoidCallback onPressed;
   @override
-  Widget build(final BuildContext context) => UiTextButton.icon(
+  Widget build(BuildContext context) => UiTextButton.icon(
     text: S.of(context).applyAndEndTurn,
     onPressed: onPressed,
     icon: UiAssetsIcons.fire,
@@ -159,7 +159,7 @@ class UIToEndTurnButton extends StatelessWidget {
 class UiSuggestionsButton extends StatelessWidget {
   const UiSuggestionsButton({super.key});
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final locale = useLocale(context);
     return UiTextButton.icon(
       isLongButton: true,
@@ -189,7 +189,7 @@ class UiPauseButton extends StatelessWidget {
   const UiPauseButton({super.key});
 
   @override
-  Widget build(final BuildContext context) => TutorialFrame(
+  Widget build(BuildContext context) => TutorialFrame(
     highlightPosition: Alignment.topCenter,
     uiKey: TutorialUiItem.pauseIconButton,
     child: UiIconButton(

@@ -15,7 +15,7 @@ class TechnologyMechanics {
 
   /// returns if even one language is unlocked
   bool checkIsUnlockedInSomeLanguages({
-    required final TechnologyUnlockConditionModel unlockCondition,
+    required TechnologyUnlockConditionModel unlockCondition,
   }) {
     for (final language in UiLanguage.all) {
       final result = checkIsUnlockedForLanguage(
@@ -28,8 +28,8 @@ class TechnologyMechanics {
   }
 
   TechUnlockStatusTuple checkIsUnlockedForLanguage({
-    required final TechnologyUnlockConditionModel? unlockCondition,
-    final UiLanguage? language,
+    required TechnologyUnlockConditionModel? unlockCondition,
+    UiLanguage? language,
   }) {
     final lang = language ?? LocalizedMap.getCurrentLanguage();
     final words = unlockCondition?.languageWords[lang];
@@ -62,7 +62,7 @@ class TechnologyMechanics {
 
   ({double allRequiredScore, double allInvestedScore, bool isUnlocked})
   getResearchPointsToUnlock({
-    required final TechnologyUnlockConditionModel unlockCondition,
+    required TechnologyUnlockConditionModel unlockCondition,
   }) {
     double allRequiredScore = 0;
     double allInvestedScore = 0;
@@ -87,7 +87,7 @@ class TechnologyMechanics {
 
   ({double requiredScore, double investedScore})
   _calculateResearchPointsToUnlock({
-    required final List<UsefulWordModel> words,
+    required List<UsefulWordModel> words,
   }) {
     double requiredScore = 0;
     double investedScore = 0;
@@ -105,9 +105,9 @@ class TechnologyMechanics {
     List<double> scoresByLevel,
   })
   getCurrentAchievedLevelIndex({
-    required final ScoreModel allInvesetedScore,
-    required final List<TechnologyLevelTuple> levels,
-    required final Map<TechnologyModelId, TechnologyModel> technologies,
+    required ScoreModel allInvesetedScore,
+    required List<TechnologyLevelTuple> levels,
+    required Map<TechnologyModelId, TechnologyModel> technologies,
   }) {
     double allScoreLeft = allInvesetedScore.value;
     final scoresByLevel = <double>[];
@@ -121,7 +121,7 @@ class TechnologyMechanics {
       if (level.title.isEmpty) continue;
 
       final scoreNeeded = level.technologies
-          .map((final e) {
+          .map((e) {
             final technology = technologies[e];
             if (technology == null) return 0.0;
             final (
@@ -134,7 +134,7 @@ class TechnologyMechanics {
             allScoreLeft += allInvestedScore;
             return allRequiredScore;
           })
-          .reduce((final a, final b) => a + b);
+          .reduce((a, b) => a + b);
       scoresByLevel.add(scoreNeeded);
     }
 

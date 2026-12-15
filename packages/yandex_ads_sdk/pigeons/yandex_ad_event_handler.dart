@@ -21,5 +21,5 @@ class YandexAdEventNotifyCall {
 /// Event Handler for java only implmentation and strong type conversion
 @HostApi()
 abstract class YandexAdEventHandler {
-  void notifyListeners(final YandexAdEventNotifyCall notifyCall);
+  void notifyListeners(YandexAdEventNotifyCall notifyCall);
 }

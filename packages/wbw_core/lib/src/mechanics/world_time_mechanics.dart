@@ -16,9 +16,9 @@ class WorldTimeMechanics implements Loadable {
   void _cancelTimer() => timer.cancel();
 
   final _listeners = <ValueChanged<WorldTimeMechanics>>{};
-  void addListener(final ValueChanged<WorldTimeMechanics> listener) =>
+  void addListener(ValueChanged<WorldTimeMechanics> listener) =>
       _listeners.add(listener);
-  void removeListener(final ValueChanged<WorldTimeMechanics> listener) =>
+  void removeListener(ValueChanged<WorldTimeMechanics> listener) =>
       _listeners.remove(listener);
   void notifyListeners() {
     for (final listener in _listeners) {
@@ -41,7 +41,7 @@ class WorldTimeMechanics implements Loadable {
   bool get paused => speedDelta == 0;
   bool get isSpeed => _currentSpeed == _defaultSpeed;
   bool get isSpeed2 => _currentSpeed == _defaultSpeed + (_speedStep * 2);
-  set paused(final bool isPaused) {
+  set paused(bool isPaused) {
     if (isPaused) {
       _currentSpeed = 0;
     } else {
@@ -51,7 +51,7 @@ class WorldTimeMechanics implements Loadable {
 
   WorldDateTimeModel _datetime = WorldDateTimeModel.zero;
   WorldDateTimeModel get dateTime => _datetime;
-  void useDateTime(final WorldDateTimeModel datetime) {
+  void useDateTime(WorldDateTimeModel datetime) {
     _datetime = datetime;
     notifyListeners();
   }
@@ -72,7 +72,7 @@ class WorldTimeMechanics implements Loadable {
   }
 
   /// Run this method when the player should initialize the
-  void onInitLevel({required final WorldDateTimeModel worldDateTime}) {
+  void onInitLevel({required WorldDateTimeModel worldDateTime}) {
     useDateTime(worldDateTime);
     resume();
   }
@@ -82,7 +82,7 @@ class WorldTimeMechanics implements Loadable {
     pause();
   }
 
-  void calculateNextDateTime(final lib_async.Timer timer) {
+  void calculateNextDateTime(lib_async.Timer timer) {
     if (paused) return;
     final nextDateTime = _datetime.copyWith(
       second: _datetime.second + speedDelta,

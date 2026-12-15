@@ -22,7 +22,7 @@ class GameMenuButtonPainter extends CustomPainter {
   final double radius;
 
   @override
-  void paint(final Canvas canvas, final Size size) {
+  void paint(Canvas canvas, Size size) {
     final paint = Paint();
     final rect = Offset.zero & size;
     final r = Radius.circular(radius);
@@ -57,7 +57,7 @@ class GameMenuButtonPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant final GameMenuButtonPainter oldDelegate) =>
+  bool shouldRepaint(covariant GameMenuButtonPainter oldDelegate) =>
       oldDelegate.styleType != styleType ||
       oldDelegate.color != color ||
       oldDelegate.borderColor != borderColor ||

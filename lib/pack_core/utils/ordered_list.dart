@@ -12,12 +12,12 @@ class MutableOrderedList<V> with Iterable<V> {
 
   /// Adds item with validation
   @mustCallSuper
-  void add(final V value) {
+  void add(V value) {
     _items.add(value);
   }
 
   @mustCallSuper
-  void remove(final V value) {
+  void remove(V value) {
     _items.remove(value);
   }
 
@@ -38,27 +38,27 @@ class ImmutableOrderedList<V> with Iterable<V> {
   Iterator<V> get iterator => _items.iterator;
 
   /// Assigns all items from a map
-  void assignAll(final List<V> items) {
+  void assignAll(List<V> items) {
     _items = items.unmodifiable;
   }
 
   /// Adds item with validation
   @mustCallSuper
-  void add(final V value) {
+  void add(V value) {
     _items = [..._items, value].unmodifiable;
   }
 
   /// Adds item with validation if it doesn't already exist
   @mustCallSuper
-  bool addUnique(final V value) {
+  bool addUnique(V value) {
     if (_items.contains(value)) return false;
     add(value);
     return true;
   }
 
   @mustCallSuper
-  void remove(final V value) {
-    _items = _items.where((final item) => item != value).toList().unmodifiable;
+  void remove(V value) {
+    _items = _items.where((item) => item != value).toList().unmodifiable;
   }
 
   @mustCallSuper

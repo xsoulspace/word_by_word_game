@@ -4,7 +4,7 @@ class DebugSurface extends Component
     with HasGameRef<EditorRendererGame>, HasEditorRef {
   material.Paint get _paint => Palette.grey.withAlpha(60).paint();
 
-  void _renderLines(final material.Canvas canvas) {
+  void _renderLines(material.Canvas canvas) {
     final offsetOrigin = getOffsetOrigin();
     for (var col = 0; col < tileColumns; col++) {
       final double x = offsetOrigin.x + (col * kTileDimension).toDouble();
@@ -18,7 +18,7 @@ class DebugSurface extends Component
   }
 
   @override
-  void render(final material.Canvas canvas) {
+  void render(material.Canvas canvas) {
     super.render(canvas);
     _renderLines(canvas);
   }

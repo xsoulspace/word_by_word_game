@@ -31,7 +31,7 @@ class _EasyInState extends State<EasyIn> with SingleTickerProviderStateMixin {
       curve: Curves.easeInOutSine,
     );
     _animation = Tween<double>(begin: 0, end: 20).animate(curve)
-      ..addStatusListener((final status) async {
+      ..addStatusListener((status) async {
         if (!mounted) return;
         if (status == AnimationStatus.completed) {
           await controller.reverse();
@@ -56,14 +56,14 @@ class _EasyInState extends State<EasyIn> with SingleTickerProviderStateMixin {
   }
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final controller = _controller;
     final animation = _animation;
     if (controller == null || animation == null) return widget.child;
 
     final child = AnimatedBuilder(
       animation: controller,
-      builder: (final context, final child) => Transform.translate(
+      builder: (context, child) => Transform.translate(
         offset: Offset(0, -15 + animation.value),
         child: widget.child,
       ),

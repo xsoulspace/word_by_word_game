@@ -4,7 +4,7 @@ version: 0.0.1
 publish_to: "none"
 # homepage:
 environment:
-  sdk: ^3.9.0
+  sdk: ^3.14.0
 
 resolution: workspace
 
@@ -21,7 +21,7 @@ dependencies:
   russian_words: ^0.2.0
   sembast: ^3.8.9+1
   sembast_web: ^2.4.5+1
-  serverpod_flutter: ^3.4.11
+  serverpod_flutter: ^4.2.0
   tar: ^2.0.2
   universal_io: ^2.3.1
   wbw_client:

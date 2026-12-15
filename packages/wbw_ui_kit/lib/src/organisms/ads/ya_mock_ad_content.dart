@@ -4,5 +4,5 @@ class YandexAdContent extends StatelessWidget {
   const YandexAdContent({super.key});
 
   @override
-  Widget build(final BuildContext context) => Container();
+  Widget build(BuildContext context) => Container();
 }

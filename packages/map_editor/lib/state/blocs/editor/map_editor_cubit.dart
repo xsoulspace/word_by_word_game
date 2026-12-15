@@ -10,12 +10,12 @@ part 'map_editor_cubit.freezed.dart';
 
 @freezed
 abstract class MapEditorBlocState with _$MapEditorBlocState {
-  const factory MapEditorBlocState({@Default(false) final bool isEditing}) =
+  const factory MapEditorBlocState({@Default(false) bool isEditing}) =
       _MapEditorBlocState;
 }
 
 class MapEditorCubitDto {
-  MapEditorCubitDto.use(final BuildContext context)
+  MapEditorCubitDto.use(BuildContext context)
     : drawerCubit = context.read();
   final EditorDrawerCubit drawerCubit;
 }
@@ -24,7 +24,7 @@ class MapEditorCubit extends Cubit<MapEditorBlocState> {
   MapEditorCubit({required this.dto}) : super(const MapEditorBlocState());
   final MapEditorCubitDto dto;
   // ignore: avoid_positional_boolean_parameters
-  Future<void> onChangeIsEditing(final bool isEditing) async {
+  Future<void> onChangeIsEditing(bool isEditing) async {
     emit(state.copyWith(isEditing: isEditing));
   }
 

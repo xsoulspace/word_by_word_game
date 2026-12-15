@@ -15,7 +15,7 @@ class UiDebugSideBar extends StatelessWidget {
   const UiDebugSideBar({super.key});
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final debugCubit = context.watch<DebugCubit>();
     if (!debugCubit.state.isDebugPaneVisible) return const SizedBox();
     return Stack(
@@ -24,11 +24,11 @@ class UiDebugSideBar extends StatelessWidget {
           child: Container().blurred(borderRadius: BorderRadius.circular(16)),
         ),
         BlocProvider(
-          create: (final context) => UiDebugSideBarCubit(
+          create: (context) => UiDebugSideBarCubit(
             dto: UiDebugSideBarCubitDto(context: context),
           ),
           child: Builder(
-            builder: (final context) => const UiDebugSideBarBody(),
+            builder: (context) => const UiDebugSideBarBody(),
           ),
         ),
       ],
@@ -40,7 +40,7 @@ class UiDebugSideBarBody extends StatelessWidget {
   const UiDebugSideBarBody({super.key});
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final screenCubit = context.watch<UiDebugSideBarCubit>();
     final levelPlayerBloc = context.watch<LevelPlayersBloc>();
     final debugCubit = context.watch<DebugCubit>();
@@ -202,7 +202,7 @@ class _DictionaryLengthButton extends HookWidget {
   const _DictionaryLengthButton();
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final lengthNotifier = useState(0);
     return FilledButton.tonal(
       onPressed: () async {
@@ -219,7 +219,7 @@ class _WorldTime extends StatelessWidget {
   const _WorldTime();
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final worldTime = context.read<MechanicsCollection>().worldTime;
     context.watch<GlobalGameBloc>();
 

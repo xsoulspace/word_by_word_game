@@ -5,7 +5,7 @@ class NotificationsOverlay extends StatelessWidget {
   const NotificationsOverlay({super.key});
 
   @override
-  Widget build(final BuildContext context) => const Stack(
+  Widget build(BuildContext context) => const Stack(
     children: [
       Positioned(
         top: 20,

@@ -20,7 +20,7 @@ class UiIconButton extends HookWidget {
   final VoidCallback? onPressed;
   bool get isEnabled => onPressed != null;
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final state = useUiIconButtonState();
     const dimension = 32.0;
     final theme = Theme.of(context);

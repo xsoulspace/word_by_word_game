@@ -35,35 +35,35 @@ enum PlayerStartPointType {
 abstract class LevelModel with _$LevelModel {
   @JsonSerializable(explicitToJson: true)
   const factory LevelModel({
-    required final LevelPlayersModel players,
-    required final LevelCharactersModel characters,
+    required LevelPlayersModel players,
+    required LevelCharactersModel characters,
 
     /// update this field on every save to get recent save and sort by it
-    final DateTime? updatedAt,
-    @Default(TilesetType.whiteBlack) final TilesetType tilesetType,
-    @Default([]) final List<WeatherModel> weathers,
-    @Default(WindModel.zero) final WindModel wind,
+    DateTime? updatedAt,
+    @Default(TilesetType.whiteBlack) TilesetType tilesetType,
+    @Default([]) List<WeatherModel> weathers,
+    @Default(WindModel.zero) WindModel wind,
 
     /// To get [CanvasDataModel] use [TemplateLevelModel.canvasData]
     /// comparing [LevelModel.canvasDataId] with [TemplateLevelModel.id]
-    @Default(CanvasDataModelId.empty) final CanvasDataModelId canvasDataId,
-    @Default(CurrentWordModel()) final CurrentWordModel currentWord,
-    @Default({}) final Map<FullWordString, PlayerProfileModelId> words,
-    @Default('') final String latestWord,
-    @Default(GamePhaseType.entryWord) final GamePhaseType phaseType,
+    @Default(CanvasDataModelId.empty) CanvasDataModelId canvasDataId,
+    @Default(CurrentWordModel()) CurrentWordModel currentWord,
+    @Default({}) Map<FullWordString, PlayerProfileModelId> words,
+    @Default('') String latestWord,
+    @Default(GamePhaseType.entryWord) GamePhaseType phaseType,
     @Default(EnergyMultiplierType.m1)
-    final EnergyMultiplierType actionMultiplier,
-    @Default(WorldDateTimeModel.zero) final WorldDateTimeModel dateTime,
-    @Default(WorldDateTimeModel.zero) final WorldDateTimeModel lastDateTime,
+    EnergyMultiplierType actionMultiplier,
+    @Default(WorldDateTimeModel.zero) WorldDateTimeModel dateTime,
+    @Default(WorldDateTimeModel.zero) WorldDateTimeModel lastDateTime,
     @Default(TechnologyTreeProgressModel.empty)
-    final TechnologyTreeProgressModel technologyTreeProgress,
+    TechnologyTreeProgressModel technologyTreeProgress,
     @Default(LevelFeaturesSettingsModel.allDisabled)
-    final LevelFeaturesSettingsModel featuresSettings,
+    LevelFeaturesSettingsModel featuresSettings,
     @JsonKey(fromJson: uiLanguageFromJson, toJson: uiLanguageToJson)
     @Default(defaultLanguage)
-    final UiLanguage wordsLanguage,
+    UiLanguage wordsLanguage,
     @Default(PlayerStartPointType.fromSpawnPoint)
-    final PlayerStartPointType playerStartPoint,
+    PlayerStartPointType playerStartPoint,
 
     /// use these objects to save any objectss from any layer
     @Default({})
@@ -71,13 +71,13 @@ abstract class LevelModel with _$LevelModel {
       fromJson: CanvasDataModel.objectsFromJson,
       toJson: CanvasDataModel.objectsToJson,
     )
-    final Map<Gid, RenderObjectModel> canvasObjects,
+    Map<Gid, RenderObjectModel> canvasObjects,
 
     /// savable layers
-    @Default([]) final List<LayerModel> canvasLayers,
+    @Default([]) List<LayerModel> canvasLayers,
   }) = _LevelModel;
   const LevelModel._();
-  factory LevelModel.fromJson(final Map<String, dynamic> json) =>
+  factory LevelModel.fromJson(Map<String, dynamic> json) =>
       _$LevelModelFromJson(json);
   CanvasDataModelId get id => canvasDataId;
 }

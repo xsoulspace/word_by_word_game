@@ -65,6 +65,6 @@ class UiAspectRatioBox extends StatelessWidget {
   final double aspectRatio;
 
   @override
-  Widget build(final BuildContext context) =>
+  Widget build(BuildContext context) =>
       AspectRatio(aspectRatio: aspectRatio, child: child);
 }

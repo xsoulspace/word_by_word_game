@@ -35,14 +35,14 @@ abstract base class WbwDictionaryLocalSourceBase {
   }
 
   Future<void> writeWordsList<T>({
-    required final UiLanguage language,
-    required final List<T> data,
-    required final WordMeaningTuple? Function(T) converter,
+    required UiLanguage language,
+    required List<T> data,
+    required WordMeaningTuple? Function(T) converter,
   }) async {
     if (_isNotInitialized) return;
     return _eDb.transaction(
       // ignore: avoid_function_literals_in_foreach_calls
-      (final txn) async {
+      (txn) async {
         final futures = <Future>{};
         for (final row in data) {
           final tuple = converter(row);
@@ -62,13 +62,13 @@ abstract base class WbwDictionaryLocalSourceBase {
   }
 
   Future<void> writeWordsStream<T>({
-    required final UiLanguage language,
-    required final Stream<T> Function() callback,
-    required final WordMeaningTuple? Function(T) converter,
+    required UiLanguage language,
+    required Stream<T> Function() callback,
+    required WordMeaningTuple? Function(T) converter,
   }) async {
     if (_isNotInitialized) return;
     return _eDb.transaction(
-      (final txn) async => callback().forEach((final e) async {
+      (txn) async => callback().forEach((e) async {
         final tuple = converter(e);
         if (tuple == null) return;
         await _store.record(_getRecordKeyByMeaning(language, tuple)).put(txn, {
@@ -81,13 +81,13 @@ abstract base class WbwDictionaryLocalSourceBase {
   }
 
   String _getRecordKeyByMeaning(
-    final UiLanguage language,
-    final WordMeaningTuple tuple,
+    UiLanguage language,
+    WordMeaningTuple tuple,
   ) => '${language.code}:${tuple.word}';
 
   Future<void> writeWord(
-    final WordMeaningRequestTuple tuple, {
-    required final String meaning,
+    WordMeaningRequestTuple tuple, {
+    required String meaning,
   }) async {
     if (_isNotInitialized) return;
     await _store.record(tuple._dbKey).put(_eDb, {
@@ -97,7 +97,7 @@ abstract base class WbwDictionaryLocalSourceBase {
     });
   }
 
-  Future<String> getWordMeaning(final WordMeaningRequestTuple tuple) async {
+  Future<String> getWordMeaning(WordMeaningRequestTuple tuple) async {
     if (_isNotInitialized) return '';
     final record = await _store.record(tuple._dbKey).get(_eDb);
     final meaning = record?['meaning'];
@@ -109,7 +109,7 @@ abstract base class WbwDictionaryLocalSourceBase {
   Future<int> getDictionaryLength() => _store.query().count(_eDb);
 
   /// returns valid or not
-  Future<bool> checkWord(final WordMeaningRequestTuple tuple) async {
+  Future<bool> checkWord(WordMeaningRequestTuple tuple) async {
     if (_isNotInitialized) return false;
     final record = await _store.record(tuple._dbKey).get(_eDb);
     return record != null;

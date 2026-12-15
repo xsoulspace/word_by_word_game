@@ -223,7 +223,7 @@ return $default(_that.isChoosing,_that.nearestObjectIds,_that.isNearestObjectsLo
 
 
 class _GuiFcoNotifierState implements GuiFocusableObjectsNotifierState {
-  const _GuiFcoNotifierState({this.isChoosing = false, final  List<Gid> nearestObjectIds = const [], this.isNearestObjectsLoaded = false, this.focusedObjectId = Gid.empty}): _nearestObjectIds = nearestObjectIds;
+  const _GuiFcoNotifierState({this.isChoosing = false,  List<Gid> nearestObjectIds = const [], this.isNearestObjectsLoaded = false, this.focusedObjectId = Gid.empty}): _nearestObjectIds = nearestObjectIds;
   
 
 @override@JsonKey() final  bool isChoosing;

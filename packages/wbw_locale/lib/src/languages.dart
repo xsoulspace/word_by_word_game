@@ -27,7 +27,7 @@ extension WordsLanguagesX on WordsLanguages {
   List<UiLanguage> get all => [en, ru];
 }
 
-UiLanguage uiLanguageFromJson(final String json) =>
+UiLanguage uiLanguageFromJson(String json) =>
     UiLanguage.byCode(json) ?? defaultLanguage;
 
-String uiLanguageToJson(final UiLanguage language) => language.code;
+String uiLanguageToJson(UiLanguage language) => language.code;

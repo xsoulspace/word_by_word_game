@@ -11,12 +11,12 @@ class UIMobilePlayerName extends StatelessWidget {
   final bool canHighlight;
   final bool forceHighlight;
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final playerName = context.select<LevelPlayersBloc, String>(
-      (final bloc) => bloc.state.currentPlayer.name,
+      (bloc) => bloc.state.currentPlayer.name,
     );
     final isHighlighted = context.select<LevelBloc, bool>(
-      (final s) => s.state.phaseType == GamePhaseType.entryWord,
+      (s) => s.state.phaseType == GamePhaseType.entryWord,
     );
 
     return _LabelText(
@@ -39,15 +39,15 @@ class UIMobilePlayerScore extends StatelessWidget {
   final bool forceHighlight;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final playerName = context.select<LevelPlayersBloc, String>(
-      (final bloc) => bloc.state.currentPlayer.name,
+      (bloc) => bloc.state.currentPlayer.name,
     );
     final score = context.select<LevelPlayersBloc, int>(
-      (final bloc) => bloc.state.currentPlayer.highscore.score.value.toInt(),
+      (bloc) => bloc.state.currentPlayer.highscore.score.value.toInt(),
     );
     final isSelectAction = context.select<LevelBloc, bool>(
-      (final s) => s.state.phaseType == GamePhaseType.selectAction,
+      (s) => s.state.phaseType == GamePhaseType.selectAction,
     );
     final eScore = score ~/ kScoreFactor;
     final isHighlighted = forceHighlight || (canHighlight && isSelectAction);
@@ -77,7 +77,7 @@ class UiPlayerScoreIcon extends StatelessWidget {
   final Color? color;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     return Icon(
@@ -107,7 +107,7 @@ class _LabelText extends StatelessWidget {
   final String text;
   final String tooltipMessage;
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final textTheme = Theme.of(context).textTheme;
     final colorScheme = theme.colorScheme;

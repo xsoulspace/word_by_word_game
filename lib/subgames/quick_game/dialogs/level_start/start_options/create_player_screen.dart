@@ -11,7 +11,7 @@ class CreatePlayerScreen extends HookWidget {
   final VoidCallback onCancel;
   final ValueChanged<PlayerProfileModel> onPlayerCreated;
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final globalGameBloc = context.watch<GlobalGameBloc>();
     final liveState = globalGameBloc.state;
     final isPlayersEmpty = liveState.playersCollection.isEmpty;

@@ -93,7 +93,7 @@ class FocusedObjectComponent extends PositionComponent
   late final _rect = Offset.zero & size.toSize();
 
   @override
-  void render(final Canvas canvas) {
+  void render(Canvas canvas) {
     canvas.drawRRect(
       RRect.fromRectAndRadius(_rect, kBorderRadius),
       kBorderPaint,

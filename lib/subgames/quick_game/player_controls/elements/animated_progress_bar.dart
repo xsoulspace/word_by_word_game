@@ -37,7 +37,7 @@ class _AnimatedProgressBarState extends State<AnimatedProgressBar> {
   }
 
   @override
-  void didUpdateWidget(covariant final AnimatedProgressBar oldWidget) {
+  void didUpdateWidget(covariant AnimatedProgressBar oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.value != widget.value) {
       unawaited(_updateValue());
@@ -52,7 +52,7 @@ class _AnimatedProgressBarState extends State<AnimatedProgressBar> {
   }
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final borderRadius =
         widget.borderRadius ??
         BorderRadius.all(
@@ -134,7 +134,7 @@ class UiLabledProgressBar extends HookWidget {
   final bool hiddenWhenNotHovered;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final shadows = [
       Shadow(blurRadius: 0.2, color: borderColor),
       Shadow(blurRadius: 0.2, color: borderColor),
@@ -147,7 +147,7 @@ class UiLabledProgressBar extends HookWidget {
         message: LocalizedMap(tooltipMessage).getValue(locale),
         child: UiBaseButton(
           onPressed: onPressed,
-          builder: (final context, final focused, final onlyFocused) => Stack(
+          builder: (context, focused, onlyFocused) => Stack(
             alignment: Alignment.centerRight,
             children: [
               AnimatedProgressBar(

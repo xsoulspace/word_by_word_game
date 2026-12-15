@@ -28,10 +28,10 @@ class MobileTutorialDialog extends StatelessWidget {
   const MobileTutorialDialog({super.key});
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final persistentFormFactors = UiPersistentFormFactors.of(context);
     final highlighted = context.select<TutorialBloc, bool>((
-      final tutorialBloc,
+      tutorialBloc,
     ) {
       // return true;
       if (tutorialBloc.state is! TutorialBlocStateLive) return false;
@@ -51,9 +51,9 @@ class MobileAnchoredTutorialDialog extends StatelessWidget {
   const MobileAnchoredTutorialDialog({super.key});
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final tutorialEvent = context.select<TutorialBloc, TutorialEventModel?>((
-      final bloc,
+      bloc,
     ) {
       if (bloc.state is! TutorialBlocStateLive) return null;
       return bloc.getTutorialEvent();
@@ -82,9 +82,9 @@ class DesktopAnchoredTutorialDialog extends StatelessWidget {
   final Alignment highlightPosition;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final tutorialEvent = context.select<TutorialBloc, TutorialEventModel?>((
-      final bloc,
+      bloc,
     ) {
       if (bloc.state is! TutorialBlocStateLive) return null;
       return bloc.getTutorialEvent();
@@ -116,7 +116,7 @@ class _AnchoredTutorialIdleDialog extends StatelessWidget {
   final TutorialEventModel tutorialEvent;
 
   @override
-  Widget build(final BuildContext context) => AnchoredTutorialDialogScaffold(
+  Widget build(BuildContext context) => AnchoredTutorialDialogScaffold(
     children: [Text(tutorialEvent.localizedMap.getValueByLanguage())],
   );
 }
@@ -125,7 +125,7 @@ class _AnchoredTutorialOkDialog extends StatelessWidget {
   const _AnchoredTutorialOkDialog({required this.tutorialEvent});
   final TutorialEventModel tutorialEvent;
   @override
-  Widget build(final BuildContext context) => AnchoredTutorialDialogScaffold(
+  Widget build(BuildContext context) => AnchoredTutorialDialogScaffold(
     children: [
       Text(tutorialEvent.localizedMap.getValueByLanguage()),
       Row(
@@ -158,7 +158,7 @@ class AnchoredTutorialDialogScaffold extends StatelessWidget {
   final List<Widget>? children;
   final WidgetBuilder? builder;
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final screenSize = MediaQuery.sizeOf(context);
     Widget child;
     if (builder != null) {

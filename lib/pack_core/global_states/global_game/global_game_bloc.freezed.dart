@@ -879,7 +879,7 @@ return $default(_that.id,_that.currentLevelId,_that.allCanvasData,_that.currentL
 
 
 class _GlobalGameBlocState extends GlobalGameBlocState {
-  const _GlobalGameBlocState({this.id = '', this.currentLevelId = CanvasDataModelId.empty, final  Map<CanvasDataModelId, CanvasDataModel> allCanvasData = const {}, this.currentLevelModel, this.dateTime = WorldDateTimeModel.zero, this.lastDateTime = WorldDateTimeModel.zero, final  List<PlayerProfileModel> playersCollection = const [], final  List<PlayerCharacterModel> playersCharacters = const [], final  Map<CanvasDataModelId, LevelModel> savedLevels = const {}, this.dateTimeDelta = 0}): _allCanvasData = allCanvasData,_playersCollection = playersCollection,_playersCharacters = playersCharacters,_savedLevels = savedLevels,super._();
+  const _GlobalGameBlocState({this.id = '', this.currentLevelId = CanvasDataModelId.empty,  Map<CanvasDataModelId, CanvasDataModel> allCanvasData = const {}, this.currentLevelModel, this.dateTime = WorldDateTimeModel.zero, this.lastDateTime = WorldDateTimeModel.zero,  List<PlayerProfileModel> playersCollection = const [],  List<PlayerCharacterModel> playersCharacters = const [],  Map<CanvasDataModelId, LevelModel> savedLevels = const {}, this.dateTimeDelta = 0}): _allCanvasData = allCanvasData,_playersCollection = playersCollection,_playersCharacters = playersCharacters,_savedLevels = savedLevels,super._();
   
 
 /// ********************************************

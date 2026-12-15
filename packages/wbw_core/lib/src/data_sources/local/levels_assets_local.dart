@@ -38,11 +38,11 @@ class LevelsLocalDataSourceAssetsImpl implements LevelsLocalDataSource {
 
   @override
   Future<void> saveTemplateLevels({
-    required final Map<CanvasDataModelId, CanvasDataModel> levels,
+    required Map<CanvasDataModelId, CanvasDataModel> levels,
   }) async {
     final maps = Map.fromEntries(
       levels.entries.map(
-        (final e) => MapEntry(e.key.toJson(), e.value.toJson()),
+        (e) => MapEntry(e.key.toJson(), e.value.toJson()),
       ),
     );
     await localDb.setMap(key: _localKey, value: maps);

@@ -30,16 +30,16 @@ class TextFieldWithKeyboard extends StatefulWidget {
 class _TextFieldWithKeyboardState extends State<TextFieldWithKeyboard> {
   StreamSubscription<UiKeyboardEvent>? _keyboardSubscription;
   List<LetterModel> get _items => __items;
-  set _items(final List<LetterModel> items) {
+  set _items(List<LetterModel> items) {
     __items = items;
-    widget.controller.text = items.map((final item) => item.title).join();
+    widget.controller.text = items.map((item) => item.title).join();
   }
 
   late List<LetterModel> __items = _getControllerChracters();
   int _caretIndex = 0;
   void _onCaretIndexChanged(
-    final int index, {
-    final KeyboardDirection direction = KeyboardDirection.right,
+    int index, {
+    KeyboardDirection direction = KeyboardDirection.right,
   }) {
     if (index > _items.length) return;
     if (index < 0) return;
@@ -51,11 +51,11 @@ class _TextFieldWithKeyboardState extends State<TextFieldWithKeyboard> {
     final text = widget.controller.text;
     return List.generate(
       text.length,
-      (final index) => LetterModel(title: text[index]),
+      (index) => LetterModel(title: text[index]),
     );
   }
 
-  void _onLetterPressed(final String letter) {
+  void _onLetterPressed(String letter) {
     _onItemsChanged(
       [..._items]..insert(_caretIndex, LetterModel(title: letter)),
     );
@@ -76,7 +76,7 @@ class _TextFieldWithKeyboardState extends State<TextFieldWithKeyboard> {
     }
   }
 
-  void _onItemsChanged(final List<LetterModel> items) {
+  void _onItemsChanged(List<LetterModel> items) {
     _items = items;
     setState(() {});
   }
@@ -89,7 +89,7 @@ class _TextFieldWithKeyboardState extends State<TextFieldWithKeyboard> {
     _keyboardSubscription = context
         .read<UiKeyboardController>()
         .keyEventsStream
-        .listen((final event) {
+        .listen((event) {
           switch (event) {
             case UiKeyboardEventAddCharacter(:final character):
               _onLetterPressed(character);
@@ -107,7 +107,7 @@ class _TextFieldWithKeyboardState extends State<TextFieldWithKeyboard> {
   }
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     const inputHeight = 30.0;
     final errorMessage = widget.errorMessage;
     return InputKeyboardListener(
@@ -132,7 +132,7 @@ class _TextFieldWithKeyboardState extends State<TextFieldWithKeyboard> {
             ),
             Divider(color: Theme.of(context).colorScheme.onPrimary),
             Builder(
-              builder: (final context) {
+              builder: (context) {
                 final textStyle = context.errorTextTheme.labelSmall!;
                 final height =
                     (textStyle.height ?? 1) * (textStyle.fontSize ?? 24);
@@ -172,7 +172,7 @@ class UiEditableText extends StatelessWidget {
   final ValueChanged<int> onCaretIndexChanged;
   final double height;
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final hintText = decoration?.hintText ?? '';
     return SizedBox(
       height: height,
@@ -200,10 +200,10 @@ class UiEditableText extends StatelessWidget {
             scrollDirection: Axis.horizontal,
             buildDefaultDragHandles: false,
             itemCount: items.length + 1,
-            proxyDecorator: (final child, final index, final animation) =>
+            proxyDecorator: (child, index, animation) =>
                 child,
             padding: const EdgeInsets.symmetric(horizontal: 8),
-            itemBuilder: (final context, final index) {
+            itemBuilder: (context, index) {
               int i = index;
               if (i == caretIndex) {
                 return ReorderableDragStartListener(
@@ -221,7 +221,7 @@ class UiEditableText extends StatelessWidget {
                 index: index,
               );
             },
-            onReorder: (final eOldIndex, final eNewIndex) {
+            onReorder: (eOldIndex, eNewIndex) {
               final (oldIndex: oldIndex, newIndex: newIndex) =
                   KeyboardReoderer.prepare(eNewIndex, eOldIndex);
 

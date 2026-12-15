@@ -16,7 +16,7 @@ class AppBlocObserver extends BlocObserver {
   final AnalyticsService analyticsService;
   @override
   // ignore: unnecessary_overrides
-  void onChange(final BlocBase bloc, final Change change) {
+  void onChange(BlocBase bloc, Change change) {
     super.onChange(bloc, change);
     // analyticsService.dynamicInfoLog(
     //   'onChange(${bloc.runtimeType}, $change)',
@@ -25,9 +25,9 @@ class AppBlocObserver extends BlocObserver {
 
   @override
   void onError(
-    final BlocBase bloc,
-    final Object error,
-    final StackTrace stackTrace,
+    BlocBase bloc,
+    Object error,
+    StackTrace stackTrace,
   ) {
     // analyticsService.dynamicErrorLog(
     //   'onError(${bloc.runtimeType}, $error, $stackTrace)',
@@ -36,7 +36,7 @@ class AppBlocObserver extends BlocObserver {
   }
 }
 
-Future<void> bootstrap({final FirebaseOptions? firebaseOptions}) async {
+Future<void> bootstrap({FirebaseOptions? firebaseOptions}) async {
   LocalizationConfig.initialize(
     LocalizationConfig(
       supportedLanguages: uiLanguages.all,

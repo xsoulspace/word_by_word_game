@@ -6,11 +6,11 @@ part of 'models.dart';
 @freezed
 abstract class LevelRouteArgs with _$LevelRouteArgs {
   @JsonSerializable(explicitToJson: true)
-  const factory LevelRouteArgs({@Default('') final String levelId}) =
+  const factory LevelRouteArgs({@Default('') String levelId}) =
       _LevelRouteArgs;
 
   const LevelRouteArgs._();
 
-  factory LevelRouteArgs.fromJson(final Map<String, dynamic> json) =>
+  factory LevelRouteArgs.fromJson(Map<String, dynamic> json) =>
       _$LevelRouteArgsFromJson(json);
 }

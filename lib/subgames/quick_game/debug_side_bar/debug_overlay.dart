@@ -5,7 +5,7 @@ class DebugOverlay extends StatelessWidget {
   const DebugOverlay({super.key});
 
   @override
-  Widget build(final BuildContext context) => const Stack(
+  Widget build(BuildContext context) => const Stack(
     children: [Positioned(top: 20, right: 0, child: UiDebugSideBar())],
   );
 }

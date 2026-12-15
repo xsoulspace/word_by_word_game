@@ -244,7 +244,7 @@ return $default(_that.id,_that.name,_that.layers,_that.objects,_that.playerObjec
 @JsonSerializable()
 
 class _CanvasDataModel extends CanvasDataModel {
-  const _CanvasDataModel({@JsonKey(fromJson: CanvasDataModelId.fromJson, toJson: CanvasDataModelId.toJsonString) this.id = CanvasDataModelId.empty, @JsonKey(fromJson: LocalizedMap.fromJson, toJson: LocalizedMap.toJsonValueMap) this.name = LocalizedMap.empty, final  List<LayerModel> layers = const [], @JsonKey(fromJson: CanvasDataModel.objectsFromJson, toJson: CanvasDataModel.objectsToJson) final  Map<Gid, RenderObjectModel> objects = const {}, this.playerObject = RenderObjectModel.empty, this.skyYTilePosition = 0, this.gravity = GravityModel.initial, final  List<TechnologyModel> technologies = const [], this.tilesetType = TilesetType.whiteBlack}): _layers = layers,_objects = objects,_technologies = technologies,super._();
+  const _CanvasDataModel({@JsonKey(fromJson: CanvasDataModelId.fromJson, toJson: CanvasDataModelId.toJsonString) this.id = CanvasDataModelId.empty, @JsonKey(fromJson: LocalizedMap.fromJson, toJson: LocalizedMap.toJsonValueMap) this.name = LocalizedMap.empty,  List<LayerModel> layers = const [], @JsonKey(fromJson: CanvasDataModel.objectsFromJson, toJson: CanvasDataModel.objectsToJson)  Map<Gid, RenderObjectModel> objects = const {}, this.playerObject = RenderObjectModel.empty, this.skyYTilePosition = 0, this.gravity = GravityModel.initial,  List<TechnologyModel> technologies = const [], this.tilesetType = TilesetType.whiteBlack}): _layers = layers,_objects = objects,_technologies = technologies,super._();
   factory _CanvasDataModel.fromJson(Map<String, dynamic> json) => _$CanvasDataModelFromJson(json);
 
 @override@JsonKey(fromJson: CanvasDataModelId.fromJson, toJson: CanvasDataModelId.toJsonString) final  CanvasDataModelId id;
@@ -1090,7 +1090,7 @@ return $default(_that.id,_that.title,_that.tiles,_that.isCollidable,_that.collis
 @JsonSerializable()
 
 class _LayerModel extends LayerModel {
-  const _LayerModel({@JsonKey(fromJson: LayerModelId.fromJson, toJson: LayerModelId.toJsonString) required this.id, this.title = '', @JsonKey(fromJson: LayerModel._tilesFromJson, toJson: LayerModel._tilesToJson) final  Map<CellPointModel, CellTileModel> tiles = const {}, this.isCollidable = false, this.collisionConsequence = CollisionConsequence.none, this.isVisible = true}): _tiles = tiles,super._();
+  const _LayerModel({@JsonKey(fromJson: LayerModelId.fromJson, toJson: LayerModelId.toJsonString) required this.id, this.title = '', @JsonKey(fromJson: LayerModel._tilesFromJson, toJson: LayerModel._tilesToJson)  Map<CellPointModel, CellTileModel> tiles = const {}, this.isCollidable = false, this.collisionConsequence = CollisionConsequence.none, this.isVisible = true}): _tiles = tiles,super._();
   factory _LayerModel.fromJson(Map<String, dynamic> json) => _$LayerModelFromJson(json);
 
 @override@JsonKey(fromJson: LayerModelId.fromJson, toJson: LayerModelId.toJsonString) final  LayerModelId id;
@@ -1393,7 +1393,7 @@ return $default(_that.tileId,_that.tileNeighbours,_that.objects,_that.npcs);case
 @JsonSerializable()
 
 class _CellTileModel extends CellTileModel {
-  const _CellTileModel({this.tileId = TileId.empty, final  List<TileNeighbourTitle> tileNeighbours = const [], final  List<Gid> objects = const [], final  List<Gid> npcs = const []}): _tileNeighbours = tileNeighbours,_objects = objects,_npcs = npcs,super._();
+  const _CellTileModel({this.tileId = TileId.empty,  List<TileNeighbourTitle> tileNeighbours = const [],  List<Gid> objects = const [],  List<Gid> npcs = const []}): _tileNeighbours = tileNeighbours,_objects = objects,_npcs = npcs,super._();
   factory _CellTileModel.fromJson(Map<String, dynamic> json) => _$CellTileModelFromJson(json);
 
 /// to remove tile just set [TileId.empty] and recalculate [tileNeighbours]

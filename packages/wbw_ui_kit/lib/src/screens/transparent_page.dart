@@ -15,9 +15,9 @@ class MaterialTransparentRoute<T> extends PageRoute<T> {
 
   @override
   Widget buildPage(
-    final BuildContext context,
-    final Animation<double> animation,
-    final Animation<double> secondaryAnimation,
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
   ) {
     final Widget result = _page.child;
     return Stack(
@@ -80,7 +80,7 @@ class MaterialTransparentPage<T> extends Page<T> {
   final bool allowSnapshotting;
 
   @override
-  Route<T> createRoute(final BuildContext context) =>
+  Route<T> createRoute(BuildContext context) =>
       MaterialTransparentRoute<T>(
         settings: this,
         allowSnapshotting: allowSnapshotting,

@@ -3,13 +3,13 @@ import 'package:flutter/widgets.dart';
 
 abstract class BaseOnlineStatusService extends ChangeNotifier {
   // ignore: avoid_unused_constructor_parameters
-  BaseOnlineStatusService(final BuildContext context);
+  BaseOnlineStatusService(BuildContext context);
   Future<void> onLoad();
   bool _isConnected = false;
 
   bool get isConnected => _isConnected;
 
-  set isConnected(final bool value) {
+  set isConnected(bool value) {
     _isConnected = value;
     if (kDebugMode) {
       print('network is ${value ? 'online' : 'offline'}');
@@ -18,8 +18,8 @@ abstract class BaseOnlineStatusService extends ChangeNotifier {
   }
 
   Future<T> onRequest<T>(
-    final AsyncValueGetter<T> request, {
-    required final Future<T> negativeResponse,
+    AsyncValueGetter<T> request, {
+    required Future<T> negativeResponse,
   }) {
     try {
       return request();

@@ -49,11 +49,11 @@ class KeyboardBindingsNotifier extends ValueNotifier<KeyboardBindings> {
   ///
   /// The [context] parameter is required to initialize the notifier.
   // ignore: avoid_unused_constructor_parameters
-  KeyboardBindingsNotifier(final BuildContext context)
+  KeyboardBindingsNotifier(BuildContext context)
     : super(
         KeyboardBindingsType.values.toMap(
-          toKey: (final item) => item,
-          toValue: (final item) => item.key,
+          toKey: (item) => item,
+          toValue: (item) => item.key,
         ),
       );
 
@@ -64,14 +64,14 @@ class KeyboardBindingsNotifier extends ValueNotifier<KeyboardBindings> {
   /// Retrieves the list of keyboard keys associated with the given [type].
   ///
   /// Returns an empty list if no bindings are found.
-  List<LogicalKeyboardKey> getBindings(final KeyboardBindingsType type) =>
+  List<LogicalKeyboardKey> getBindings(KeyboardBindingsType type) =>
       value[type] ?? [];
 
   /// Gets the default title for the binding associated with the given [type].
   ///
   /// Returns a string representation of the key, or an empty string
   /// if none exists.
-  String getBindingDefaultTitle(final KeyboardBindingsType type) {
+  String getBindingDefaultTitle(KeyboardBindingsType type) {
     final key = value[type]?.firstOrNull;
     if (key case LogicalKeyboardKey.enter) return '⏎';
 

@@ -7,12 +7,12 @@ import 'package:word_by_word_game/pack_core/global_states/global_states.dart';
 class UIWarningNotification extends StatelessWidget {
   const UIWarningNotification({super.key});
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorTheme = theme.colorScheme;
 
     final warning = context.select<LevelBloc, WordWarning>(
-      (final s) => s.state.wordWarning,
+      (s) => s.state.wordWarning,
     );
     final borderRadius = BorderRadius.circular(14);
     final Color backgroundColor;
@@ -45,7 +45,7 @@ class UIWarningNotification extends StatelessWidget {
                     borderRadius: borderRadius,
                   ),
                   child: Builder(
-                    builder: (final context) {
+                    builder: (context) {
                       final warningText = () {
                         switch (warning) {
                           case WordWarning.isNotCorrect:
@@ -70,7 +70,7 @@ class UIWarningNotification extends StatelessWidget {
                 ),
               )
               .animate(
-                onComplete: (final _) {
+                onComplete: (_) {
                   context.read<LevelBloc>().onHideWarning(
                     const LevelBlocEventHideWarning(),
                   );

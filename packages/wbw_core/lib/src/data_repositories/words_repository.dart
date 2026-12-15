@@ -7,7 +7,7 @@ import 'base_repository.dart';
 
 final class WordsRespository
     extends BaseLocalRepository<UserWordsLocalDataSource> {
-  WordsRespository(final BuildContext context)
+  WordsRespository(BuildContext context)
     : wbwDictionary = context.read(),
       super(
         local: UserWordsLocalDataSourceImpl(

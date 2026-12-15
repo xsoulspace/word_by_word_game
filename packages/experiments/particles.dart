@@ -24,7 +24,7 @@ class ParticlesExample extends FlameGame {
   Particle createSnowflakeParticle() => Particle.generate(
     count: 100,
     lifespan: double.infinity,
-    generator: (final i) => AcceleratedParticle(
+    generator: (i) => AcceleratedParticle(
       position: Vector2(
         rnd.nextDouble() * size.x,
         rnd.nextDouble() * size.y - size.y, // Distribute vertically
@@ -39,7 +39,7 @@ class ParticlesExample extends FlameGame {
   );
 
   @override
-  void update(final double dt) {
+  void update(double dt) {
     super.update(dt);
 
     // Reset snowflakes that fall off the bottom of the screen
@@ -60,6 +60,6 @@ class ParticlesExample extends FlameGame {
   }
 }
 
-void main(final List<String> args) {
+void main(List<String> args) {
   runApp(GameWidget(game: ParticlesExample()));
 }

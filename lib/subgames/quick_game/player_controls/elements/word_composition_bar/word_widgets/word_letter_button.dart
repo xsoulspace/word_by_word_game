@@ -10,7 +10,7 @@ class UiWordLetterButton extends StatelessWidget {
   final String letter;
 
   @override
-  Widget build(final BuildContext context) => UiTextButton.text(
+  Widget build(BuildContext context) => UiTextButton.text(
     text: letter,
     mainAlignment: MainAxisAlignment.center,
     onPressed: onPressed,

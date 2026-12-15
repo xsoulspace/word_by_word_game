@@ -12,10 +12,10 @@ import 'package:word_by_word_game/subgames/quick_game/game_renderer/game_rendere
 class WbwGameWidget extends HookWidget {
   const WbwGameWidget({super.key});
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final gameFocusNode = useFocusNode();
     final backgroundColor = context.select<CanvasCubit, Color>(
-      (final cubit) => cubit.tilesPresetResources.theme.backgroundSkyColor,
+      (cubit) => cubit.tilesPresetResources.theme.backgroundSkyColor,
     );
     final dialogController = context.read<DialogController>();
     return Scaffold(
@@ -23,7 +23,7 @@ class WbwGameWidget extends HookWidget {
       backgroundColor: backgroundColor,
       body: Portal(
         child: MouseRegion(
-          onEnter: (final event) {
+          onEnter: (event) {
             if (!gameFocusNode.hasFocus) gameFocusNode.requestFocus();
           },
           child: GameWidget<CanvasRendererGame>.controlled(
@@ -34,7 +34,7 @@ class WbwGameWidget extends HookWidget {
               theme: Theme.of(context),
             ),
             //Work in progress loading screen on game start
-            loadingBuilder: (final context) => const LoadingScreen(),
+            loadingBuilder: (context) => const LoadingScreen(),
             initialActiveOverlays: [
               GameOverlaysRoutes.weather.name,
               GameOverlaysRoutes.gui.name,
@@ -43,7 +43,7 @@ class WbwGameWidget extends HookWidget {
             ],
             overlayBuilderMap: const GameOverlayBuilderMapRouter().build(),
             //Work in progress error handling
-            errorBuilder: (final context, final ex) {
+            errorBuilder: (context, ex) {
               //Print the error in th dev console
               debugPrint(ex.toString());
               return const Center(

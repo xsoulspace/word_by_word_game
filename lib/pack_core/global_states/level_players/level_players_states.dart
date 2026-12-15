@@ -6,20 +6,20 @@ part of 'level_players_bloc.dart';
 @freezed
 abstract class LevelPlayersBlocState with _$LevelPlayersBlocState {
   const factory LevelPlayersBlocState({
-    @Default([]) final List<PlayerProfileModel> players,
-    @Default('') final PlayerProfileModelId currentPlayerId,
+    @Default([]) List<PlayerProfileModel> players,
+    @Default('') PlayerProfileModelId currentPlayerId,
     @Default(PlayerCharacterModel.empty)
-    final PlayerCharacterModel playerCharacter,
+    PlayerCharacterModel playerCharacter,
 
     /// {@macro focusedObjectId}
-    @Default(Gid.empty) final Gid focusedObjectGid,
+    @Default(Gid.empty) Gid focusedObjectGid,
   }) = _LevelPlayersBlocState;
   const LevelPlayersBlocState._();
   static const empty = LevelPlayersBlocState();
   // ignore: prefer_constructors_over_static_methods
   static LevelPlayersBlocState fromModel({
-    required final LevelPlayersModel levelPlayersModel,
-    required final LevelCharactersModel levelCharactersModel,
+    required LevelPlayersModel levelPlayersModel,
+    required LevelCharactersModel levelCharactersModel,
   }) => LevelPlayersBlocState(
     currentPlayerId: levelPlayersModel.currentPlayerId,
     players: levelPlayersModel.players,
@@ -32,7 +32,7 @@ abstract class LevelPlayersBlocState with _$LevelPlayersBlocState {
 
 extension LevelPlayersBlocStateExtension on LevelPlayersBlocState {
   Iterable<PlayerProfileModel> get notCurrentPlayers =>
-      players.where((final player) => player.id != currentPlayerId);
+      players.where((player) => player.id != currentPlayerId);
   PlayerProfileModel get currentPlayer =>
-      players.firstWhere((final player) => player.id == currentPlayerId);
+      players.firstWhere((player) => player.id == currentPlayerId);
 }

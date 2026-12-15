@@ -5,9 +5,9 @@ class TutorialBoolDialog extends StatelessWidget {
   const TutorialBoolDialog({super.key});
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final tutorialEvent = context.select<TutorialBloc, TutorialEventModel?>((
-      final bloc,
+      bloc,
     ) {
       if (bloc.state is! TutorialBlocStateLive) return null;
       return bloc.getTutorialEvent();

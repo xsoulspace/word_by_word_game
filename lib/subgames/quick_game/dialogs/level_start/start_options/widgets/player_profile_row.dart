@@ -16,23 +16,23 @@ class PlayerProfileRow extends HookWidget {
   final ValueChanged<PlayerProfileModel> onSelected;
   final CheckFunction<PlayerProfileModel> checkIsPlayerSelected;
   @override
-  Widget build(final BuildContext context) =>
+  Widget build(BuildContext context) =>
       BlocBuilder<GlobalGameBloc, GlobalGameBlocState>(
-        builder: (final context, final state) {
+        builder: (context, state) {
           final players = state.playersCollection;
 
           return UiScrollbarBuilder(
             interactive: true,
-            builder: (final context, final scrollController) =>
+            builder: (context, scrollController) =>
                 ListView.separated(
                   controller: scrollController,
                   scrollDirection: Axis.horizontal,
-                  separatorBuilder: (final context, final index) =>
+                  separatorBuilder: (context, index) =>
                       UiGaps.large,
                   padding: EdgeInsets.zero,
                   itemCount: players.length,
                   shrinkWrap: true,
-                  itemBuilder: (final context, final index) {
+                  itemBuilder: (context, index) {
                     final player = players[index];
                     return PlayerProfileCard(
                       key: ValueKey(player),
@@ -58,7 +58,7 @@ class PlayerProfileCard extends StatelessWidget {
   final ValueChanged<PlayerProfileModel>? onSelected;
   final bool? selected;
   @override
-  Widget build(final BuildContext context) => Center(
+  Widget build(BuildContext context) => Center(
     child: FocusableActionDetector(
       mouseCursor: SystemMouseCursors.click,
       child: Card(
@@ -77,7 +77,7 @@ class PlayerProfileCard extends StatelessWidget {
                 if (onSelected != null) ...[
                   Checkbox(
                     value: selected,
-                    onChanged: (final _) => onSelected!(player),
+                    onChanged: (_) => onSelected!(player),
                   ),
                 ],
               ],
@@ -102,7 +102,7 @@ class PlayerProfileTile extends StatelessWidget {
   final ValueChanged<PlayerProfileModel>? onDelete;
   final bool? selected;
   @override
-  Widget build(final BuildContext context) => Row(
+  Widget build(BuildContext context) => Row(
     mainAxisSize: MainAxisSize.min,
     children: [
       Text(player.name),
@@ -112,7 +112,7 @@ class PlayerProfileTile extends StatelessWidget {
       Flexible(child: UiPlayerProfileAvatar(player: player)),
       UiGaps.medium,
       if (onSelected != null) ...[
-        Checkbox(value: selected, onChanged: (final _) => onSelected!(player)),
+        Checkbox(value: selected, onChanged: (_) => onSelected!(player)),
       ],
       if (kDebugMode)
         IconButton(
@@ -127,7 +127,7 @@ class UiPlayerProfileAvatar extends StatelessWidget {
   const UiPlayerProfileAvatar({required this.player, super.key});
   final PlayerProfileModel player;
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final score = player.highscore.score.value ~/ kScoreFactor;
     return Text(
       '$score',

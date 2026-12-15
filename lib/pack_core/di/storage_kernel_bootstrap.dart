@@ -83,7 +83,7 @@ final class WordByWordStorageKernelBootstrap {
 
       final loadResult = await const StorageProfileLoader().load(
         profile: profile,
-        serviceFactory: (final _) async => service,
+        serviceFactory: (_) async => service,
       );
       await loadResult.kernel.write(
         namespace: _settingsNamespace,

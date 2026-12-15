@@ -5,14 +5,14 @@ class OrderedListNotifier<V> extends ImmutableOrderedList<V>
     with ChangeNotifier {
   @override
   @mustCallSuper
-  void add(final V value) {
+  void add(V value) {
     super.add(value);
     notifyListeners();
   }
 
   @override
   @mustCallSuper
-  bool addUnique(final V value) {
+  bool addUnique(V value) {
     final result = super.addUnique(value);
     if (result) notifyListeners();
     return result;
@@ -20,7 +20,7 @@ class OrderedListNotifier<V> extends ImmutableOrderedList<V>
 
   @override
   @mustCallSuper
-  void remove(final V value) {
+  void remove(V value) {
     super.remove(value);
     notifyListeners();
   }

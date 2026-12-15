@@ -12,7 +12,7 @@ class YandexFlexiblePlatformBanner extends StatelessWidget {
   final double height;
   final double width;
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     // This is used in the platform side to register the view.
     const String viewType = 'yandex-ads-banner-view';
     // Pass parameters to the platform side.

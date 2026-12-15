@@ -15,7 +15,7 @@ class YandexFullscreen extends StatelessWidget {
   final double height;
   final double width;
   @override
-  Widget build(final BuildContext context) => YandexFlexiblePlatformBanner(
+  Widget build(BuildContext context) => YandexFlexiblePlatformBanner(
         adUnitId: adUnitId,
         height: height,
         width: width,

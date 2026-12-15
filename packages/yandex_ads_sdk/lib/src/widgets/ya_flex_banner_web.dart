@@ -21,7 +21,7 @@ class YandexFlexiblePlatformBanner extends StatelessWidget {
     super.key,
   }) {
     /// We create a DivElement to hold our ad ;)
-    platformViewRegistry.registerViewFactory(renderTo, (final viewId) {
+    platformViewRegistry.registerViewFactory(renderTo, (viewId) {
       final rootDiv = html.DivElement();
       final scriptDiv = html.ScriptElement();
       final div = html.DivElement()..id = renderTo;
@@ -60,7 +60,7 @@ class YandexFlexiblePlatformBanner extends StatelessWidget {
   final String? adUnitId;
 
   @override
-  Widget build(final BuildContext context) =>
+  Widget build(BuildContext context) =>
 
       /// We create a SizedBox with the size of the ad
       SizedBox(

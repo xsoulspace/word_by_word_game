@@ -9,11 +9,11 @@ class TechLevelsDialog extends StatelessWidget {
   final VoidCallback onClose;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final locale = useLocale(context);
     final levelCubit = context.read<LevelBloc>();
     final wordsLanguage = context.select<LevelBloc, UiLanguage>(
-      (final c) => c.wordsLanguage,
+      (c) => c.wordsLanguage,
     );
     final wordsLocale = Locales.byLanguage(wordsLanguage);
     final technologiesCubit = context.watch<TechnologiesCubit>();
@@ -50,7 +50,7 @@ class TechLevelsDialog extends StatelessWidget {
       ),
       children: [
         Builder(
-          builder: (final context) {
+          builder: (context) {
             final isMaxLevel = lastLevelIndex == TechnologyLevelIndex.maxLevel;
             final color = context.colorScheme.onSurface.withValues(alpha: 0.7);
             return Row(
@@ -142,7 +142,7 @@ class TechLevelsDialog extends StatelessWidget {
                           )
                         else
                           Builder(
-                            builder: (final context) {
+                            builder: (context) {
                               final nextScore =
                                   scoresByLevel[lastLevelIndex.index]
                                       .formattedScore;
@@ -174,7 +174,7 @@ class TechLevelsDialog extends StatelessWidget {
         ),
         const Gap(12),
         ...technologiesCubit.levels.mapIndexed(
-          (final index, final level) => _TechLevel(
+          (index, level) => _TechLevel(
             wordsLocale: wordsLocale,
             key: ValueKey(level.technologies),
             wordsLanguage: wordsLanguage,
@@ -207,7 +207,7 @@ class _TechLevel extends StatelessWidget {
   final Map<TechnologyModelId, TechnologyModel> technologies;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     const iconSize = 40.0;
     const iconPadding = 12.0;
     final isUnblocked = (index + 1) <= lastLevelIndex.index;
@@ -245,7 +245,7 @@ class _TechLevel extends StatelessWidget {
                       runSpacing: 2,
                       spacing: 2,
                       children: [
-                        ...level.technologies.map((final id) {
+                        ...level.technologies.map((id) {
                           final tech = technologies[id];
                           if (tech == null) {
                             assert(false, 'Technology $id not found');
@@ -284,13 +284,13 @@ class _TechLevel extends StatelessWidget {
                       children: [
                         ...level.technologies
                             .map(
-                              (final id) => technologies[id]!
+                              (id) => technologies[id]!
                                   .unlockCondition
                                   .languageWords[wordsLanguage]!,
                             )
                             .flattened
                             .map(
-                              (final word) => ActionChip(
+                              (word) => ActionChip(
                                 onPressed: word.isUsed ? null : () {},
                                 padding: EdgeInsets.zero,
                                 label: Text(word.word),

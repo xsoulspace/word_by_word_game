@@ -8,13 +8,13 @@ import 'package:wbw_locale/wbw_locale.dart';
 import 'package:wbw_ui_kit/wbw_ui_kit.dart';
 
 Future<void> showTechnologiesTreeDialog({
-  required final BuildContext context,
+  required BuildContext context,
 }) async {
   final technologies = context.read<EditorDrawerCubit>().techologies;
   final techs = <TechnologyModel>[];
   final newTechs = <TechnologyModel>[];
   for (final e in TechnologyType.values) {
-    final tech = technologies.firstWhereOrNull((final t) => t.id.value == e);
+    final tech = technologies.firstWhereOrNull((t) => t.id.value == e);
     if (tech != null) {
       techs.add(tech);
     } else {
@@ -34,7 +34,7 @@ Future<void> showTechnologiesTreeDialog({
 
   return showDialog(
     context: context,
-    builder: (final context) => const TechnologyTreeDialog(),
+    builder: (context) => const TechnologyTreeDialog(),
   );
 }
 
@@ -42,7 +42,7 @@ class TechnologyTreeDialog extends StatelessWidget {
   const TechnologyTreeDialog({super.key});
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final drawerCubit = context.watch<EditorDrawerCubit>();
     final techologies = drawerCubit.techologies;
     return Dialog.fullscreen(
@@ -65,16 +65,16 @@ class TechnologyTreeDialog extends StatelessWidget {
                       children: [
                         const TableCell(child: Text('ID')),
                         ...UiLanguage.all.map(
-                          (final language) =>
+                          (language) =>
                               TableCell(child: Text(language.name)),
                         ),
                       ],
                     ),
                     ...techologies
                         .mapIndexed(
-                          (final index, final e) => _TechRow(
+                          (index, e) => _TechRow(
                             technology: e,
-                            onChanged: (final value) =>
+                            onChanged: (value) =>
                                 drawerCubit.onTechnologyChanged(value, index),
                           ).build(context),
                         )
@@ -105,7 +105,7 @@ class _TechRow {
   final TechnologyModel technology;
   final ValueChanged<TechnologyModel> onChanged;
 
-  TableCell _getFirstCell(final BuildContext context, final String text) =>
+  TableCell _getFirstCell(BuildContext context, String text) =>
       TableCell(
         verticalAlignment: TableCellVerticalAlignment.intrinsicHeight,
         child: Container(
@@ -116,7 +116,7 @@ class _TechRow {
           child: Text(text),
         ),
       );
-  List<TableRow> build(final BuildContext context) => [
+  List<TableRow> build(BuildContext context) => [
     /// title
     TableRow(
       children: [
@@ -124,12 +124,12 @@ class _TechRow {
 
         /// title
         ...UiLanguage.all.map(
-          (final language) => TableCell(
+          (language) => TableCell(
             verticalAlignment: TableCellVerticalAlignment.top,
             child: TextFormField(
               maxLines: null,
               initialValue: technology.title.getValueByLanguage(language),
-              onChanged: (final value) {
+              onChanged: (value) {
                 final updatedTechnology = technology.copyWith(
                   title: technology.title.copyWith(
                     value: {...technology.title.value, language: value},
@@ -147,14 +147,14 @@ class _TechRow {
     TableRow(
       children: [
         _getFirstCell(context, 'Words'),
-        ...UiLanguage.all.map((final language) {
+        ...UiLanguage.all.map((language) {
           final words =
               technology.unlockCondition.languageWords[language] ?? [];
           return TableCell(
             verticalAlignment: TableCellVerticalAlignment.top,
             child: _WordsField(
               words: words,
-              onChanged: (final value) {
+              onChanged: (value) {
                 final updatedTechnology = technology.copyWith(
                   unlockCondition: technology.unlockCondition.copyWith(
                     languageWords: {...technology.unlockCondition.languageWords}
@@ -177,7 +177,7 @@ class _WordsField extends HookWidget {
   final ValueChanged<List<UsefulWordModel>> onChanged;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final newWordController = useTextEditingController();
     void onAddWord() {
       final text = newWordController.text;
@@ -188,7 +188,7 @@ class _WordsField extends HookWidget {
       onChanged(updatedWords);
     }
 
-    void onDeleteWord(final int index) {
+    void onDeleteWord(int index) {
       final updatedWords = [...words]..removeAt(index);
       onChanged(updatedWords);
     }
@@ -200,7 +200,7 @@ class _WordsField extends HookWidget {
             Flexible(
               child: TextFormField(
                 controller: newWordController,
-                onFieldSubmitted: (final value) => onAddWord(),
+                onFieldSubmitted: (value) => onAddWord(),
               ),
             ),
             IconButton.filled(
@@ -213,7 +213,7 @@ class _WordsField extends HookWidget {
         Wrap(
           children: words
               .mapIndexed(
-                (final index, final e) => InputChip(
+                (index, e) => InputChip(
                   label: Text(e.word),
                   key: ValueKey(e),
                   onDeleted: () => onDeleteWord(index),

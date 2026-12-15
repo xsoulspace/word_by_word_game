@@ -6,24 +6,24 @@ part of 'level_bloc.dart';
 @freezed
 abstract class LevelBlocState with _$LevelBlocState {
   const factory LevelBlocState({
-    @Default(CanvasDataModelId.empty) final CanvasDataModelId id,
-    @Default(CurrentWordModel()) final CurrentWordModel currentWord,
-    @Default({}) final Map<FullWordString, PlayerProfileModelId> words,
-    @Default('') final String latestWord,
-    @Default(GamePhaseType.entryWord) final GamePhaseType phaseType,
+    @Default(CanvasDataModelId.empty) CanvasDataModelId id,
+    @Default(CurrentWordModel()) CurrentWordModel currentWord,
+    @Default({}) Map<FullWordString, PlayerProfileModelId> words,
+    @Default('') String latestWord,
+    @Default(GamePhaseType.entryWord) GamePhaseType phaseType,
     @Default(EnergyMultiplierType.m1)
-    final EnergyMultiplierType energyMultiplier,
+    EnergyMultiplierType energyMultiplier,
 
     /// ********************************************
     /// *      NON PERSISTENT
     /// ********************************************
-    @Default(WordWarning.none) final WordWarning wordWarning,
+    @Default(WordWarning.none) WordWarning wordWarning,
     @Default(LevelFeaturesSettingsModel.allDisabled)
-    final LevelFeaturesSettingsModel featuresSettings,
-    @Default(defaultLanguage) final UiLanguage wordsLanguage,
+    LevelFeaturesSettingsModel featuresSettings,
+    @Default(defaultLanguage) UiLanguage wordsLanguage,
   }) = _LevelBlocState;
   // ignore: prefer_constructors_over_static_methods
-  static LevelBlocState liveFromModel(final LevelModel levelModel) =>
+  static LevelBlocState liveFromModel(LevelModel levelModel) =>
       LevelBlocState(
         phaseType: levelModel.phaseType,
         energyMultiplier: levelModel.actionMultiplier,

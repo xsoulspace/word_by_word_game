@@ -43,12 +43,12 @@ class FirebaseAnalyticsPlugin extends AnalyticsServicePlugin {
 
   @override
   Future<void> recordError(
-    final exception,
-    final StackTrace? stack, {
-    final reason,
-    final Iterable<DiagnosticsNode> information = const [],
-    final bool fatal = false,
-    final bool? printDetails,
+    exception,
+    StackTrace? stack, {
+    reason,
+    Iterable<DiagnosticsNode> information = const [],
+    bool fatal = false,
+    bool? printDetails,
   }) async {
     if (!_isEnabled || !_shouldRecordErrors) return;
     final errorDetailsStr = convertErrorDetailsToString(
@@ -67,8 +67,8 @@ class FirebaseAnalyticsPlugin extends AnalyticsServicePlugin {
 
   @override
   Future<void> recordFlutterError(
-    final FlutterErrorDetails flutterErrorDetails, {
-    final bool fatal = false,
+    FlutterErrorDetails flutterErrorDetails, {
+    bool fatal = false,
   }) async {
     if (!_isEnabled || !_shouldRecordErrors) return;
     await recordError(
@@ -87,7 +87,7 @@ class FirebaseAnalyticsPlugin extends AnalyticsServicePlugin {
   Future<void> onDelayedLoad() async {}
 
   @override
-  Future<void> logAnalyticEvent(final AnalyticEvents event) async {
+  Future<void> logAnalyticEvent(AnalyticEvents event) async {
     if (!_isEnabled) return;
     await analytics.logEvent(name: event.name);
   }
@@ -108,7 +108,7 @@ class FirebaseCrashlyticsPlugin extends AnalyticsServicePlugin {
         isEnabled,
       );
       Isolate.current.addErrorListener(
-        RawReceivePort((final pair) async {
+        RawReceivePort((pair) async {
           final List<dynamic> errorAndStacktrace = pair;
           await FirebaseCrashlytics.instance.recordError(
             errorAndStacktrace.first,
@@ -119,7 +119,7 @@ class FirebaseCrashlyticsPlugin extends AnalyticsServicePlugin {
       );
       // Pass all uncaught asynchronous errors that aren't handled by the
       // Flutter framework to Crashlytics
-      PlatformDispatcher.instance.onError = (final error, final stack) {
+      PlatformDispatcher.instance.onError = (error, stack) {
         unawaited(
           FirebaseCrashlytics.instance.recordError(error, stack, fatal: true),
         );
@@ -134,12 +134,12 @@ class FirebaseCrashlyticsPlugin extends AnalyticsServicePlugin {
 
   @override
   Future<void> recordError(
-    final exception,
-    final StackTrace? stack, {
-    final reason,
-    final Iterable<DiagnosticsNode> information = const [],
-    final bool fatal = false,
-    final bool? printDetails,
+    exception,
+    StackTrace? stack, {
+    reason,
+    Iterable<DiagnosticsNode> information = const [],
+    bool fatal = false,
+    bool? printDetails,
   }) async {
     if (!isEnabled) return;
     await FirebaseCrashlytics.instance.recordError(
@@ -154,8 +154,8 @@ class FirebaseCrashlyticsPlugin extends AnalyticsServicePlugin {
 
   @override
   Future<void> recordFlutterError(
-    final FlutterErrorDetails flutterErrorDetails, {
-    final bool fatal = false,
+    FlutterErrorDetails flutterErrorDetails, {
+    bool fatal = false,
   }) async {
     if (!isEnabled) return;
     await FirebaseCrashlytics.instance.recordFlutterError(
@@ -165,7 +165,7 @@ class FirebaseCrashlyticsPlugin extends AnalyticsServicePlugin {
   }
 
   @override
-  Future<void> logAnalyticEvent(final AnalyticEvents event) async {}
+  Future<void> logAnalyticEvent(AnalyticEvents event) async {}
 
   static Future<void> testAsyncErrorOnInit() async {
     Future<void>.delayed(const Duration(seconds: 2), () {

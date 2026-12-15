@@ -16,11 +16,11 @@ class LevelWinDialog extends StatelessWidget {
   final VoidCallback onToLevels;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final playersState = context
         .select<LevelPlayersBloc, LevelPlayersBlocState>(
-          (final value) => value.state,
+          (value) => value.state,
         );
 
     return DialogScaffold(
@@ -30,7 +30,7 @@ class LevelWinDialog extends StatelessWidget {
           style: theme.textTheme.titleLarge,
         ),
         UiGaps.large,
-        ...playersState.players.map((final e) => PlayerProfileTile(player: e)),
+        ...playersState.players.map((e) => PlayerProfileTile(player: e)),
         UiGaps.large,
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,

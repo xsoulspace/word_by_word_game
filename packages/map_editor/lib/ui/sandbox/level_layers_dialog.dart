@@ -5,10 +5,10 @@ import 'package:map_editor/ui/widgets/dialogs.dart';
 import 'package:provider/provider.dart';
 import 'package:wbw_ui_kit/wbw_ui_kit.dart';
 
-Future<void> showLayersDialog({required final BuildContext context}) async {
+Future<void> showLayersDialog({required BuildContext context}) async {
   await showDialog(
     context: context,
-    builder: (final context) => const LayersDialog(),
+    builder: (context) => const LayersDialog(),
   );
 }
 
@@ -28,7 +28,7 @@ class _LayersDialogState extends State<LayersDialog> {
   }
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final drawerCubit = context.watch<EditorDrawerCubit>();
     final layers = drawerCubit.layers;
     final theme = Theme.of(context);
@@ -72,7 +72,7 @@ class _LayersDialogState extends State<LayersDialog> {
                     shrinkWrap: true,
                     padding: EdgeInsets.zero,
                     buildDefaultDragHandles: false,
-                    itemBuilder: (final context, final index) {
+                    itemBuilder: (context, index) {
                       final layer = layers[index];
                       return Card(
                         key: ValueKey(layer.id),
@@ -90,7 +90,7 @@ class _LayersDialogState extends State<LayersDialog> {
                                   Radio(
                                     value: layer.id,
                                     groupValue: drawerCubit.drawLayer.id,
-                                    onChanged: (final id) =>
+                                    onChanged: (id) =>
                                         drawerCubit.selectLayer(id: id),
                                   ),
                                   const Gap(16),
@@ -101,7 +101,7 @@ class _LayersDialogState extends State<LayersDialog> {
                                       ),
                                       child: TextFormField(
                                         initialValue: layer.title,
-                                        onChanged: (final value) {
+                                        onChanged: (value) {
                                           drawerCubit.changeLayer(
                                             layer: layer.copyWith(title: value),
                                             index: index,
@@ -154,7 +154,7 @@ class _LayersDialogState extends State<LayersDialog> {
                                   const Text('Collidable'),
                                   Switch(
                                     value: layer.isCollidable,
-                                    onChanged: (final value) =>
+                                    onChanged: (value) =>
                                         drawerCubit.changeLayer(
                                           index: index,
                                           layer: layer.copyWith(
@@ -169,7 +169,7 @@ class _LayersDialogState extends State<LayersDialog> {
                                     MenuAnchor(
                                       menuChildren: CollisionConsequence.values
                                           .map(
-                                            (final e) => MenuItemButton(
+                                            (e) => MenuItemButton(
                                               child: Text(e.name),
                                               onPressed: () =>
                                                   drawerCubit.changeLayer(
@@ -183,9 +183,9 @@ class _LayersDialogState extends State<LayersDialog> {
                                           .toList(),
                                       builder:
                                           (
-                                            final context,
-                                            final controller,
-                                            final child,
+                                            context,
+                                            controller,
+                                            child,
                                           ) => TextButton(
                                             onPressed: controller.open,
                                             child: Text(

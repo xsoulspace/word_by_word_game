@@ -16,12 +16,12 @@ enum PauseScreenRoute { mainMenu, adventure, credits }
 class PauseScreen extends HookWidget {
   const PauseScreen({super.key});
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final screenRouteState = useState(PauseScreenRoute.mainMenu);
     void onBack() => screenRouteState.value = PauseScreenRoute.mainMenu;
 
     return _Scaffold(
-      builder: (final context) => Stack(
+      builder: (context) => Stack(
         fit: StackFit.expand,
         children: [
           Positioned.fill(
@@ -31,7 +31,7 @@ class PauseScreen extends HookWidget {
             duration: 350.milliseconds,
             child: switch (screenRouteState.value) {
               PauseScreenRoute.mainMenu => _MainMenuView(
-                onChangeRoute: (final route) => screenRouteState.value = route,
+                onChangeRoute: (route) => screenRouteState.value = route,
               ),
               PauseScreenRoute.adventure => AdventureView(onBack: onBack),
               PauseScreenRoute.credits => CreditsView(onBack: onBack),
@@ -39,7 +39,7 @@ class PauseScreen extends HookWidget {
           ),
           if (DeviceRuntimeType.isNativeDesktop)
             Builder(
-              builder: (final context) {
+              builder: (context) {
                 final hasBack = switch (screenRouteState.value) {
                   PauseScreenRoute.mainMenu => false,
                   _ => true,
@@ -82,7 +82,7 @@ class _MainMenuView extends StatelessWidget {
   const _MainMenuView({required this.onChangeRoute});
   final ValueChanged<PauseScreenRoute> onChangeRoute;
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final formFactors = UiPersistentFormFactors.of(context);
     final hasMobileLayout = formFactors.isMobile;
     final buttonStatuses = useGameStartButtonsStatuses(context);
@@ -92,9 +92,9 @@ class _MainMenuView extends StatelessWidget {
       final savedLevels =
           [
             ...context.read<GlobalGameBloc>().state.savedLevels.values.where(
-              (final e) => e.featuresSettings.isAdvancedGame,
+              (e) => e.featuresSettings.isAdvancedGame,
             ),
-          ]..sort((final a, final b) {
+          ]..sort((a, b) {
             // 1 - later, -1 - earlier
             if (a.updatedAt == null) return 1;
             if (b.updatedAt == null) return -1;
@@ -173,7 +173,7 @@ class ConstrainedGap extends StatelessWidget {
   final double minWidth;
   final bool expand;
   @override
-  Widget build(final BuildContext context) => ConstrainedBox(
+  Widget build(BuildContext context) => ConstrainedBox(
     constraints: BoxConstraints(
       minHeight: minHeight,
       maxHeight: maxHeight,
@@ -188,8 +188,8 @@ class _Scaffold extends StatelessWidget {
   const _Scaffold({required this.builder});
   final WidgetBuilder builder;
   @override
-  Widget build(final BuildContext context) => LevelUiUxStatesProvider(
-    builder: (final context) => Scaffold(
+  Widget build(BuildContext context) => LevelUiUxStatesProvider(
+    builder: (context) => Scaffold(
       backgroundColor: Colors.transparent,
       resizeToAvoidBottomInset: false,
       body: builder(context),

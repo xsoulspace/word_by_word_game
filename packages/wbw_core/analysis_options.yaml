@@ -12,3 +12,4 @@ include: package:xsoulspace_lints/library.yaml
 analyzer:
   exclude:
     - lib/**/**.gen.dart
+    - build/**

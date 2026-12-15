@@ -11,7 +11,7 @@ enum LevelPartName {
   players;
 
   const LevelPartName();
-  static bool containsAll(final Set<LevelPartName> states) {
+  static bool containsAll(Set<LevelPartName> states) {
     final diff = values.toSet().difference(states);
     final isEqual = diff.isEmpty;
     return isEqual;
@@ -28,30 +28,30 @@ abstract class StatesStatusesCubitState with _$StatesStatusesCubitState {
     /// -- resources
     /// - playing
     /// - paused
-    @Default({}) final Set<LevelPartName> loadedLevelParts,
-    @Default(LevelStateStatus.loading) final LevelStateStatus levelStateStatus,
+    @Default({}) Set<LevelPartName> loadedLevelParts,
+    @Default(LevelStateStatus.loading) LevelStateStatus levelStateStatus,
   }) = _StatesStatusesCubitState;
 }
 
 class StatesStatusesCubitDto {
   StatesStatusesCubitDto({
     // ignore: avoid_unused_constructor_parameters
-    required final BuildContext context,
+    required BuildContext context,
   });
 }
 
 class StatesStatusesCubit extends Cubit<StatesStatusesCubitState> {
-  StatesStatusesCubit(final BuildContext context)
+  StatesStatusesCubit(BuildContext context)
     : dto = StatesStatusesCubitDto(context: context),
       super(const StatesStatusesCubitState());
   final StatesStatusesCubitDto dto;
   // ignore: avoid_setters_without_getters
-  set _state(final StatesStatusesCubitState value) => emit(value);
+  set _state(StatesStatusesCubitState value) => emit(value);
   bool get isLoading => switch (state.levelStateStatus) {
     LevelStateStatus.levelReady || LevelStateStatus.paused => false,
     LevelStateStatus.playing || LevelStateStatus.loading => true,
   };
-  void onLevelPartLoaded({required final LevelPartName levelPartName}) {
+  void onLevelPartLoaded({required LevelPartName levelPartName}) {
     final loadedLevelParts = {...state.loadedLevelParts, levelPartName};
     _state = state.copyWith(loadedLevelParts: loadedLevelParts);
     if (LevelPartName.containsAll(loadedLevelParts)) {
@@ -62,7 +62,7 @@ class StatesStatusesCubit extends Cubit<StatesStatusesCubitState> {
   void resume() => onChangeLevelStateStatus(status: LevelStateStatus.playing);
   void pause() => onChangeLevelStateStatus(status: LevelStateStatus.paused);
 
-  void onChangeLevelStateStatus({required final LevelStateStatus status}) {
+  void onChangeLevelStateStatus({required LevelStateStatus status}) {
     switch (status) {
       case LevelStateStatus.loading:
         _state = state.copyWith(loadedLevelParts: {});

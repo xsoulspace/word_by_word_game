@@ -6,7 +6,7 @@ class TechLevelAchievedDialog extends StatelessWidget {
   final VoidCallback onClose;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final locale = useLocale(context);
     final technologiesCubit = context.watch<TechnologiesCubit>();
     final currentLevel = technologiesCubit.getCurrentLevel();
@@ -15,7 +15,7 @@ class TechLevelAchievedDialog extends StatelessWidget {
     final achievedLevelIndex = TechnologyLevelIndex.values[previousLevelIndex];
     final achievedLevel = technologiesCubit.levels[achievedLevelIndex.index];
     return DialogScaffold(
-      builder: (final context) => Padding(
+      builder: (context) => Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -62,7 +62,7 @@ class TechLevelAchievedDialog extends StatelessWidget {
             const Gap(12),
             Text('Now available', style: context.textTheme.titleMedium),
             const Gap(12),
-            ...achievedLevel.technologies.map((final techId) {
+            ...achievedLevel.technologies.map((techId) {
               final technology = technologiesCubit.technologies[techId];
               if (technology == null) {
                 return const SizedBox.shrink();

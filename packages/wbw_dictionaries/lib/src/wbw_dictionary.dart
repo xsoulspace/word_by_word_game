@@ -40,12 +40,12 @@ class WbwDictionary extends ValueNotifier<WbwDictionariesLoadingStatus> {
   WbwDictionary({
     required this.simpleLocal,
     required this.repository,
-    final AssetBundle? assetBundle,
+    AssetBundle? assetBundle,
   }) : assetBundle = assetBundle ?? rootBundle,
        super(WbwDictionariesLoadingStatus.notLoaded);
 
   // ignore: avoid_unused_constructor_parameters
-  factory WbwDictionary.provide(final BuildContext context) => WbwDictionary(
+  factory WbwDictionary.provide(BuildContext context) => WbwDictionary(
     assetBundle: DefaultAssetBundle.of(context),
     simpleLocal: context.read(),
     repository: WbwDictionaryRepository(
@@ -65,7 +65,7 @@ class WbwDictionary extends ValueNotifier<WbwDictionariesLoadingStatus> {
   bool get isNotLoaded =>
       value == WbwDictionariesLoadingStatus.notLoaded || isLoading;
   int debugLoadingTimeInSeconds = 0;
-  Future<String> getWordMeaning(final WordMeaningRequestTuple tuple) async =>
+  Future<String> getWordMeaning(WordMeaningRequestTuple tuple) async =>
       (await repository.getWordMeaning(
         tuple,
         isLocalAllowed: isLoaded,
@@ -76,7 +76,7 @@ class WbwDictionary extends ValueNotifier<WbwDictionariesLoadingStatus> {
   /// can be tricky in future, because language of word may not
   /// be as language of meaning
   Future<WordMeaningLanguageTuple?> getWordMeaningCheckAll(
-    final String word,
+    String word,
   ) async {
     for (final lang in _paths) {
       final result = await getWordMeaning((
@@ -122,7 +122,7 @@ class WbwDictionary extends ValueNotifier<WbwDictionariesLoadingStatus> {
   ///
   /// can be called anytime, as once it is cached,
   /// it is very fast operation.
-  Future<void> loadAndCache({final bool shouldForceUpdate = false}) async {
+  Future<void> loadAndCache({bool shouldForceUpdate = false}) async {
     if (isLoading) return;
     final isAllowedToBeLoaded = await simpleLocal.getBool(
       key: _kWasCalledToLoadKey,
@@ -192,7 +192,7 @@ class WbwDictionary extends ValueNotifier<WbwDictionariesLoadingStatus> {
   ];
 
   /// checks for all languages
-  Future<bool> checkWord(final String word) async {
+  Future<bool> checkWord(String word) async {
     if (isNotLoaded) return false;
 
     for (final path in _paths) {
@@ -207,20 +207,20 @@ class WbwDictionary extends ValueNotifier<WbwDictionariesLoadingStatus> {
 
   /// use on web
   Future<void> _cacheDictionariesCsv(
-    final WbwDictionaryEntryTuple tuple,
+    WbwDictionaryEntryTuple tuple,
   ) async {
     final csvStr = await assetBundle.loadString(tuple.csvPath, cache: false);
     // TODO(arenukvern): since compute didn't implemented on web
     /// then web worker may help. Or may not 😅
     final csv = await compute(
-      (final e) => const CsvToListConverter(fieldDelimiter: ';').convert(e),
+      (e) => const CsvDecoder(fieldDelimiter: ';').convert(e),
       csvStr,
     );
     // var i = 0;
     await repository.local.writeWordsList(
       language: tuple.language,
       data: csv,
-      converter: (final row) {
+      converter: (row) {
         if (row case [final String word, final String meaning]) {
           if (word.isEmpty) return null;
 
@@ -239,7 +239,7 @@ class WbwDictionary extends ValueNotifier<WbwDictionariesLoadingStatus> {
 
   /// use on native
   Future<void> _unzipDictionariesAndCache(
-    final WbwDictionaryEntryTuple tuple,
+    WbwDictionaryEntryTuple tuple,
   ) async {
     // tar.gz
     final buffer = await assetBundle.load(tuple.archivePath);
@@ -247,7 +247,7 @@ class WbwDictionary extends ValueNotifier<WbwDictionariesLoadingStatus> {
     final unzipped = const GZipDecoder().decodeBytes(uint8List);
     final stream = Stream.value(unzipped);
     final reader = TarReader(stream);
-    const converter = CsvToListConverter(fieldDelimiter: ';');
+    const converter = CsvDecoder(fieldDelimiter: ';');
     // var i = 0;
     try {
       while (await reader.moveNext()) {
@@ -258,7 +258,7 @@ class WbwDictionary extends ValueNotifier<WbwDictionariesLoadingStatus> {
           callback: () => contents
               .transform(const Utf8Decoder(allowMalformed: true))
               .transform(converter),
-          converter: (final row) {
+          converter: (row) {
             if (row case [final String word, final String meaning]) {
               if (word.isEmpty) return null;
 

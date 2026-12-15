@@ -4,7 +4,7 @@ part of 'theme.dart';
 @immutable
 class UiTextTheme {
   // ignore: avoid_unused_constructor_parameters
-  factory UiTextTheme(final BuildContext context) {
+  factory UiTextTheme(BuildContext context) {
     final textTheme = AppThemeData.brandLight.textTheme;
     final colorScheme = AppThemeData.brandLight.colorScheme;
     final errorColor = colorScheme.error;
@@ -17,7 +17,7 @@ class UiTextTheme {
   final TextTheme error;
   final TextTheme bold;
   static TextTheme _buildBold({
-    required final TextTheme textTheme,
+    required TextTheme textTheme,
   }) => textTheme.copyWith(
     displayLarge: textTheme.displayLarge?.copyWith(fontWeight: FontWeight.bold),
     displayMedium: textTheme.displayMedium?.copyWith(
@@ -44,8 +44,8 @@ class UiTextTheme {
     bodySmall: textTheme.bodySmall?.copyWith(fontWeight: FontWeight.bold),
   );
   static TextTheme _buildError({
-    required final TextTheme textTheme,
-    required final Color errorColor,
+    required TextTheme textTheme,
+    required Color errorColor,
   }) => textTheme.apply(
     bodyColor: errorColor,
     displayColor: errorColor,

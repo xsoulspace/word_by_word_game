@@ -26,7 +26,7 @@ class DialogScaffold extends HookWidget {
   final Widget? bottomButton;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final padding = this.padding ?? const EdgeInsets.all(24);
     final child = UiBodyBuilder(
       builder: builder,
@@ -79,10 +79,10 @@ class DecoratedDialogScaffold extends StatelessWidget {
   final Widget? bottomButton;
 
   @override
-  Widget build(final BuildContext context) => KeyboardBindingsViewFocusScope(
+  Widget build(BuildContext context) => KeyboardBindingsViewFocusScope(
     child: DialogScaffold(
       bottomButton: bottomButton,
-      builder: (final context) => UiDecoratedContainer(
+      builder: (context) => UiDecoratedContainer(
         padding: padding,
         child: UiBodyBuilder(
           builder: builder,

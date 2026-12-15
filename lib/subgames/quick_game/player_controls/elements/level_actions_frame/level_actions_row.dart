@@ -10,7 +10,7 @@ class UiActionFrame extends StatelessWidget {
   const UiActionFrame({super.key});
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final levelCubit = context.watch<LevelBloc>();
     if (levelCubit.featuresSettings.isAdvancedGame) {
       return const UIActionFrameAdvanced();
@@ -48,13 +48,13 @@ class _UiActionButtonState extends State<UiActionButton>
 
   bool get isOnHold => _isOnHold;
 
-  set isOnHold(final bool isHolding) {
+  set isOnHold(bool isHolding) {
     _isOnHold = isHolding;
     if (mounted) setState(() {});
   }
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final surfaces = theme.extension<SurfaceColorScheme>()!;
@@ -71,14 +71,14 @@ class _UiActionButtonState extends State<UiActionButton>
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             GestureDetector(
-              onTapDown: (final _) => isOnHold = true,
-              onTapUp: (final _) {
+              onTapDown: (_) => isOnHold = true,
+              onTapUp: (_) {
                 isOnHold = false;
                 widget.onCompleted();
               },
               onTapCancel: () => isOnHold = false,
               child: FocusableActionDetector(
-                onShowHoverHighlight: (final value) {
+                onShowHoverHighlight: (value) {
                   _isHovered = value;
                   setState(() {});
                 },

@@ -22,9 +22,9 @@ class PlayerGameCanvasObject extends GameCanvasObject {
     guiFocusableObjectsNotifier.addListener(_onGuiFocusableObjectsChanged);
   }
   factory PlayerGameCanvasObject.fromCanvasCubit({
-    required final CanvasRendererGame game,
-    required final CanvasCubit canvasCubit,
-    required final LevelPlayersBloc levelPlayersBloc,
+    required CanvasRendererGame game,
+    required CanvasCubit canvasCubit,
+    required LevelPlayersBloc levelPlayersBloc,
   }) {
     RenderObjectModel player = canvasCubit.player;
     final position =
@@ -55,7 +55,7 @@ class PlayerGameCanvasObject extends GameCanvasObject {
     return PlayerGameCanvasObject.fromRenderObject(
       data: player,
       characterModel: levelPlayersBloc.state.playerCharacter,
-      onPositionChanged: (final value) {
+      onPositionChanged: (value) {
         canvasCubit.player = value;
       },
     );
@@ -116,10 +116,10 @@ class PlayerGameCanvasObject extends GameCanvasObject {
     super.onRemove();
   }
 
-  void _onCollision(final double dt) => _onMove(dt, isCollided: true);
+  void _onCollision(double dt) => _onMove(dt, isCollided: true);
 
   @override
-  void update(final double dt) {
+  void update(double dt) {
     if (game.timePaused) {
       // do nothing
     } else {
@@ -149,7 +149,7 @@ class PlayerGameCanvasObject extends GameCanvasObject {
     super.update(dt);
   }
 
-  void _onMove(final double dt, {final bool isCollided = false}) {
+  void _onMove(double dt, {bool isCollided = false}) {
     final gameConstantsCubit = game.dto.gameConstantsCubit;
     final character = game.dto.levelPlayersBloc.state.playerCharacter;
     final gameConstants = gameConstantsCubit.state;
@@ -221,7 +221,7 @@ class PlayerGameCanvasObject extends GameCanvasObject {
     ).mapVector2;
 
     final objectsIds = <Gid>[];
-    void checkAndVerify({required final Vector2 mapVector2}) {
+    void checkAndVerify({required Vector2 mapVector2}) {
       final gameVector2 = GameVector2.fromMapVector2(mapVector2);
       final mapCell = gameVector2.toMapTileCell().toCellPoint();
       final focusableTiles = game.dto.canvasCubit.getFocusableTiles(
@@ -247,7 +247,7 @@ class PlayerGameCanvasObject extends GameCanvasObject {
   }
 
   @override
-  void render(final Canvas canvas) {
+  void render(Canvas canvas) {
     super.render(canvas);
     if (_isFocusBorderVisible) {
       final rect = shiftedScreenHitbox;

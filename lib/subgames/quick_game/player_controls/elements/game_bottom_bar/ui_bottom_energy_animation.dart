@@ -16,7 +16,7 @@ class _UiBottomEnergyAnimationState extends State<UiBottomEnergyAnimation>
   void initState() {
     super.initState();
     _subscription = context.read<LevelBloc>().stream.asBroadcastStream().listen(
-      (final state) =>
+      (state) =>
           _onData(phaseType: state.phaseType, word: state.latestWord),
     );
   }
@@ -46,7 +46,7 @@ class _UiBottomEnergyAnimationState extends State<UiBottomEnergyAnimation>
   }
 
   AnimationControllerTuple _createAnimation({
-    required final Animatable<double> tweenSequence,
+    required Animatable<double> tweenSequence,
   }) {
     final controller = AnimationController(
       vsync: this,
@@ -69,8 +69,8 @@ class _UiBottomEnergyAnimationState extends State<UiBottomEnergyAnimation>
   bool _isAnimationRunning = false;
   String _lastWord = '';
   void _onData({
-    required final GamePhaseType phaseType,
-    required final String word,
+    required GamePhaseType phaseType,
+    required String word,
   }) {
     if (phaseType == GamePhaseType.selectAction) {
       if (_isAnimationRunning || word == _lastWord) return;
@@ -84,7 +84,7 @@ class _UiBottomEnergyAnimationState extends State<UiBottomEnergyAnimation>
       final maxWidth = _getMaxWidth();
       final tweenSequence = _fadeInTweenSequence();
 
-      Timer.periodic(const Duration(milliseconds: 20), (final timer) {
+      Timer.periodic(const Duration(milliseconds: 20), (timer) {
         if (count == 0) {
           timer.cancel();
           _isAnimationRunning = false;
@@ -93,7 +93,7 @@ class _UiBottomEnergyAnimationState extends State<UiBottomEnergyAnimation>
           final icon = _UiEnergyIcon(maxWidth: maxWidth, tuple: tuple);
           final key = 'l$count';
           _icons[key] = icon;
-          tuple.animation.addStatusListener((final status) {
+          tuple.animation.addStatusListener((status) {
             if (status
                 case AnimationStatus.completed || AnimationStatus.dismissed) {
               final firstKey = 'l$maxCount';
@@ -134,7 +134,7 @@ class _UiBottomEnergyAnimationState extends State<UiBottomEnergyAnimation>
   }
 
   @override
-  Widget build(final BuildContext context) =>
+  Widget build(BuildContext context) =>
       Stack(fit: StackFit.expand, children: _icons.values.toList());
 }
 
@@ -150,7 +150,7 @@ class _UiEnergyIcon extends HookWidget {
   final double maxWidth;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final icon = Icon(
       Icons.circle,
       color: context.colorScheme.tertiary.withValues(
@@ -173,8 +173,8 @@ class _UiEnergyIcon extends HookWidget {
   }
 
   Offset _calculateBezierOffset({
-    required final double t,
-    required final List<Offset> points,
+    required double t,
+    required List<Offset> points,
   }) {
     final u = 1 - t;
     final tt = t * t;

@@ -12,9 +12,9 @@ class CardFrostedBackground extends StatelessWidget {
 
   final BoxConstraints? constraints;
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final livePlayerColor = context.select<LevelPlayersBloc, Color>(
-      (final cubit) => cubit.state.currentPlayer.color,
+      (cubit) => cubit.state.currentPlayer.color,
     );
     const radius = Radius.elliptical(UiSpace.medium, UiSpace.medium);
 

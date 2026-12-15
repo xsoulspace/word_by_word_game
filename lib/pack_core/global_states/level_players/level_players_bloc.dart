@@ -12,7 +12,7 @@ part 'level_players_events.dart';
 part 'level_players_states.dart';
 
 class LevelPlayersBlocDiDto {
-  LevelPlayersBlocDiDto.use(final BuildContext context)
+  LevelPlayersBlocDiDto.use(BuildContext context)
     : mechanics = context.read(),
       statesStatusesCubit = context.read(),
       canvasCubit = context.read();
@@ -22,7 +22,7 @@ class LevelPlayersBlocDiDto {
 }
 
 class LevelPlayersBloc extends Cubit<LevelPlayersBlocState> {
-  LevelPlayersBloc(final BuildContext context)
+  LevelPlayersBloc(BuildContext context)
     : dto = LevelPlayersBlocDiDto.use(context),
       super(LevelPlayersBlocState.empty);
   final LevelPlayersBlocDiDto dto;
@@ -30,7 +30,7 @@ class LevelPlayersBloc extends Cubit<LevelPlayersBlocState> {
   PlayerCharacterModel get playerCharacter => state.playerCharacter;
   Gid get focusedObjectId => state.focusedObjectGid;
   bool get isPlayerFocused => focusedObjectId.isEmpty;
-  void changeFocusedObjectId(final Gid value) =>
+  void changeFocusedObjectId(Gid value) =>
       emit(state.copyWith(focusedObjectGid: value));
   void focusToPlayer() => changeFocusedObjectId(Gid.empty);
   // TODO(arenukvern): description
@@ -52,7 +52,7 @@ class LevelPlayersBloc extends Cubit<LevelPlayersBlocState> {
       state.players.isEmpty || state.players.first.name.isEmpty;
   bool get isPlayersNotEmpty => !isPlayersEmpty;
 
-  void onInitLevelPlayers(final InitLevelPlayersEvent event) {
+  void onInitLevelPlayers(InitLevelPlayersEvent event) {
     // _log.d('distanceToOrigin: ${diDto.canvasCubit.player.distanceToOrigin}');
     final liveState = LevelPlayersBlocState.fromModel(
       levelPlayersModel: event.playersModel,
@@ -67,7 +67,7 @@ class LevelPlayersBloc extends Cubit<LevelPlayersBlocState> {
     );
   }
 
-  void onSwitchToNextPlayer(final SwitchToNextPlayerEvent event) {
+  void onSwitchToNextPlayer(SwitchToNextPlayerEvent event) {
     final players = [...state.players];
 
     if (players.length == 1) {
@@ -76,7 +76,7 @@ class LevelPlayersBloc extends Cubit<LevelPlayersBlocState> {
       final currentPlayer = state.currentPlayer;
 
       final updatedPlayers = [...players]
-        ..removeWhere((final player) => player.id == currentPlayer.id)
+        ..removeWhere((player) => player.id == currentPlayer.id)
         ..add(currentPlayer);
       final newPlayer = updatedPlayers.first;
 
@@ -89,19 +89,19 @@ class LevelPlayersBloc extends Cubit<LevelPlayersBlocState> {
     }
   }
 
-  void onChangeCharacter(final PlayerCharacterModel value) =>
+  void onChangeCharacter(PlayerCharacterModel value) =>
       emit(state.copyWith(playerCharacter: value));
 
   double get powerUsage => playerCharacter.balloonParams.powerUsage;
-  void onPowerUsageChange(final String? value) => onChangeCharacter(
+  void onPowerUsageChange(String? value) => onChangeCharacter(
     playerCharacter.copyWith.balloonParams(
       powerUsage: double.tryParse(value ?? '') ?? 0,
     ),
   );
 
   void onChangeCharacterPosition({
-    required final Vector2 distanceToOrigin,
-    required final LiftForceModel liftForce,
+    required Vector2 distanceToOrigin,
+    required LiftForceModel liftForce,
   }) => onChangeCharacter(
     playerCharacter.copyWith(
       distanceToOrigin: distanceToOrigin.toSerializedVector2(),
@@ -128,7 +128,7 @@ class LevelPlayersBloc extends Cubit<LevelPlayersBlocState> {
     );
   }
 
-  void onRefuelStorage(final RefuelStorageEvent event) {
+  void onRefuelStorage(RefuelStorageEvent event) {
     final scoreMechanics = dto.mechanics.score;
     final power = scoreMechanics.convertScoreToPower(score: event.score);
     final updatedState = state.copyWith.playerCharacter(
@@ -139,10 +139,10 @@ class LevelPlayersBloc extends Cubit<LevelPlayersBlocState> {
     emit(updatedState);
   }
 
-  void onUpdatePlayerHighscore(final UpdatePlayerHighscoreEvent event) {
+  void onUpdatePlayerHighscore(UpdatePlayerHighscoreEvent event) {
     final updatedPlayers = [...state.players];
     final index = updatedPlayers.indexWhere(
-      (final player) => player.id == event.playerId,
+      (player) => player.id == event.playerId,
     );
     if (index < 0) {
       // TODO(arenukvern): add exception

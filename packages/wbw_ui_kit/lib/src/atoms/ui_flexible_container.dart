@@ -81,8 +81,8 @@ class UiFlexibleContainer extends StatelessWidget {
   final double? maxHeight;
 
   @override
-  Widget build(final BuildContext context) => LayoutBuilder(
-    builder: (final context, final constraints) {
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) {
       double width = constraints.maxWidth;
       double height = constraints.maxHeight;
 

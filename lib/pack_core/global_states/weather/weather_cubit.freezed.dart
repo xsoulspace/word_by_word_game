@@ -224,7 +224,7 @@ return $default(_that.weathers,_that.wind);case _:
 
 
 class _WeatherCubitState extends WeatherCubitState with DiagnosticableTreeMixin {
-  const _WeatherCubitState({final  List<WeatherModel> weathers = const [], this.wind = WindModel.zero}): _weathers = weathers,super._();
+  const _WeatherCubitState({ List<WeatherModel> weathers = const [], this.wind = WindModel.zero}): _weathers = weathers,super._();
   
 
 /// idea that current weather always first.

@@ -13,8 +13,8 @@ extension RandomListItem<T> on List<T> {
 
 class DictionaryMechanics {
   bool checkIsWordIsWritten({
-    required final CurrentWordModel word,
-    required final Map<FullWordString, PlayerProfileModelId> words,
+    required CurrentWordModel word,
+    required Map<FullWordString, PlayerProfileModelId> words,
   }) => words.containsKey(word.fullWord);
   final _shuffledEnglishWords = english_words.all.toList()..shuffle();
   final _shuffledRussianWords = russian_words.allWords.toList()..shuffle();
@@ -22,10 +22,10 @@ class DictionaryMechanics {
   /// As WBW uses custom keyboarad, we always know,
   /// what keyboard language is used.
   String getWordSuggestion({
-    required final String characters,
-    required final Iterable<String> exceptions,
-    required final UiLanguage wordsLanguage,
-    final int maxSuggestions = 30,
+    required String characters,
+    required Iterable<String> exceptions,
+    required UiLanguage wordsLanguage,
+    int maxSuggestions = 30,
   }) {
     List<String> words = [];
     if (characters.isEmpty) {
@@ -54,7 +54,7 @@ class DictionaryMechanics {
   }
 
   // TODO(arenukvern): add wbw dictionary implementation
-  List<String> _getDictionary(final UiLanguage wordsLanguage) {
+  List<String> _getDictionary(UiLanguage wordsLanguage) {
     if (wordsLanguage == uiLanguages.en) {
       return _shuffledEnglishWords;
     } else if (wordsLanguage == uiLanguages.ru) {
@@ -68,18 +68,18 @@ class DictionaryMechanics {
   /// return maxSuggestions words
   /// even if letters are empty
   List<String> searchWords({
-    required final String characters,
-    required final Iterable<String> dictionaryWords,
-    required final Iterable<String> exceptions,
-    required final bool shouldReturnIfNotFound,
-    final int maxSuggestions = 30,
+    required String characters,
+    required Iterable<String> dictionaryWords,
+    required Iterable<String> exceptions,
+    required bool shouldReturnIfNotFound,
+    int maxSuggestions = 30,
   }) {
     final allowedlist = () {
       if (exceptions.isEmpty) {
         return dictionaryWords;
       } else {
         return dictionaryWords.where(
-          (final word) => !exceptions.contains(word),
+          (word) => !exceptions.contains(word),
         );
       }
     }();
@@ -88,7 +88,7 @@ class DictionaryMechanics {
     /// case when no characters to filter
     if (characters.isEmpty) return suggestions;
 
-    final list = allowedlist.where((final word) => word.contains(characters));
+    final list = allowedlist.where((word) => word.contains(characters));
 
     /// if no words found
     if (list.isEmpty) {
@@ -100,9 +100,9 @@ class DictionaryMechanics {
   }
 
   Future<bool> checkIsWordIsCorrect({
-    required final CurrentWordModel word,
-    required final WordsType localWords,
-    required final WbwDictionary wbwDictionary,
+    required CurrentWordModel word,
+    required WordsType localWords,
+    required WbwDictionary wbwDictionary,
   }) async {
     /// during huge dictionaries loading, small dictionaries available
     final cleanWord = word.fullWord;

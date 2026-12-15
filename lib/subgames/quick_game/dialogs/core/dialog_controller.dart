@@ -1,7 +1,7 @@
 part of 'dialog_stack.dart';
 
 class _DialogControllerDiDto {
-  _DialogControllerDiDto.use(final Locator read)
+  _DialogControllerDiDto.use(Locator read)
     : globalGameBloc = read(),
       tutorialBloc = read();
   final GlobalGameBloc globalGameBloc;
@@ -9,7 +9,7 @@ class _DialogControllerDiDto {
 }
 
 class DialogController extends ChangeNotifier {
-  DialogController(final BuildContext context)
+  DialogController(BuildContext context)
     : dto = _DialogControllerDiDto.use(context.read) {
     unawaited(_tutorialSubscriber.onLoad());
   }
@@ -47,7 +47,7 @@ class DialogController extends ChangeNotifier {
     => false,
   };
 
-  set dialogType(final GameDialogType dialogType) {
+  set dialogType(GameDialogType dialogType) {
     _dialogType = dialogType;
     notifyListeners();
   }
@@ -60,12 +60,12 @@ class DialogController extends ChangeNotifier {
 
   EndLevelEvent endLevelEvent = GameEvent.nonPassedEndLevel;
 
-  void showLevelLostDialog(final EndLevelEvent event) {
+  void showLevelLostDialog(EndLevelEvent event) {
     endLevelEvent = event;
     dialogType = GameDialogType.gameLevelLost;
   }
 
-  Future<void> showLevelWinDialog(final EndLevelEvent event) async {
+  Future<void> showLevelWinDialog(EndLevelEvent event) async {
     endLevelEvent = event;
     dialogType = GameDialogType.gameLevelWin;
   }
@@ -115,7 +115,7 @@ class DialogController extends ChangeNotifier {
     endLevelEvent = GameEvent.nonPassedEndLevel;
   }
 
-  void _onTutorialChanged(final TutorialBlocState tutorialState) {
+  void _onTutorialChanged(TutorialBlocState tutorialState) {
     if (tutorialState is! TutorialBlocStateLive) {
       if (dialogType.name.contains('tutorial')) {
         closeDialog();

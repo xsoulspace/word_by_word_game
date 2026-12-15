@@ -12,7 +12,7 @@ import 'package:wbw_core/wbw_core.dart';
 import 'package:word_by_word_game/subgames/quick_game/game_renderer/game_renderer.dart';
 
 mixin HasCanvasResourcesLoaderRef on Component, HasGameRef<CanvasRendererGame> {
-  Image getImage(final String path) => game.images.fromCache(path);
+  Image getImage(String path) => game.images.fromCache(path);
 }
 
 class GameCanvasObject extends Component
@@ -22,7 +22,7 @@ class GameCanvasObject extends Component
         HasCanvasRendererRef,
         HasCanvasResourcesLoaderRef {
   GameCanvasObject.fromRenderObject({
-    required final material.ValueChanged<RenderObjectModel> onPositionChanged,
+    required material.ValueChanged<RenderObjectModel> onPositionChanged,
     required this.data,
   }) : screenVector2 = data.position.toOffset(),
        gameVector2 = GameVector2.fromMapVector2(
@@ -80,7 +80,7 @@ class GameCanvasObject extends Component
   }
 
   @override
-  void render(final Canvas canvas) {
+  void render(Canvas canvas) {
     if (tileId.isEmpty) return super.render(canvas);
     final resourceTile = allTiles[tileId]!;
     // TODO(antmalofeev): replace with listener
@@ -126,7 +126,7 @@ class GameCanvasObject extends Component
     _savePosition();
   }
 
-  void setScreenPosition(final Offset newPosition) {
+  void setScreenPosition(Offset newPosition) {
     screenVector2 = newPosition;
     _updateDistanceToOrigin();
     _savePosition();
@@ -136,6 +136,6 @@ class GameCanvasObject extends Component
       screenVector2 = gameVector2.toScreenVector2(origins).toOffset();
 
   @override
-  bool containsLocalPoint(final Vector2 point) =>
+  bool containsLocalPoint(Vector2 point) =>
       _hitboxScreenRect?.containsPoint(point) ?? false;
 }

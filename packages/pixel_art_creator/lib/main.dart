@@ -41,7 +41,7 @@ class PixelArtApp extends StatelessWidget {
   const PixelArtApp({super.key});
 
   @override
-  Widget build(final BuildContext context) => MultiProvider(
+  Widget build(BuildContext context) => MultiProvider(
         providers: [
           ChangeNotifierProvider(create: (_) => PixelProvider()),
         ],

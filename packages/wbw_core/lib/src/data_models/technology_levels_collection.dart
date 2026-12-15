@@ -23,8 +23,8 @@ enum TechnologyLevelIndex {
   /// meaningless, just for convenience
   maxLevel;
 
-  bool operator >(final TechnologyLevelIndex other) => index > other.index;
-  bool operator <(final TechnologyLevelIndex other) => index > other.index;
+  bool operator >(TechnologyLevelIndex other) => index > other.index;
+  bool operator <(TechnologyLevelIndex other) => index > other.index;
 }
 
 class TechnologyLevelsCollection {

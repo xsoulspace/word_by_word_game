@@ -6,9 +6,8 @@ part 'keyboard_models.freezed.dart';
 
 @freezed
 sealed class UiKeyboardEvent with _$UiKeyboardEvent {
-  const factory UiKeyboardEvent.addCharacter({
-    required final String character,
-  }) = UiKeyboardEventAddCharacter;
+  const factory UiKeyboardEvent.addCharacter({required String character}) =
+      UiKeyboardEventAddCharacter;
   const factory UiKeyboardEvent.removeCharacter() =
       UiKeyboardEventRemoveCharacter;
 }
@@ -43,7 +42,7 @@ extension LanguagesX on UiLanguage {
   KeyboardLanguage toKeyboardLanguage() => KeyboardLanguage.fromLanguage(this);
 }
 
-class LetterModel with EquatableMixin {
+class LetterModel with Equatable {
   LetterModel({required this.title}) : id = IdCreator.create();
   final String id;
   final String title;

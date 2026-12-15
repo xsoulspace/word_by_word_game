@@ -11,8 +11,8 @@ class OnlineStatusService extends BaseOnlineStatusService {
     ..addEventListener('online', _onOnline.toJS)
     ..addEventListener('offline', _onOffline.toJS);
 
-  void _onOnline([final web.Event? _]) => isConnected = true;
-  void _onOffline([final web.Event? _]) => isConnected = true;
+  void _onOnline([web.Event? _]) => isConnected = true;
+  void _onOffline([web.Event? _]) => isConnected = true;
 
   @override
   void dispose() {

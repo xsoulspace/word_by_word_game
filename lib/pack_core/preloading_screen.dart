@@ -14,11 +14,11 @@ class _PreloadingScreenState extends State<PreloadingScreen> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((final _) async {
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
       unawaited(GlobalStatesInitializer().onLoad(context));
     });
   }
 
   @override
-  Widget build(final BuildContext context) => const LoadingScreen();
+  Widget build(BuildContext context) => const LoadingScreen();
 }

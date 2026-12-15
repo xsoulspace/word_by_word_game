@@ -5,9 +5,9 @@ class RouterPopper {
   const RouterPopper();
   Future<bool> handleWillPop() async => true;
   bool onPopPage(
-    final Route<dynamic> route,
+    Route<dynamic> route,
     // ignore: avoid_annotating_with_dynamic
-    final dynamic result,
+    dynamic result,
   ) => route.didPop(result);
 }
 
@@ -20,6 +20,6 @@ class RouterPopScope extends StatelessWidget {
   final RouterPopper popper;
   final Widget child;
   @override
-  Widget build(final BuildContext context) =>
+  Widget build(BuildContext context) =>
       WillPopScope(onWillPop: popper.handleWillPop, child: child);
 }

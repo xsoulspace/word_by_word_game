@@ -9,7 +9,7 @@ import 'package:word_by_word_game/router.dart';
 class GlobalStatesInitializer with HasResources implements StateInitializer {
   GlobalStatesInitializer();
   @override
-  Future<void> onLoad(final BuildContext context) async {
+  Future<void> onLoad(BuildContext context) async {
     final read = context.read;
     final appRouterController = AppPathsController.of(context);
     final appStatusNotifier = read<AppStatusNotifier>();
@@ -48,7 +48,7 @@ class GlobalStatesInitializer with HasResources implements StateInitializer {
     }();
     if (event != null) unawaited(analyticsService.logAnalyticEvent(event));
 
-    WidgetsBinding.instance.addPostFrameCallback((final timeStamp) {
+    WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
       appStatusNotifier.value = AppStatus.online;
       appRouterController.toPause(id: levelId);
     });
@@ -72,10 +72,10 @@ class GameInitializer {
   ];
 
   /// the logic is to migrate from the version to to the next version
-  GameSaveModel migrateSave(final GameSaveModel savedGame) {
+  GameSaveModel migrateSave(GameSaveModel savedGame) {
     final presetCharacters = characters
         .map(
-          (final e) => e.copyWith(
+          (e) => e.copyWith(
             balloonPowers: BalloonLiftPowersModel.initial,
             balloonParams: BalloonLiftParamsModel.initial,
           ),
@@ -101,7 +101,7 @@ class GameInitializer {
   }
 
   Future<GameSaveModel> loadGameModel({
-    required final ServicesCollection services,
+    required ServicesCollection services,
   }) async {
     final savedGame = await services.gameRepository.loadGame();
     if (savedGame != null) {

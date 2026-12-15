@@ -14,7 +14,7 @@ class LevelOptionsScreen extends HookWidget {
   const LevelOptionsScreen({required this.onCreatePlayer, super.key});
   final VoidCallback onCreatePlayer;
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final uxState = context.watch<LevelStartDialogUxNotifier>();
     final unblockerNotifier = useState(0);
     useListenable(uxState.isDictionariesLoading);
@@ -22,7 +22,7 @@ class LevelOptionsScreen extends HookWidget {
     final isAdvancedGame = uxState.featuresSettings.isAdvancedGame;
 
     return UiScrollbarBuilder(
-      builder: (final context, final scrollController) => SingleChildScrollView(
+      builder: (context, scrollController) => SingleChildScrollView(
         controller: scrollController,
         child: Column(
           children: [
@@ -104,7 +104,7 @@ class _ExperimentsListView extends HookWidget {
   final ValueNotifier<int> unblockerNotifier;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final uxState = context.read<LevelStartDialogUxNotifier>();
     final locale = useLocale(context);
     useListenable(uxState.isDictionariesLoading);
@@ -128,8 +128,8 @@ class _ExperimentsListView extends HookWidget {
         ),
         CheckboxListTile(
           value: isTechnologiesEnabled,
-          onChanged: (final isEnabled) => uxState.changeFeaturesSettings(
-            (final old) =>
+          onChanged: (isEnabled) => uxState.changeFeaturesSettings(
+            (old) =>
                 old.copyWith(isTechnologiesEnabled: isEnabled == true),
           ),
           title: Row(
@@ -178,8 +178,8 @@ class _ExperimentsListView extends HookWidget {
             // TODO(arenukvern): l10n
             title: const Text('Wind can change direction'),
             value: isWindDirectionChangeEnabled,
-            onChanged: (final isEnabled) => uxState.changeFeaturesSettings(
-              (final old) =>
+            onChanged: (isEnabled) => uxState.changeFeaturesSettings(
+              (old) =>
                   old.copyWith(isWindDirectionChangeEnabled: isEnabled),
             ),
           ).animate().fadeIn(),
@@ -197,7 +197,7 @@ class WordsLanguageSwitcher extends StatelessWidget {
   final UiLanguage value;
   final ValueChanged<UiLanguage> onChanged;
   @override
-  Widget build(final BuildContext context) => UiLanguageSwitcherMenu(
+  Widget build(BuildContext context) => UiLanguageSwitcherMenu(
     isShortAbbreviationUsed: false,
     languages: wordsLanguages.all,
     onChanged: onChanged,

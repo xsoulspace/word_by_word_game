@@ -82,7 +82,7 @@ class _UiCardState extends State<UiCard> {
   bool _isHovered = false;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final cardWidget = Card(
       margin: widget.margin,
       shape: RoundedRectangleBorder(borderRadius: widget.borderRadius),
@@ -101,8 +101,8 @@ class _UiCardState extends State<UiCard> {
 
     if (widget.animateOnHover) {
       return MouseRegion(
-        onEnter: (final _) => setState(() => _isHovered = true),
-        onExit: (final _) => setState(() => _isHovered = false),
+        onEnter: (_) => setState(() => _isHovered = true),
+        onExit: (_) => setState(() => _isHovered = false),
         child: AnimatedScale(
           scale: _isHovered ? 1.008 : 1.0,
           curve: Curves.easeInOutSine,

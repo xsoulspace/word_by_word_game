@@ -3,7 +3,7 @@
 part of 'pause_screen.dart';
 
 class _PauseScreenStateDiDto {
-  _PauseScreenStateDiDto.use(final BuildContext context)
+  _PauseScreenStateDiDto.use(BuildContext context)
     : mechanics = context.read(),
       globalGameBloc = context.read();
   final GlobalGameBloc globalGameBloc;
@@ -12,7 +12,7 @@ class _PauseScreenStateDiDto {
 
 class PauseScreenState extends ValueNotifier<void> {
   PauseScreenState({
-    required final BuildContext context,
+    required BuildContext context,
     required this.uxState,
     required this.uiState,
   }) : dto = _PauseScreenStateDiDto.use(context),
@@ -27,12 +27,12 @@ class PauseScreenState extends ValueNotifier<void> {
   // }
 
   Future<void> onShowStartDialog({
-    required final BuildContext context,
-    required final CanvasDataModelId canvasDataId,
-    required final LevelFeaturesSettingsModel featuresSettings,
+    required BuildContext context,
+    required CanvasDataModelId canvasDataId,
+    required LevelFeaturesSettingsModel featuresSettings,
   }) async {
     uxState
-      ..changeFeaturesSettings((final _) => featuresSettings)
+      ..changeFeaturesSettings((_) => featuresSettings)
       ..canvasDataId = canvasDataId;
     uiState.onSwitchDialogVisiblity();
   }
@@ -48,7 +48,7 @@ class PauseScreenState extends ValueNotifier<void> {
     );
   }
 
-  Future<void> onShowAbout(final BuildContext context) async {
+  Future<void> onShowAbout(BuildContext context) async {
     final locale = useLocale(context, listen: false);
     final theme = Theme.of(context);
     final s = S.of(context);
@@ -142,7 +142,7 @@ class PauseScreenState extends ValueNotifier<void> {
       unawaited(
         showDialog(
           context: context,
-          builder: (final context) => SimpleDialog(
+          builder: (context) => SimpleDialog(
             title: Text(applicationName),
             contentPadding: const EdgeInsets.all(24),
             children: [

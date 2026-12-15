@@ -7,18 +7,18 @@ sealed class TutorialBlocState with _$TutorialBlocState {
   const factory TutorialBlocState.empty() = TutorialBlocStateEmpty;
   const factory TutorialBlocState.pending({
     /// progress for all tutorials
-    required final TutorialCollectionsProgressModel progress,
+    required TutorialCollectionsProgressModel progress,
   }) = TutorialBlocStatePending;
   const factory TutorialBlocState.live({
-    required final TutorialEventsCollectionModel tutorial,
+    required TutorialEventsCollectionModel tutorial,
 
     /// progress for all tutorials
-    required final TutorialCollectionsProgressModel progress,
+    required TutorialCollectionsProgressModel progress,
   }) = TutorialBlocStateLive;
   static TutorialBlocStateLive? fromProgressModel({
-    required final TutorialCollectionsDataModel data,
-    required final TutorialCollectionsProgressModel progress,
-    required final TutorialCollectionsName name,
+    required TutorialCollectionsDataModel data,
+    required TutorialCollectionsProgressModel progress,
+    required TutorialCollectionsName name,
   }) {
     final tutorial = TutorialEventsCollectionModel.fromData(
       data: data,

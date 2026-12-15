@@ -2,12 +2,12 @@ part of '../state.dart';
 
 class WorldBlocDiDto {
   // ignore: avoid_unused_constructor_parameters
-  WorldBlocDiDto.use(final Locator read) : mechanicsCollection = read();
+  WorldBlocDiDto.use(Locator read) : mechanicsCollection = read();
   final EditorMechanicsCollection mechanicsCollection;
 }
 
 class WorldBloc extends Cubit<WorldState> {
-  WorldBloc({required final Locator read})
+  WorldBloc({required Locator read})
     : diDto = WorldBlocDiDto.use(read),
       super(const WorldState()) {
     unawaited(onInitWorld());
@@ -27,10 +27,10 @@ class WorldBloc extends Cubit<WorldState> {
     return super.close();
   }
 
-  void onWorldTimeChange(final WorldTimeMechanics worldTime) =>
+  void onWorldTimeChange(WorldTimeMechanics worldTime) =>
       onWorldTick(worldTime);
 
-  void onWorldTick(final WorldTimeMechanics worldTime) {
+  void onWorldTick(WorldTimeMechanics worldTime) {
     final newDateTime = worldTime.dateTime;
     final lastDateTime = state.dateTime;
     final dateTimeDelta = newDateTime.second - lastDateTime.second;

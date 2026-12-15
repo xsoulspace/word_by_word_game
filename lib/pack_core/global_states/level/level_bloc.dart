@@ -9,7 +9,7 @@ part 'level_bloc_events.dart';
 part 'level_bloc_states.dart';
 
 class LevelBlocDiDto {
-  LevelBlocDiDto.use(final Locator read)
+  LevelBlocDiDto.use(Locator read)
     : mechanics = read(),
       levelPlayersCubit = read(),
       dictionaryBloc = read(),
@@ -27,23 +27,23 @@ class LevelBlocDiDto {
 }
 
 class LevelBloc extends Cubit<LevelBlocState> {
-  LevelBloc(final BuildContext context)
+  LevelBloc(BuildContext context)
     : dto = LevelBlocDiDto.use(context.read),
       super(const LevelBlocState());
 
   static bool Function(LevelBlocState previous, LevelBlocState current)
   useCheckStateEqualityBuilder({
-    required final bool Function(
+    required bool Function(
       LevelBlocState previous,
       LevelBlocState current,
     )
     checkLiveState,
   }) =>
-      (final previous, final current) => checkLiveState(current, previous);
+      (previous, current) => checkLiveState(current, previous);
 
   final LevelBlocDiDto dto;
   LevelFeaturesSettingsModel get featuresSettings => state.featuresSettings;
-  void onInitLevel(final LevelBlocEventInit event) {
+  void onInitLevel(LevelBlocEventInit event) {
     final liveLevel = LevelBlocState.liveFromModel(event.levelModel);
     emit(liveLevel);
     dto.statesStatusesCubit.onLevelPartLoaded(
@@ -52,21 +52,21 @@ class LevelBloc extends Cubit<LevelBlocState> {
   }
 
   UiLanguage get wordsLanguage => state.wordsLanguage;
-  void onChangeWordsLanguage(final UiLanguage language) {
+  void onChangeWordsLanguage(UiLanguage language) {
     final updatedState = state.copyWith(wordsLanguage: language);
     emit(updatedState);
   }
 
-  void onConsumeTickEvent(final LevelBlocEventConsumeTick event) {
+  void onConsumeTickEvent(LevelBlocEventConsumeTick event) {
     // noop
   }
 
-  void onHideWarning(final LevelBlocEventHideWarning event) {
+  void onHideWarning(LevelBlocEventHideWarning event) {
     final newState = state.copyWith(wordWarning: WordWarning.none);
     emit(newState);
   }
 
-  void onChangeCurrentWord(final LevelBlocEventChangeCurrentWord event) {
+  void onChangeCurrentWord(LevelBlocEventChangeCurrentWord event) {
     if (state.currentWord.fullWord == event.word.fullWord) return;
     final newState = state.copyWith(
       currentWord: event.word,
@@ -75,7 +75,7 @@ class LevelBloc extends Cubit<LevelBlocState> {
     emit(newState);
   }
 
-  Future<WordWarning> _checkNewWord(final CurrentWordModel word) async {
+  Future<WordWarning> _checkNewWord(CurrentWordModel word) async {
     final dicionaryMechanics = dto.mechanics.dictionary;
     final isWritten = dicionaryMechanics.checkIsWordIsWritten(
       word: word,
@@ -100,7 +100,7 @@ class LevelBloc extends Cubit<LevelBlocState> {
   }
 
   Future<void> onAddNewWordToDictionary(
-    final LevelBlocEventAddNewWordToDictionary event,
+    LevelBlocEventAddNewWordToDictionary event,
   ) async {
     final liveState = state;
     unawaited(
@@ -150,7 +150,7 @@ class LevelBloc extends Cubit<LevelBlocState> {
   }
 
   void onLevelPlayerSelectActionMultiplier(
-    final LevelBlocEventSelectActionMultiplier event,
+    LevelBlocEventSelectActionMultiplier event,
   ) {
     final liveState = state;
     final updatedState = liveState.copyWith(energyMultiplier: event.multiplier);
@@ -158,7 +158,7 @@ class LevelBloc extends Cubit<LevelBlocState> {
   }
 
   void onLevelPlayerEndTurnAction(
-    final EnergyApplicationType energyApplicationType,
+    EnergyApplicationType energyApplicationType,
   ) {
     final liveState = state;
     final updatedState = liveState.copyWith(phaseType: GamePhaseType.entryWord);
@@ -167,7 +167,7 @@ class LevelBloc extends Cubit<LevelBlocState> {
     dto.levelPlayersCubit.onSwitchToNextPlayer(const SwitchToNextPlayerEvent());
   }
 
-  void _onApplyMultiplier(final EnergyApplicationType energyApplicationType) {
+  void _onApplyMultiplier(EnergyApplicationType energyApplicationType) {
     final liveState = state;
 
     final levelPlayersCubit = dto.levelPlayersCubit;
@@ -214,7 +214,7 @@ class LevelBloc extends Cubit<LevelBlocState> {
     );
   }
 
-  void onUnblockIndex({required final int index}) {
+  void onUnblockIndex({required int index}) {
     final updatedWord = dto.mechanics.wordComposition.unblockInactiveIndex(
       index: index,
       currentWord: state.currentWord,

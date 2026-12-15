@@ -19,11 +19,11 @@ part 'ui_text_theme.dart';
 @Freezed(equal: true, addImplicitFinal: true, copyWith: true)
 class UiThemeScheme with _$UiThemeScheme {
   const factory UiThemeScheme({
-    required final UiTextTheme text,
-    required final UiCustomizableFormFactors customizableFormFactors,
+    required UiTextTheme text,
+    required UiCustomizableFormFactors customizableFormFactors,
   }) = _UiThemeScheme;
   const UiThemeScheme._();
-  factory UiThemeScheme.m3(final BuildContext context) => UiThemeScheme(
+  factory UiThemeScheme.m3(BuildContext context) => UiThemeScheme(
     text: UiTextTheme(context),
     customizableFormFactors: UiCustomizableFormFactors.ofTargetPlatform(),
   );

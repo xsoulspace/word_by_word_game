@@ -10,8 +10,8 @@ class AdLevelEndScreenBanner extends AdWidget {
   const AdLevelEndScreenBanner({super.key});
   @override
   String getAdUnitId(
-    final AdPermissions permissions,
-    final WidthFormFactor screenWidth,
+    AdPermissions permissions,
+    WidthFormFactor screenWidth,
   ) {
     if (kIsWeb) {
       if (screenWidth == WidthFormFactor.mobile) {
@@ -26,10 +26,10 @@ class AdLevelEndScreenBanner extends AdWidget {
   }
 
   @override
-  bool isAdAllowed(final AdPermissions permissions) =>
+  bool isAdAllowed(AdPermissions permissions) =>
       permissions.levelEndScreenBannerEnabled;
   @override
-  Widget debugBuilder(final BuildContext context) {
+  Widget debugBuilder(BuildContext context) {
     final size = MediaQuery.of(context).size;
     return Placeholder(
       fallbackHeight: 50,
@@ -39,7 +39,7 @@ class AdLevelEndScreenBanner extends AdWidget {
   }
 
   @override
-  Widget builder(final BuildContext context, final String adUnitId) =>
+  Widget builder(BuildContext context, String adUnitId) =>
       const SizedBox()
   // YandexFlexibleBanner(
   //   height: 50,
@@ -53,8 +53,8 @@ class AdPauseScreenBanner extends AdWidget {
   const AdPauseScreenBanner({super.key});
   @override
   String getAdUnitId(
-    final AdPermissions permissions,
-    final WidthFormFactor screenWidth,
+    AdPermissions permissions,
+    WidthFormFactor screenWidth,
   ) {
     if (kIsWeb) {
       if (screenWidth == WidthFormFactor.mobile) {
@@ -69,10 +69,10 @@ class AdPauseScreenBanner extends AdWidget {
   }
 
   @override
-  bool isAdAllowed(final AdPermissions permissions) =>
+  bool isAdAllowed(AdPermissions permissions) =>
       permissions.pauseGameScreenBannerEnabled;
   @override
-  Widget debugBuilder(final BuildContext context) {
+  Widget debugBuilder(BuildContext context) {
     final size = MediaQuery.of(context).size;
     return Placeholder(
       fallbackHeight: 50,
@@ -82,7 +82,7 @@ class AdPauseScreenBanner extends AdWidget {
   }
 
   @override
-  Widget builder(final BuildContext context, final String adUnitId) =>
+  Widget builder(BuildContext context, String adUnitId) =>
       const SizedBox();
   // YandexFlexibleBanner(
   //   height: 50,

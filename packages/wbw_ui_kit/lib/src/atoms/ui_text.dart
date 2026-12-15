@@ -75,7 +75,7 @@ class UiText extends StatelessWidget {
       ' Material 3 text styles.';
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final defaultStyle = _getDefaultStyle(textTheme);
 
@@ -89,7 +89,7 @@ class UiText extends StatelessWidget {
     );
   }
 
-  TextStyle _getDefaultStyle(final TextTheme textTheme) =>
+  TextStyle _getDefaultStyle(TextTheme textTheme) =>
       switch (semanticRole) {
         TextRole.displayLarge => textTheme.displayLarge!,
         TextRole.headlineMedium => textTheme.headlineMedium!,

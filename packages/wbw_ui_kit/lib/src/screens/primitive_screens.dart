@@ -8,7 +8,7 @@ class EmptyScreen extends StatelessWidget {
   const EmptyScreen({super.key});
 
   @override
-  Widget build(final BuildContext context) => const Center(
+  Widget build(BuildContext context) => const Center(
     child: Column(
       mainAxisSize: MainAxisSize.min,
       children: [Text(r'At least it works ¯\_(ツ)_/¯')],
@@ -20,7 +20,7 @@ class LoadingScreen extends StatelessWidget {
   const LoadingScreen({super.key});
 
   @override
-  Widget build(final BuildContext context) => Directionality(
+  Widget build(BuildContext context) => Directionality(
     textDirection: TextDirection.ltr,
     child: Container(
       color: UiColors.offWhite,
@@ -60,7 +60,7 @@ class UiCircularProgress extends StatelessWidget {
   const UiCircularProgress({super.key});
 
   @override
-  Widget build(final BuildContext context) => Center(
+  Widget build(BuildContext context) => Center(
     child: CupertinoActivityIndicator(color: BrandColorSchemes.light.primary),
   );
 }
@@ -71,14 +71,14 @@ class FloatingHotAirBalloon extends StatelessWidget {
   final double size;
 
   @override
-  Widget build(final BuildContext context) =>
+  Widget build(BuildContext context) =>
       Image.asset(
             'packages/map_editor/assets/images/tilesets/white_black/hot_air_balloon__idle_right_0.png',
             height: size,
             width: size,
           )
           .animate(
-            onPlay: (final controller) => controller.repeat(reverse: true),
+            onPlay: (controller) => controller.repeat(reverse: true),
           )
           .fadeIn(duration: 1.5.seconds)
           .moveY(

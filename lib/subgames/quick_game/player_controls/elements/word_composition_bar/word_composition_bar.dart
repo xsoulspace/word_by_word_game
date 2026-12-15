@@ -19,7 +19,7 @@ class UiWordCompositionBar extends StatelessWidget {
   const UiWordCompositionBar({super.key, this.rightSlot});
   final Widget? rightSlot;
   @override
-  Widget build(final BuildContext context) => TutorialFrame(
+  Widget build(BuildContext context) => TutorialFrame(
     highlightPosition: Alignment.topCenter,
     uiKey: TutorialUiItem.wordField,
     child: WordField(

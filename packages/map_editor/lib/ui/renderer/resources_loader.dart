@@ -14,7 +14,7 @@ import 'package:path/path.dart' as path;
 import 'package:recase/recase.dart';
 
 mixin HasEditorResourcesLoaderRef on Component, HasGameRef<EditorRendererGame> {
-  Image getImage(final String path) => game.images.fromCache(path);
+  Image getImage(String path) => game.images.fromCache(path);
 }
 
 class ResourcesLoader {
@@ -44,14 +44,14 @@ class ResourcesLoader {
     await _loadImagesManifest();
   }
 
-  Future<void> onGameLoad(final Images images) async {
+  Future<void> onGameLoad(Images images) async {
     if (_images != null) return;
     _images = images;
   }
 
   void loadTileset({
-    required final TilesetConfigModel tilesetConfig,
-    required final TilesetPresetResources tilesetResources,
+    required TilesetConfigModel tilesetConfig,
+    required TilesetPresetResources tilesetResources,
   }) {
     _tilesetConstants = TilesetConstants(
       presetData: tilesetResources,
@@ -64,18 +64,18 @@ class ResourcesLoader {
     final manifestContent = await rootBundle.loadString('AssetManifest.json');
     final Map<String, dynamic> rawManifestMap = jsonDecode(manifestContent);
     _manifestMap = rawManifestMap.map(
-      (final key, final value) => MapEntry(fixAssetPath(key), value),
+      (key, value) => MapEntry(fixAssetPath(key), value),
     );
   }
 
   /// removes prefixs from aset path
-  String fixAssetPath(final String path) =>
+  String fixAssetPath(String path) =>
       path.replaceAll(tilesetAssets.prefix, '');
 
   Map<TileBehaviourType, AnimationEntryModel>
   getPathsForPresetCharacterGraphics({
-    required final PresetTileModel tile,
-    required final TilesetConfigModel tilesetConfig,
+    required PresetTileModel tile,
+    required TilesetConfigModel tilesetConfig,
   }) {
     final graphics = tile.graphics;
     if (graphics.type == TileGraphicsType.directional) return {};
@@ -88,7 +88,7 @@ class ResourcesLoader {
       /// maybe folder (if animation) or file (if no animation)
       /// otherwise should throw an error
       final paths = _manifestMap.keys
-          .where((final e) => e.contains(behaviourPath))
+          .where((e) => e.contains(behaviourPath))
           .toList();
 
       if (paths.isEmpty) continue;
@@ -114,8 +114,8 @@ class ResourcesLoader {
   }
 
   Map<SpriteCode, AnimationEntryModel> getPathsForPresetDirectionalGraphics({
-    required final PresetTileModel tile,
-    required final TilesetConfigModel tilesetConfig,
+    required PresetTileModel tile,
+    required TilesetConfigModel tilesetConfig,
   }) {
     final graphics = tile.graphics;
     if (graphics.type == TileGraphicsType.character) return {};
@@ -123,7 +123,7 @@ class ResourcesLoader {
     final imageBasePath = '${tilesetConfig.cleanPath}/${tile.path}';
 
     final paths = _manifestMap.keys
-        .where((final e) => e.startsWith(imageBasePath))
+        .where((e) => e.startsWith(imageBasePath))
         .toList();
     if (paths.isEmpty) return map;
     if (graphics.animated) {
@@ -168,9 +168,9 @@ class AnimationUpdater extends Component
         HasEditorRef,
         HasEditorResourcesLoaderRef {
   static AnimationEntryModel updateAnimationFrame({
-    required final AnimationEntryModel entry,
-    required final GameRendererConfig config,
-    required final double dt,
+    required AnimationEntryModel entry,
+    required GameRendererConfig config,
+    required double dt,
   }) {
     double frameIndex = entry.frameIndex + (config.animationSpeed * dt);
     if (frameIndex > entry.framesLength - 1) {
@@ -180,9 +180,9 @@ class AnimationUpdater extends Component
   }
 
   static Map<TileId, PresetTileResource> _updateTiles({
-    required final double dt,
-    required final Map<TileId, PresetTileResource> orignalTiles,
-    required final GameRendererConfig config,
+    required double dt,
+    required Map<TileId, PresetTileResource> orignalTiles,
+    required GameRendererConfig config,
   }) {
     final Map<TileId, PresetTileResource> tiles = {...orignalTiles};
     for (final MapEntry(key: cellPoint, value: cellTile) in tiles.entries) {
@@ -221,9 +221,9 @@ class AnimationUpdater extends Component
   }
 
   static Map<TileId, PresetTileResource> _updateObjects({
-    required final double dt,
-    required final Map<TileId, PresetTileResource> originalObjects,
-    required final GameRendererConfig config,
+    required double dt,
+    required Map<TileId, PresetTileResource> originalObjects,
+    required GameRendererConfig config,
   }) {
     final Map<TileId, PresetTileResource> objects = {...originalObjects};
     for (final MapEntry(key: cellPoint, value: cellTile) in objects.entries) {
@@ -263,7 +263,7 @@ class AnimationUpdater extends Component
   }
 
   @override
-  void update(final double dt) {
+  void update(double dt) {
     final tiles = _updateTiles(
       dt: dt,
       orignalTiles: drawerCubit.tilesPresetResources.tiles,

@@ -9,7 +9,8 @@ final kQuickGameMapId = CanvasDataModelId.fromJson(
 /// Extension type that represents a unique identifier for CanvasDataModel.
 ///
 /// Provides type safety, value-object semantics, and robust JSON serialization/deserialization.
-/// Useful for referencing and managing canvas data entries across the editor and game domains.
+/// Useful for referencing and managing canvas data entries across the editor
+/// and game domains.
 ///
 /// {@template CanvasDataModelId}
 /// Usage:
@@ -21,11 +22,11 @@ final kQuickGameMapId = CanvasDataModelId.fromJson(
 /// {@endtemplate}
 extension type const CanvasDataModelId._(String value) {
   /// Creates a [CanvasDataModelId] from a JSON-compatible value.
-  factory CanvasDataModelId.fromJson(final dynamic value) =>
+  factory CanvasDataModelId.fromJson(dynamic value) =>
       CanvasDataModelId._(jsonDecodeString(value));
   factory CanvasDataModelId.create() => CanvasDataModelId._(IdCreator.create());
 
-  static String toJsonString(final CanvasDataModelId id) => id.value;
+  static String toJsonString(CanvasDataModelId id) => id.value;
 
   /// Returns the string representation for JSON serialization.
   String toJson() => value;
@@ -42,7 +43,7 @@ extension type const CanvasDataModelId._(String value) {
   bool get isQuickGame => this == kQuickGameMapId;
 
   /// If this ID is empty, returns [other], otherwise returns this.
-  CanvasDataModelId whenEmptyUse(final CanvasDataModelId other) =>
+  CanvasDataModelId whenEmptyUse(CanvasDataModelId other) =>
       isEmpty ? other : this;
 
   /// Default empty ID.
@@ -65,14 +66,14 @@ abstract class CanvasDataModel with _$CanvasDataModel {
       toJson: CanvasDataModelId.toJsonString,
     )
     @Default(CanvasDataModelId.empty)
-    final CanvasDataModelId id,
+    CanvasDataModelId id,
     @JsonKey(
       fromJson: LocalizedMap.fromJson,
       toJson: LocalizedMap.toJsonValueMap,
     )
     @Default(LocalizedMap.empty)
-    final LocalizedMap name,
-    @Default([]) final List<LayerModel> layers,
+    LocalizedMap name,
+    @Default([]) List<LayerModel> layers,
 
     /// Moving or idle obstacle, decoration - objects,
     /// like the birds, trees etc.
@@ -85,74 +86,71 @@ abstract class CanvasDataModel with _$CanvasDataModel {
       toJson: CanvasDataModel.objectsToJson,
     )
     @Default({})
-    final Map<Gid, RenderObjectModel> objects,
+    Map<Gid, RenderObjectModel> objects,
 
     /// As player is unique - it should be used separately from [objects].
-    @Default(RenderObjectModel.empty) final RenderObjectModel playerObject,
+    @Default(RenderObjectModel.empty) RenderObjectModel playerObject,
 
     /// can be negative and positive. Should be absolute tile index.
-    @Default(0) final int skyYTilePosition,
+    @Default(0) int skyYTilePosition,
 
     /// can be negative and positive. Should be absolute tile index.
-    @Default(GravityModel.initial) final GravityModel gravity,
-    @Default([]) final List<TechnologyModel> technologies,
-    @Default(TilesetType.whiteBlack) final TilesetType tilesetType,
+    @Default(GravityModel.initial) GravityModel gravity,
+    @Default([]) List<TechnologyModel> technologies,
+    @Default(TilesetType.whiteBlack) TilesetType tilesetType,
   }) = _CanvasDataModel;
   const CanvasDataModel._();
-  factory CanvasDataModel.fromJson(final Map<String, dynamic> json) =>
+  factory CanvasDataModel.fromJson(Map<String, dynamic> json) =>
       _$CanvasDataModelFromJson(json);
   factory CanvasDataModel.create() =>
       CanvasDataModel(id: CanvasDataModelId.create());
   static const empty = CanvasDataModel();
 
   static Map<Gid, RenderObjectModel> objectsFromJson(
-    final Map<String, dynamic> json,
+    Map<String, dynamic> json,
   ) => json.map(
-    (final key, final value) =>
+    (key, value) =>
         MapEntry(Gid.fromJson(key), RenderObjectModel.fromJson(value)),
   );
-  static Map<String, dynamic> objectsToJson(
-    final Map<Gid, RenderObjectModel> json,
-  ) =>
-      json.map((final key, final value) => MapEntry(key.value, value.toJson()));
+  static Map<String, dynamic> objectsToJson(Map<Gid, RenderObjectModel> json) =>
+      json.map((key, value) => MapEntry(key.value, value.toJson()));
 }
 
 @freezed
 abstract class GravityModel with _$GravityModel {
   const factory GravityModel({
     ///absolute tile position. may be negative and positive
-    required final int yTilePosition,
+    required int yTilePosition,
   }) = _GravityModel;
   const GravityModel._();
-  factory GravityModel.fromJson(final Map<String, dynamic> json) =>
+  factory GravityModel.fromJson(Map<String, dynamic> json) =>
       _$GravityModelFromJson(json);
 
   static const initial = GravityModel(yTilePosition: 10);
   int get tileDistance => yTilePosition * kTileDimension;
 
   /// "above the line"
-  double getHeight(final Offset distanceToOrigin) =>
+  double getHeight(Offset distanceToOrigin) =>
       tileDistance - distanceToOrigin.dy;
 
   /// "above the line"
-  int getHeightInTiles(final Offset distanceToOrigin) =>
+  int getHeightInTiles(Offset distanceToOrigin) =>
       getHeight(distanceToOrigin) ~/ kTileDimension;
 }
 
 @immutable
 @Freezed(fromJson: false, toJson: false, equal: false)
-abstract class LayerModelId with _$LayerModelId, EquatableMixin {
-  const factory LayerModelId({required final String value}) = _LayerModelId;
+abstract class LayerModelId with _$LayerModelId, Equatable {
+  const factory LayerModelId({required String value}) = _LayerModelId;
   const LayerModelId._();
-  factory LayerModelId.fromJson(final String value) =>
-      LayerModelId(value: value);
+  factory LayerModelId.fromJson(String value) => LayerModelId(value: value);
   factory LayerModelId.create() => LayerModelId(value: IdCreator.create());
   static const empty = LayerModelId(value: '');
 
   bool get isEmpty => value.isEmpty;
   bool get isNotEmpty => value.isNotEmpty;
   String toJson() => value;
-  static String toJsonString(final LayerModelId id) => id.value;
+  static String toJsonString(LayerModelId id) => id.value;
   @override
   List<Object?> get props => [value];
 }
@@ -163,40 +161,39 @@ enum CollisionConsequence { none, win, lose }
 abstract class LayerModel with _$LayerModel {
   const factory LayerModel({
     @JsonKey(fromJson: LayerModelId.fromJson, toJson: LayerModelId.toJsonString)
-    required final LayerModelId id,
-    @Default('') final String title,
+    required LayerModelId id,
+    @Default('') String title,
     @JsonKey(
       fromJson: LayerModel._tilesFromJson,
       toJson: LayerModel._tilesToJson,
     )
     @Default({})
-    final Map<CellPointModel, CellTileModel> tiles,
+    Map<CellPointModel, CellTileModel> tiles,
 
     /// determines is tiles in this layer should be
     /// treated as hitboxes
-    @Default(false) final bool isCollidable,
+    @Default(false) bool isCollidable,
     @Default(CollisionConsequence.none)
-    final CollisionConsequence collisionConsequence,
-    @Default(true) final bool isVisible,
+    CollisionConsequence collisionConsequence,
+    @Default(true) bool isVisible,
   }) = _LayerModel;
   const LayerModel._();
-  factory LayerModel.fromJson(final Map<String, dynamic> json) =>
+  factory LayerModel.fromJson(Map<String, dynamic> json) =>
       _$LayerModelFromJson(json);
   static const empty = LayerModel(id: LayerModelId.empty);
   static const buildings = LayerModel(id: kDrawerBuildingsLayerId);
   static Map<CellPointModel, CellTileModel> _tilesFromJson(
-    final Map<String, dynamic> json,
+    Map<String, dynamic> json,
   ) => json.map(
-    (final key, final value) => MapEntry(
+    (key, value) => MapEntry(
       CellPointModel.fromJson(jsonDecode(key)),
       CellTileModel.fromJson(value),
     ),
   );
   static Map<String, dynamic> _tilesToJson(
-    final Map<CellPointModel, CellTileModel> json,
+    Map<CellPointModel, CellTileModel> json,
   ) => json.map(
-    (final key, final value) =>
-        MapEntry(jsonEncode(key.toJson()), value.toJson()),
+    (key, value) => MapEntry(jsonEncode(key.toJson()), value.toJson()),
   );
 }
 
@@ -205,19 +202,19 @@ abstract class LayerModel with _$LayerModel {
 abstract class CellTileModel with _$CellTileModel {
   const factory CellTileModel({
     /// to remove tile just set [TileId.empty] and recalculate [tileNeighbours]
-    @Default(TileId.empty) final TileId tileId,
-    @Default([]) final List<TileNeighbourTitle> tileNeighbours,
-    @Default([]) final List<Gid> objects,
-    @Default([]) final List<Gid> npcs,
+    @Default(TileId.empty) TileId tileId,
+    @Default([]) List<TileNeighbourTitle> tileNeighbours,
+    @Default([]) List<Gid> objects,
+    @Default([]) List<Gid> npcs,
   }) = _CellTileModel;
   const CellTileModel._();
-  factory CellTileModel.fromJson(final Map<String, dynamic> json) =>
+  factory CellTileModel.fromJson(Map<String, dynamic> json) =>
       _$CellTileModelFromJson(json);
 
   static const empty = CellTileModel();
   bool get isEmpty => tileId.isEmpty && objects.isEmpty && npcs.isEmpty;
   String get tileMergedDirectionsTitle =>
-      tileNeighbours.map((final e) => e.value).join();
+      tileNeighbours.map((e) => e.value).join();
 }
 
 /// Keeps information about how to render canvas object.
@@ -231,19 +228,19 @@ abstract class RenderObjectModel with _$RenderObjectModel {
     ///
     /// Instead, the new gid should be created
     /// for every new [RenderObjectModel].
-    required final Gid id,
-    required final TileId tileId,
-    @Default(SerializedVector2.zero) final SerializedVector2 position,
-    @Default(SerializedVector2.zero) final SerializedVector2 distanceToOrigin,
+    required Gid id,
+    required TileId tileId,
+    @Default(SerializedVector2.zero) SerializedVector2 position,
+    @Default(SerializedVector2.zero) SerializedVector2 distanceToOrigin,
     @Default(SerializedVector2.zero)
-    final SerializedVector2 distanceToTileLeftTopCorner,
+    SerializedVector2 distanceToTileLeftTopCorner,
 
     /// To get/set correct animation use this property.
     ///
     /// For example, for flying objects use [TileBehaviourType.flyRight]
-    @Default(TileBehaviourType.idle) final TileBehaviourType animationBehaviour,
+    @Default(TileBehaviourType.idle) TileBehaviourType animationBehaviour,
   }) = _RenderObjectModel;
-  factory RenderObjectModel.fromJson(final Map<String, dynamic> json) =>
+  factory RenderObjectModel.fromJson(Map<String, dynamic> json) =>
       _$RenderObjectModelFromJson(json);
   const RenderObjectModel._();
   static const empty = RenderObjectModel(id: Gid.empty, tileId: TileId.empty);

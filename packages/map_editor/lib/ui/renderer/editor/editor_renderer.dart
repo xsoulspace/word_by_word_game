@@ -30,7 +30,7 @@ class EditorRendererComponent extends Component
   DrawerCubit get drawerCubit => game.diDto.drawerCubit;
   DrawerCubitState get drawerCubitState => drawerCubit.state;
   Vector2 get origin => drawerCubitState.origin;
-  set origin(final Vector2 value) => drawerCubit.changeOrigin(value);
+  set origin(Vector2 value) => drawerCubit.changeOrigin(value);
   Vector2 getOffsetOrigin() => drawerCubitState.getOffsetOrigin();
   // Vector2 get gameSize => game.camera.gameSize;
   // Rect get gameSize => game.worldCamera.visibleWorldRect;
@@ -64,14 +64,14 @@ class EditorRendererComponent extends Component
   }
 
   @override
-  void onDragStart(final DragStartEvent event) {
+  void onDragStart(DragStartEvent event) {
     event.continuePropagation = true;
     _dragOffset = event.canvasPosition - origin;
     return super.onDragStart(event);
   }
 
   @override
-  void onDragUpdate(final DragUpdateEvent event) {
+  void onDragUpdate(DragUpdateEvent event) {
     event.continuePropagation = true;
     super.onDragUpdate(event);
     if (!game.diDto.mapEditorBloc.state.isEditing) {
@@ -85,24 +85,24 @@ class EditorRendererComponent extends Component
   material.Paint get _redPaint => Palette.red.paint();
   material.Paint get _greenPaint => Palette.green.paint();
 
-  void _renderOrigin(final material.Canvas canvas) {
+  void _renderOrigin(material.Canvas canvas) {
     canvas.drawCircle(origin.toOffset(), 15, _redPaint);
   }
 
-  void _renderOffsetOrigin(final material.Canvas canvas) {
+  void _renderOffsetOrigin(material.Canvas canvas) {
     canvas.drawCircle(getOffsetOrigin().toOffset(), 15, _greenPaint);
   }
 
   /// For cursor rendering
   Vector2 mousePosition = Vector2.zero();
   @override
-  void onPointerMove(final PointerMoveEvent event) {
+  void onPointerMove(PointerMoveEvent event) {
     mousePosition = event.canvasPosition;
     super.onPointerMove(event);
   }
 
   @override
-  void render(final material.Canvas canvas) {
+  void render(material.Canvas canvas) {
     super.render(canvas);
 
     _renderOrigin(canvas);
@@ -110,7 +110,7 @@ class EditorRendererComponent extends Component
   }
 
   @override
-  bool containsLocalPoint(final Vector2 point) => true;
+  bool containsLocalPoint(Vector2 point) => true;
 }
 
 mixin HasEditorRef on Component, HasGameRef<EditorRendererGame> {
@@ -121,17 +121,17 @@ mixin HasEditorRef on Component, HasGameRef<EditorRendererGame> {
   GameOrigins get origins => GameOrigins(origin, getOffsetOrigin());
   @useResult
   Vector2 getOffsetOrigin() => editor.getOffsetOrigin();
-  set origin(final Vector2 value) => editor.origin = value;
+  set origin(Vector2 value) => editor.origin = value;
   double get windowHeight => editor.windowHeight;
   double get windowWidth => editor.windowWidth;
   double get tileColumns => editor.tileColumns;
   double get tileRows => editor.tileRows;
   Map<CellPointModel, CellTileModel> get layerTiles =>
       drawerCubit.drawLayer.tiles;
-  set layerTiles(final Map<CellPointModel, CellTileModel> value) =>
+  set layerTiles(Map<CellPointModel, CellTileModel> value) =>
       drawerCubit.drawLayer = drawerCubit.drawLayer.copyWith(tiles: value);
   CanvasDataModel get canvasData => drawerCubit.canvasData;
-  set canvasData(final CanvasDataModel value) => drawerCubit.canvasData = value;
+  set canvasData(CanvasDataModel value) => drawerCubit.canvasData = value;
   TilesetPresetResources get presetResources =>
       drawerCubit.tilesPresetResources;
   Map<TileId, PresetTileResource> get tilesResources => presetResources.tiles;
@@ -161,7 +161,7 @@ class CursorRenderer extends Component
 
   final _paint = material.Paint();
   @override
-  void render(final Canvas canvas) {
+  void render(Canvas canvas) {
     super.render(canvas);
     if (_image != null && editor.isHovered) {
       canvas.drawImage(_image!, editor.mousePosition.toOffset(), _paint);

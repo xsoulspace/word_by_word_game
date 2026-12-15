@@ -8,7 +8,7 @@ class TechProgressBar extends StatelessWidget {
   const TechProgressBar({super.key});
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final levelCubit = context.watch<LevelBloc>();
     final technologiesCubit = context.watch<TechnologiesCubit>();
     final (

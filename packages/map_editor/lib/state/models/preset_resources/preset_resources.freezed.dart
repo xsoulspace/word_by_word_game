@@ -217,7 +217,7 @@ return $default(_that.tile,_that.behaviourPaths,_that.directionalPaths);case _:
 
 
 class _PresetTileResource extends PresetTileResource {
-  const _PresetTileResource({required this.tile, final  Map<TileBehaviourType, AnimationEntryModel> behaviourPaths = const {}, final  Map<SpriteCode, AnimationEntryModel> directionalPaths = const {}}): _behaviourPaths = behaviourPaths,_directionalPaths = directionalPaths,super._();
+  const _PresetTileResource({required this.tile,  Map<TileBehaviourType, AnimationEntryModel> behaviourPaths = const {},  Map<SpriteCode, AnimationEntryModel> directionalPaths = const {}}): _behaviourPaths = behaviourPaths,_directionalPaths = directionalPaths,super._();
   
 
 @override final  PresetTileModel tile;

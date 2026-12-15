@@ -11,18 +11,18 @@ enum EnergyApplicationType {
 
 @freezed
 class LevelBlocEvent with _$LevelBlocEvent {
-  const factory LevelBlocEvent.init({required final LevelModel levelModel}) =
+  const factory LevelBlocEvent.init({required LevelModel levelModel}) =
       LevelBlocEventInit;
   const factory LevelBlocEvent.consumeTick({
     /// How many seconds was from the last tick
-    required final int timeDeltaInSeconds,
+    required int timeDeltaInSeconds,
   }) = LevelBlocEventConsumeTick;
   const factory LevelBlocEvent.hideWarning() = LevelBlocEventHideWarning;
   const factory LevelBlocEvent.changeCurrentWord({
-    required final CurrentWordModel word,
+    required CurrentWordModel word,
   }) = LevelBlocEventChangeCurrentWord;
   const factory LevelBlocEvent.selectActionMultiplier({
-    required final EnergyMultiplierType multiplier,
+    required EnergyMultiplierType multiplier,
   }) = LevelBlocEventSelectActionMultiplier;
   const factory LevelBlocEvent.addNewWordToDictionary() =
       LevelBlocEventAddNewWordToDictionary;

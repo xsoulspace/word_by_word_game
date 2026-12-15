@@ -10,7 +10,7 @@ class ExportButton extends StatelessWidget {
   const ExportButton({super.key});
 
   @override
-  Widget build(final BuildContext context) => ElevatedButton(
+  Widget build(BuildContext context) => ElevatedButton(
         onPressed: () async {
           final code = context.read<PixelProvider>().exportAsCustomPainter();
           unawaited(Clipboard.setData(ClipboardData(text: code)));

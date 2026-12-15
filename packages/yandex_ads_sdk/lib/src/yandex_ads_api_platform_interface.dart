@@ -19,7 +19,7 @@ class YandexAdsApiPlatform extends PlatformInterface implements YandexAdsApi {
   /// Platform-specific implementations should set this with their own
   /// platform-specific class that extends [YandexAdsApiPlatform] when
   /// they register themselves.
-  static set instance(final YandexAdsApiPlatform instance) {
+  static set instance(YandexAdsApiPlatform instance) {
     PlatformInterface.verifyToken(instance, _token);
     _instance = instance;
   }

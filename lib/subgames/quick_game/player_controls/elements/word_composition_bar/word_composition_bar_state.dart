@@ -1,7 +1,7 @@
 part of 'word_composition_bar.dart';
 
 class WordCompositionTutorialEventListenerDiDto {
-  WordCompositionTutorialEventListenerDiDto.use(final Locator read)
+  WordCompositionTutorialEventListenerDiDto.use(Locator read)
     : mechanics = read(),
       tutorialBloc = read();
   final MechanicsCollection mechanics;
@@ -10,25 +10,25 @@ class WordCompositionTutorialEventListenerDiDto {
 
 class WordCompositionTutorialEventListener extends TutorialEventListener {
   WordCompositionTutorialEventListener({
-    required final Locator read,
+    required Locator read,
     required this.onRequestWordFieldFocus,
   }) : diDto = WordCompositionTutorialEventListenerDiDto.use(read);
   final WordCompositionTutorialEventListenerDiDto diDto;
   final VoidCallback onRequestWordFieldFocus;
 
   @override
-  Future<void> onEventPreEffects(final TutorialEventModel event) {
+  Future<void> onEventPreEffects(TutorialEventModel event) {
     _resolveEffects(event.gamePreEffects);
     return super.onEventPreEffects(event);
   }
 
   @override
-  Future<void> onEventPostEffects(final TutorialEventModel event) {
+  Future<void> onEventPostEffects(TutorialEventModel event) {
     _resolveEffects(event.gamePostEffects);
     return super.onEventPostEffects(event);
   }
 
-  void _resolveEffects(final List<TutorialGameEffectModel> effects) {
+  void _resolveEffects(List<TutorialGameEffectModel> effects) {
     for (final effect in effects) {
       switch (effect.name) {
         case TutorialGameEffectName.requestWordFieldFocus:
@@ -58,7 +58,7 @@ class WordCompositionStateDiDto {
 }
 
 class GuiWordCompositionCubit extends ChangeNotifier {
-  GuiWordCompositionCubit(final BuildContext context)
+  GuiWordCompositionCubit(BuildContext context)
     : dto = WordCompositionStateDiDto.use(context.read) {
     wordController = WordFieldController(
       currentWord: dto.levelBloc.state.currentWord,
@@ -81,7 +81,7 @@ class GuiWordCompositionCubit extends ChangeNotifier {
   void onLoad() {
     _latestWord = dto.levelBloc.state.latestWord;
     _levelBlocSubscription = dto.levelBloc.stream.distinct().listen((
-      final newState,
+      newState,
     ) {
       if (_latestWord != newState.latestWord) {
         _latestWord = newState.latestWord;
@@ -105,7 +105,7 @@ class GuiWordCompositionCubit extends ChangeNotifier {
 
   final wordFocusNode = FocusNode();
   late final WordFieldController wordController;
-  void _selectMultiplier(final EnergyMultiplierType multiplier) =>
+  void _selectMultiplier(EnergyMultiplierType multiplier) =>
       dto.levelBloc.onLevelPlayerSelectActionMultiplier(
         LevelBlocEventSelectActionMultiplier(multiplier: multiplier),
       );
@@ -123,13 +123,13 @@ class GuiWordCompositionCubit extends ChangeNotifier {
     await onToSelectActionPhase();
   }
 
-  void _onToEndTurn(final EnergyApplicationType energyApplicationType) {
+  void _onToEndTurn(EnergyApplicationType energyApplicationType) {
     dto.levelBloc.onLevelPlayerEndTurnAction(energyApplicationType);
     onRequestTextFocus();
   }
 
   void onRequestTextFocus() {
-    WidgetsBinding.instance.addPostFrameCallback((final _) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
       wordFocusNode.requestFocus();
     });
   }
@@ -137,7 +137,7 @@ class GuiWordCompositionCubit extends ChangeNotifier {
   void _onPartChanged() =>
       _wordUpdatesController.add(wordController.currentWord);
 
-  void _changeFullWord(final CurrentWordModel word) {
+  void _changeFullWord(CurrentWordModel word) {
     final event = LevelBlocEventChangeCurrentWord(word: word);
     dto.levelBloc.onChangeCurrentWord(event);
     final tutorialEvent = TutorialUiActionEvent(
@@ -148,7 +148,7 @@ class GuiWordCompositionCubit extends ChangeNotifier {
     dto.tutorialBloc.onTutorialUiAction(tutorialEvent);
   }
 
-  void onUnblockIndex(final int index) {
+  void onUnblockIndex(int index) {
     dto.levelBloc.onUnblockIndex(index: index);
   }
 
@@ -168,32 +168,32 @@ class GuiWordCompositionCubit extends ChangeNotifier {
 @freezed
 abstract class BottomActionsNotifierState with _$BottomActionsNotifierState {
   const factory BottomActionsNotifierState({
-    @Default(true) final bool isCardVisible,
+    @Default(true) bool isCardVisible,
   }) = _BottomActionsNotifierState;
 }
 
 extension UiGuiWordCompositionCubitCallbacksX on GuiWordCompositionCubit {
-  void onInvestToResearchSelected(final EnergyMultiplierType multiplier) {
+  void onInvestToResearchSelected(EnergyMultiplierType multiplier) {
     _selectMultiplier(multiplier);
     _onToEndTurn(EnergyApplicationType.researchingTechnology);
   }
 
-  void onCrystalMoved(final EnergyMultiplierType multiplier) {
+  void onCrystalMoved(EnergyMultiplierType multiplier) {
     _selectMultiplier(multiplier);
     _onToEndTurn(EnergyApplicationType.crystalMove);
   }
 
-  void onPowerSelected(final EnergyMultiplierType multiplier) {
+  void onPowerSelected(EnergyMultiplierType multiplier) {
     _selectMultiplier(multiplier);
     _onToEndTurn(EnergyApplicationType.refueling);
   }
 
-  void onBuildingBuilt(final EnergyMultiplierType multiplier) {
+  void onBuildingBuilt(EnergyMultiplierType multiplier) {
     _selectMultiplier(multiplier);
     _onToEndTurn(EnergyApplicationType.buildingBuilt);
   }
 
-  void onRestAndPrepareBalloon(final EnergyMultiplierType multiplier) {
+  void onRestAndPrepareBalloon(EnergyMultiplierType multiplier) {
     _selectMultiplier(multiplier);
     _onToEndTurn(EnergyApplicationType.restAndPrepareBalloon);
     unawaited(dto.globalGameBloc.onSaveCurrentLevel());
@@ -202,7 +202,7 @@ extension UiGuiWordCompositionCubitCallbacksX on GuiWordCompositionCubit {
 
 class BottomActionsNotifier extends ValueNotifier<BottomActionsNotifierState> {
   // ignore: avoid_unused_constructor_parameters
-  BottomActionsNotifier(final BuildContext context)
+  BottomActionsNotifier(BuildContext context)
     : super(const BottomActionsNotifierState());
 
   void changeCardVisiblity() {

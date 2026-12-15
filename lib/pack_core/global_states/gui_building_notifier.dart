@@ -30,9 +30,9 @@ enum GuiBuildingTypeEnum {
   /// should not be placed anywhere, placeholder
   nothing;
 
-  factory GuiBuildingTypeEnum.fromJson(final String json) =>
+  factory GuiBuildingTypeEnum.fromJson(String json) =>
       _$GuiBuildingTypeEnumEnumMap.entries
-          .firstWhere((final e) => e.value == json)
+          .firstWhere((e) => e.value == json)
           .key;
   String toNamedJson() => _$GuiBuildingTypeEnumEnumMap[this]!;
   TileId get tileId => switch (this) {
@@ -46,16 +46,16 @@ enum GuiBuildingTypeEnum {
 @freezed
 abstract class GuiBuildingNotifierState with _$GuiBuildingNotifierState {
   const factory GuiBuildingNotifierState({
-    @Default(GuiBuildingStatusEnum.idle) final GuiBuildingStatusEnum status,
-    @Default(GuiBuildingTypeEnum.nothing) final GuiBuildingTypeEnum type,
-    @Default(SerializedVector2.zero) final SerializedVector2 distanceToOrigin,
-    final CellPointModel? cellPoint,
+    @Default(GuiBuildingStatusEnum.idle) GuiBuildingStatusEnum status,
+    @Default(GuiBuildingTypeEnum.nothing) GuiBuildingTypeEnum type,
+    @Default(SerializedVector2.zero) SerializedVector2 distanceToOrigin,
+    CellPointModel? cellPoint,
   }) = _GuiBuildingNotifierState;
   static const idle = GuiBuildingNotifierState();
 }
 
 class GuiBuildingNotifierDto {
-  GuiBuildingNotifierDto({required final BuildContext context})
+  GuiBuildingNotifierDto({required BuildContext context})
     : canvasCubit = context.read(),
       wordCompositionCubit = context.read();
   final CanvasCubit canvasCubit;
@@ -64,7 +64,7 @@ class GuiBuildingNotifierDto {
 
 /// this state should not be saved, as it is itermediate state
 class GuiBuildingNotifier extends ValueNotifier<GuiBuildingNotifierState> {
-  GuiBuildingNotifier(final BuildContext context)
+  GuiBuildingNotifier(BuildContext context)
     : dto = GuiBuildingNotifierDto(context: context),
       super(GuiBuildingNotifierState.idle);
   final GuiBuildingNotifierDto dto;
@@ -91,7 +91,7 @@ class GuiBuildingNotifier extends ValueNotifier<GuiBuildingNotifierState> {
     cancelPlacing();
   }
 
-  void usePlace({required final GameVector2 gameVector2}) =>
+  void usePlace({required GameVector2 gameVector2}) =>
       value = value.copyWith(
         cellPoint: gameVector2
             .toMapTileCell(isCorrectNegatives: false)
@@ -99,7 +99,7 @@ class GuiBuildingNotifier extends ValueNotifier<GuiBuildingNotifierState> {
         distanceToOrigin: gameVector2.toSerializedMapVector2(),
       );
 
-  void startPlacing({required final GuiBuildingTypeEnum type}) =>
+  void startPlacing({required GuiBuildingTypeEnum type}) =>
       value = GuiBuildingNotifierState(
         status: GuiBuildingStatusEnum.placing,
         type: type,

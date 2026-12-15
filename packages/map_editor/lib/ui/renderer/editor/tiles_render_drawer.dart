@@ -7,13 +7,13 @@ class TilesDrawer extends Component
         HasGameRef<EditorRendererGame>,
         HasEditorRef {
   @override
-  void onDragStart(final DragStartEvent event) {
+  void onDragStart(DragStartEvent event) {
     event.continuePropagation = true;
     super.onDragStart(event);
   }
 
   @override
-  void onDragUpdate(final DragUpdateEvent event) {
+  void onDragUpdate(DragUpdateEvent event) {
     event.continuePropagation = true;
     super.onDragUpdate(event);
     if (game.diDto.mapEditorBloc.state.isEditing) {
@@ -22,7 +22,7 @@ class TilesDrawer extends Component
   }
 
   @override
-  void onTapDown(final TapDownEvent event) {
+  void onTapDown(TapDownEvent event) {
     event.continuePropagation = true;
     if (game.diDto.mapEditorBloc.state.isEditing) {
       _onTap(event.canvasPosition);
@@ -31,8 +31,8 @@ class TilesDrawer extends Component
   }
 
   Map<CellPointModel, CellTileModel> checkNeighbours({
-    required final Map<CellPointModel, CellTileModel> effectiveLayerTiles,
-    required final CellPointModel cellPoint,
+    required Map<CellPointModel, CellTileModel> effectiveLayerTiles,
+    required CellPointModel cellPoint,
   }) {
     // create a local cluster (3 rows and 3 columns)
     const clusterSize = 3;
@@ -50,7 +50,7 @@ class TilesDrawer extends Component
       if (effectiveLayerTiles.containsKey(cell)) {
         effectiveLayerTiles.update(
           cell,
-          (final value) => value.copyWith(tileNeighbours: []),
+          (value) => value.copyWith(tileNeighbours: []),
         );
         for (final MapEntry(key: direction, value: side)
             in tilesNeighbourDirections.entries) {
@@ -64,7 +64,7 @@ class TilesDrawer extends Component
 
           effectiveLayerTiles.update(
             cell,
-            (final value) => value.copyWith(
+            (value) => value.copyWith(
               tileNeighbours: {
                 ...value.tileNeighbours,
                 TileNeighbourTitle.fromDirection(direction),
@@ -78,7 +78,7 @@ class TilesDrawer extends Component
   }
 
   math.Point<int>? _lastSelectedCell;
-  void _onTap(final Vector2 screenVector2) {
+  void _onTap(Vector2 screenVector2) {
     final gameVector2 = GameVector2.fromScreenVector2(
       screenVector2: screenVector2,
       origins: origins,
@@ -93,7 +93,7 @@ class TilesDrawer extends Component
       if (effectiveLayerTiles.containsKey(cellPoint)) {
         final updatedValue = effectiveLayerTiles.update(
           cellPoint,
-          (final value) =>
+          (value) =>
               value.copyWith(tileId: TileId.empty, npcs: [], objects: []),
         );
         if (updatedValue.isEmpty) effectiveLayerTiles.remove(cellPoint);
@@ -104,7 +104,7 @@ class TilesDrawer extends Component
         case TileType.autotile:
           effectiveLayerTiles.update(
             cellPoint,
-            (final value) => value.copyWith(tileId: tileToDraw.id),
+            (value) => value.copyWith(tileId: tileToDraw.id),
             ifAbsent: () => CellTileModel(tileId: tileToDraw.id),
           );
         case TileType.object:
@@ -120,7 +120,7 @@ class TilesDrawer extends Component
           );
           effectiveLayerTiles.update(
             cellPoint,
-            (final value) => value.copyWith(objects: objects),
+            (value) => value.copyWith(objects: objects),
             ifAbsent: () => CellTileModel(objects: objects),
           );
         case TileType.playerObject:
@@ -142,7 +142,7 @@ class TilesDrawer extends Component
   }
 
   @override
-  bool containsLocalPoint(final Vector2 point) => true;
+  bool containsLocalPoint(Vector2 point) => true;
 }
 
 class TilesRenderer extends Component
@@ -160,11 +160,11 @@ class TilesRenderer extends Component
     return super.onLoad();
   }
 
-  void _onNewDrawerState(final DrawerCubitState state) {}
+  void _onNewDrawerState(DrawerCubitState state) {}
 
   final _painter = TilesPainterInterface.getImpl();
   @override
-  void render(final Canvas canvas) {
+  void render(Canvas canvas) {
     _painter.render(
       canvas: canvas,
       tilesetConstants: game.diDto.drawerCubit.resourcesLoader.tilesetConstants,
@@ -189,17 +189,17 @@ class TilesPainterAtlasImpl implements TilesPainterInterface {
   TilesetType? _tilesetType;
   @override
   void render({
-    required final Canvas canvas,
-    required final CanvasDataModel canvasData,
-    required final Map<TileId, PresetTileResource> tilesResources,
-    required final TilesetConstants tilesetConstants,
-    required final Vector2 origin,
-    required final Vector2 offsetOrigin,
-    required final Images images,
-    required final double tileColumns,
-    required final double windowHeight,
-    required final double tileRows,
-    required final double windowWidth,
+    required Canvas canvas,
+    required CanvasDataModel canvasData,
+    required Map<TileId, PresetTileResource> tilesResources,
+    required TilesetConstants tilesetConstants,
+    required Vector2 origin,
+    required Vector2 offsetOrigin,
+    required Images images,
+    required double tileColumns,
+    required double windowHeight,
+    required double tileRows,
+    required double windowWidth,
   }) {
     if (canvasData.tilesetType != _tilesetType || _spriteImage == null) {
       if (kDebugMode) print('render atlas called');
@@ -208,7 +208,7 @@ class TilesPainterAtlasImpl implements TilesPainterInterface {
       _runtimeCache.clear();
       tilesetConstants.resetCache();
     }
-    final visibleLayers = canvasData.layers.where((final e) => e.isVisible);
+    final visibleLayers = canvasData.layers.where((e) => e.isVisible);
     final atlasRects = <Rect>[];
     final atlasRsTransforms = <RSTransform>[];
     // TODO(arenukvern): add debugging rects
@@ -247,7 +247,7 @@ class TilesPainterAtlasImpl implements TilesPainterInterface {
           if (resourceTile != null) {
             final tile = resourceTile.tile;
             final graphics = tile.graphics;
-            void renderPath(final String spriteCode) {
+            void renderPath(String spriteCode) {
               if (spriteCode.isEmpty) return;
               final tilename = tilesetConstants.getSpriteTileName(
                 spriteCode: spriteCode,
@@ -385,24 +385,24 @@ class TilesPainterImagesImpl implements TilesPainterInterface {
   TilesetType? _tilesetType;
   @override
   void render({
-    required final Canvas canvas,
-    required final CanvasDataModel canvasData,
-    required final Map<TileId, PresetTileResource> tilesResources,
-    required final TilesetConstants tilesetConstants,
-    required final Vector2 origin,
-    required final Vector2 offsetOrigin,
-    required final Images images,
-    required final double tileColumns,
-    required final double windowHeight,
-    required final double tileRows,
-    required final double windowWidth,
+    required Canvas canvas,
+    required CanvasDataModel canvasData,
+    required Map<TileId, PresetTileResource> tilesResources,
+    required TilesetConstants tilesetConstants,
+    required Vector2 origin,
+    required Vector2 offsetOrigin,
+    required Images images,
+    required double tileColumns,
+    required double windowHeight,
+    required double tileRows,
+    required double windowWidth,
   }) {
     if (canvasData.tilesetType != _tilesetType) {
       _tilesetType = canvasData.tilesetType;
       tilesetConstants.resetCache();
     }
     final visibleLayers = canvasData.layers
-        .where((final e) => e.isVisible)
+        .where((e) => e.isVisible)
         .toList();
 
     for (final tileLayer in visibleLayers) {
@@ -425,7 +425,7 @@ class TilesPainterImagesImpl implements TilesPainterInterface {
             final tile = resourceTile.tile;
             final graphics = tile.graphics;
 
-            void renderPath(final SpriteCode spriteCode) {
+            void renderPath(SpriteCode spriteCode) {
               final tileName = tilesetConstants.getSpriteTileName(
                 spriteCode: spriteCode,
               );
@@ -488,16 +488,16 @@ abstract interface class TilesPainterInterface {
       ? TilesPainterImagesImpl()
       : TilesPainterAtlasImpl();
   void render({
-    required final Canvas canvas,
-    required final CanvasDataModel canvasData,
-    required final Map<TileId, PresetTileResource> tilesResources,
-    required final TilesetConstants tilesetConstants,
-    required final Vector2 origin,
-    required final Vector2 offsetOrigin,
-    required final Images images,
-    required final double tileColumns,
-    required final double windowHeight,
-    required final double tileRows,
-    required final double windowWidth,
+    required Canvas canvas,
+    required CanvasDataModel canvasData,
+    required Map<TileId, PresetTileResource> tilesResources,
+    required TilesetConstants tilesetConstants,
+    required Vector2 origin,
+    required Vector2 offsetOrigin,
+    required Images images,
+    required double tileColumns,
+    required double windowHeight,
+    required double tileRows,
+    required double windowWidth,
   });
 }

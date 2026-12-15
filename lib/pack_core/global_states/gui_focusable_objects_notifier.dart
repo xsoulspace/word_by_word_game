@@ -10,7 +10,7 @@ import 'package:word_by_word_game/subgames/quick_game/game_renderer/components/c
 part 'gui_focusable_objects_notifier.freezed.dart';
 
 class GuiFocusableObjectsNotifierDto {
-  GuiFocusableObjectsNotifierDto({required final BuildContext context})
+  GuiFocusableObjectsNotifierDto({required BuildContext context})
     : canvasCubit = context.read(),
       mechanics = context.read(),
       levelPlayersBloc = context.read(),
@@ -25,17 +25,17 @@ class GuiFocusableObjectsNotifierDto {
 abstract class GuiFocusableObjectsNotifierState
     with _$GuiFocusableObjectsNotifierState {
   const factory GuiFocusableObjectsNotifierState({
-    @Default(false) final bool isChoosing,
+    @Default(false) bool isChoosing,
 
     /// should have order:
     /// farthest | nearest in center | farthest
     ///
     /// Maybe it would be good to show some distance?
-    @Default([]) final List<Gid> nearestObjectIds,
-    @Default(false) final bool isNearestObjectsLoaded,
+    @Default([]) List<Gid> nearestObjectIds,
+    @Default(false) bool isNearestObjectsLoaded,
 
     /// {@macro focusedObjectId}
-    @Default(Gid.empty) final Gid focusedObjectId,
+    @Default(Gid.empty) Gid focusedObjectId,
   }) = _GuiFcoNotifierState;
   static const idle = GuiFocusableObjectsNotifierState();
 }
@@ -45,7 +45,7 @@ abstract class GuiFocusableObjectsNotifierState
 /// when state is true, it means that user is currently choosing new Fco
 class GuiFocusableObjectsNotifier
     extends ValueNotifier<GuiFocusableObjectsNotifierState> {
-  GuiFocusableObjectsNotifier(final BuildContext context)
+  GuiFocusableObjectsNotifier(BuildContext context)
     : dto = GuiFocusableObjectsNotifierDto(context: context),
       super(GuiFocusableObjectsNotifierState.idle);
   final GuiFocusableObjectsNotifierDto dto;
@@ -57,7 +57,7 @@ class GuiFocusableObjectsNotifier
 
   void choosePlayer() => setFocusedObjectId(Gid.empty);
 
-  void setFocusedObjectId(final Gid id) {
+  void setFocusedObjectId(Gid id) {
     value = value.copyWith(focusedObjectId: id);
   }
 
@@ -91,7 +91,7 @@ class GuiFocusableObjectsNotifier
 
   /// should be called from [player]
   Future<void> updateNearestObjectsOfPlayer({
-    required final PlayerGameCanvasObject player,
+    required PlayerGameCanvasObject player,
   }) async {
     if (value.isNearestObjectsLoaded) return;
     if (_isLoadingIds) return;

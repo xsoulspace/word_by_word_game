@@ -40,7 +40,7 @@ class UiTextButton extends HookWidget {
   final String tooltip;
   bool get isEnabled => !isLoading && onPressed != null;
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final state = useUiIconButtonState(isLongButton: isLongButton);
     const height = 32.0;
     final theme = Theme.of(context);

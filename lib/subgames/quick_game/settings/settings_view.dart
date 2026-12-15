@@ -7,7 +7,7 @@ class SettingsView extends HookWidget {
   const SettingsView({super.key});
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final locale = useLocale(context);
     return DecoratedDialogScaffold(
       bottomButton: const ViewBackButton(),

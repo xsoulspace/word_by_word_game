@@ -15,7 +15,7 @@ class SwitchFocusButton extends StatelessWidget {
   const SwitchFocusButton({super.key});
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final levelPlayersBloc = context.watch<LevelPlayersBloc>();
     final focusedObject = levelPlayersBloc.focusedObject;
     return Tooltip(
@@ -23,7 +23,7 @@ class SwitchFocusButton extends StatelessWidget {
       // TODO(arenukvern): l10n
       message: 'Click to go into Building or Hot Air Balloon',
       child: UiBaseButton(
-        builder: (final context, final focused, final onlyFocused) => Row(
+        builder: (context, focused, onlyFocused) => Row(
           mainAxisAlignment: MainAxisAlignment.end,
           children: [
             // TODO(arenukvern): add focused object image as icon
@@ -47,7 +47,7 @@ class SwitchFocusButton extends StatelessWidget {
 }
 
 extension TileIdX on TileId {
-  String localizedTitle(final Locale locale) => switch (value) {
+  String localizedTitle(Locale locale) => switch (value) {
     // TODO(arenukvern): l10n
     'hot_air_balloon' => 'Hot Air Balloon',
     // TODO(arenukvern): l10n
@@ -61,9 +61,9 @@ class HotAirBaloonActionsView extends StatelessWidget {
   const HotAirBaloonActionsView({super.key});
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final isTentUnblocked = context.select<TechnologiesCubit, bool>(
-      (final technologiesCubit) => technologiesCubit.isTechLevelUnlocked(
+      (technologiesCubit) => technologiesCubit.isTechLevelUnlocked(
         TechnologyLevelIndex.buildAndSave,
       ),
     );
@@ -82,9 +82,9 @@ class TentActionsView extends StatelessWidget {
   const TentActionsView({super.key});
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final isMeasuringTheWindUnblocked = context.select<TechnologiesCubit, bool>(
-      (final technologiesCubit) => technologiesCubit.isTechLevelUnlocked(
+      (technologiesCubit) => technologiesCubit.isTechLevelUnlocked(
         TechnologyLevelIndex.measuringTheWind,
       ),
     );
@@ -108,7 +108,7 @@ class _RestActionButton extends StatelessWidget {
   const _RestActionButton({super.key});
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final composable = useApplyingScoreComposable(
       type: kBuildObjectMultiplier,
       context: context,
@@ -136,7 +136,7 @@ class _TentObjectBuildButton extends StatelessWidget {
   const _TentObjectBuildButton({super.key});
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final composable = useApplyingScoreComposable(
       type: kBuildObjectMultiplier,
       context: context,
@@ -159,7 +159,7 @@ class _WindWaterTowerObjectBuildButton extends StatelessWidget {
   const _WindWaterTowerObjectBuildButton({super.key});
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final composable = useApplyingScoreComposable(
       type: kBuildObjectMultiplier,
       context: context,

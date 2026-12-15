@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_shaders/flutter_shaders.dart';
 
-void runShaderApp(final List<String> args) {
+void runShaderApp(List<String> args) {
   runApp(const _App());
 }
 
@@ -15,7 +15,7 @@ class _App extends StatelessWidget {
   const _App();
 
   @override
-  Widget build(final BuildContext context) => const Center(
+  Widget build(BuildContext context) => const Center(
     child: SizedBox.square(dimension: dimension, child: _ShaderExp()),
   );
 }
@@ -28,7 +28,7 @@ class _ShaderExp extends StatefulWidget {
 }
 
 Future<ui.Image> loadShaderTexture([
-  final String asset = 'assets/shaders_assets/sample.png',
+  String asset = 'assets/shaders_assets/sample.png',
 ]) async {
   final data = await rootBundle.load(asset);
   final codec = await ui.instantiateImageCodec(data.buffer.asUint8List());
@@ -50,9 +50,9 @@ class _ShaderExpState extends State<_ShaderExp> {
   Future<void> _loadShader() async {
     try {
       final fragmentProgram = await ui.FragmentProgram.fromAsset(
-        // 'assets/shaders/fragment_shader.frag',
-        'assets/shaders/background_shader.frag',
-        // 'assets/shaders/fog_shader.frag',
+        // 'shaders/fragment_shader.frag',
+        'shaders/background_shader.frag',
+        // 'shaders/fog_shader.frag',
       );
       final image = await loadShaderTexture(); // Load your texture
       final shader = fragmentProgram.fragmentShader()
@@ -74,7 +74,7 @@ class _ShaderExpState extends State<_ShaderExp> {
   double get newHeight => dimension;
 
   void _startAnimation() {
-    _timer = Timer.periodic(const Duration(milliseconds: 16), (final timer) {
+    _timer = Timer.periodic(const Duration(milliseconds: 16), (timer) {
       _updateShader();
     });
   }
@@ -82,7 +82,7 @@ class _ShaderExpState extends State<_ShaderExp> {
   void _updateShader() {
     _time += 0.016;
     _shader?.setFloatUniforms(
-      (final setter) => setter
+      (setter) => setter
         ..setFloat(_time)
         ..setOffset(Offset(newWidth, newHeight))
         ..setOffset(Offset(_mousePosition.dx, _mousePosition.dy)),
@@ -97,10 +97,10 @@ class _ShaderExpState extends State<_ShaderExp> {
   }
 
   @override
-  Widget build(final BuildContext context) => _paint == null
+  Widget build(BuildContext context) => _paint == null
       ? const CircularProgressIndicator()
       : MouseRegion(
-          onHover: (final event) {
+          onHover: (event) {
             setState(() {
               _mousePosition = event.localPosition;
             });
@@ -117,10 +117,10 @@ class ShaderPainter extends CustomPainter {
   final ui.Paint paintObj;
 
   @override
-  void paint(final Canvas canvas, final Size size) {
+  void paint(Canvas canvas, Size size) {
     canvas.drawRect(Rect.fromLTWH(0, 0, size.width, size.height), paintObj);
   }
 
   @override
-  bool shouldRepaint(covariant final CustomPainter oldDelegate) => true;
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => true;
 }

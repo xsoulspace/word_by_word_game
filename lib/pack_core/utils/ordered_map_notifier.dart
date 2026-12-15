@@ -6,14 +6,14 @@ class OrderedMapNotifier<K, V> extends ImmutableOrderedMap<K, V>
   OrderedMapNotifier({required super.toKey});
   @override
   @mustCallSuper
-  void upsert(final K key, final V value, {final bool putFirst = true}) {
+  void upsert(K key, V value, {bool putFirst = true}) {
     super.upsert(key, value, putFirst: putFirst);
     notifyListeners();
   }
 
   @override
   @mustCallSuper
-  void remove(final K key) {
+  void remove(K key) {
     super.remove(key);
     notifyListeners();
   }

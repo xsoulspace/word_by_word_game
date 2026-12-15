@@ -258,7 +258,7 @@ return $default(_that.origin,_that.tileToDraw,_that.isDeleteSelection,_that.isDe
 
 
 class _DrawerCubitState extends DrawerCubitState {
-  const _DrawerCubitState({required this.origin, this.tileToDraw, this.isDeleteSelection = false, this.isDeleteSelectionCompletely = false, this.canvasData = CanvasDataModel.empty, this.drawLayerId = LayerModelId.empty, this.tileResources = TilesetPresetResources.empty, final  List<TilesetConfigModel> tilesetsConfigs = const []}): _tilesetsConfigs = tilesetsConfigs,super._();
+  const _DrawerCubitState({required this.origin, this.tileToDraw, this.isDeleteSelection = false, this.isDeleteSelectionCompletely = false, this.canvasData = CanvasDataModel.empty, this.drawLayerId = LayerModelId.empty, this.tileResources = TilesetPresetResources.empty,  List<TilesetConfigModel> tilesetsConfigs = const []}): _tilesetsConfigs = tilesetsConfigs,super._();
   
 
 /// Real origin for all elements

@@ -11,18 +11,18 @@ import '../../data_models/data_models.dart';
 import '../interfaces/interfaces.dart';
 
 abstract interface class AppSettingsStore {
-  Future<String?> readSettings({required final String path});
+  Future<String?> readSettings({required String path});
   Future<void> writeSettings({
-    required final String path,
-    required final String content,
+    required String path,
+    required String content,
   });
 }
 
 class AppSettingsLocalDataSourceImpl implements AppSettingsLocalDataSource {
   AppSettingsLocalDataSourceImpl({
     required this.localDb,
-    required final AppSettingsStore settingsStore,
-    final String settingsPath = _defaultSettingsPath,
+    required AppSettingsStore settingsStore,
+    String settingsPath = _defaultSettingsPath,
   }) : _settingsPersistence = _AppSettingsPersistenceBridge(
          localDb: localDb,
          settingsStore: settingsStore,
@@ -46,7 +46,7 @@ class AppSettingsLocalDataSourceImpl implements AppSettingsLocalDataSource {
   }
 
   @override
-  Future<void> setBrightness(final BrightnessMode brightness) async {
+  Future<void> setBrightness(BrightnessMode brightness) async {
     final settings = await _settingsPersistence.load();
     await _settingsPersistence.save(<String, dynamic>{
       ...settings,
@@ -65,7 +65,7 @@ class AppSettingsLocalDataSourceImpl implements AppSettingsLocalDataSource {
   }
 
   @override
-  Future<void> setLocale(final Locale? locale) async {
+  Future<void> setLocale(Locale? locale) async {
     final settings = await _settingsPersistence.load();
     await _settingsPersistence.save(<String, dynamic>{
       ...settings,
@@ -73,7 +73,7 @@ class AppSettingsLocalDataSourceImpl implements AppSettingsLocalDataSource {
     });
   }
 
-  BrightnessMode _brightnessFromName(final String brightnessString) {
+  BrightnessMode _brightnessFromName(String brightnessString) {
     try {
       return BrightnessMode.values.byName(brightnessString);
     } on Object catch (error) {
@@ -88,11 +88,11 @@ class AppSettingsLocalDataSourceImpl implements AppSettingsLocalDataSource {
 
 final class _AppSettingsPersistenceBridge {
   _AppSettingsPersistenceBridge({
-    required final LocalDbI localDb,
-    required final AppSettingsStore settingsStore,
-    required final String settingsPath,
-    required final String legacyLocaleKey,
-    required final String legacyBrightnessKey,
+    required LocalDbI localDb,
+    required AppSettingsStore settingsStore,
+    required String settingsPath,
+    required String legacyLocaleKey,
+    required String legacyBrightnessKey,
   }) : _localDb = localDb,
        _settingsStore = settingsStore,
        _settingsPath = settingsPath,
@@ -112,7 +112,7 @@ final class _AppSettingsPersistenceBridge {
     return _readStoreMap();
   }
 
-  Future<void> save(final Map<String, dynamic> settings) async {
+  Future<void> save(Map<String, dynamic> settings) async {
     await _writeStoreMap(settings);
     await _clearLegacyMap();
   }
@@ -151,7 +151,7 @@ final class _AppSettingsPersistenceBridge {
     };
   }
 
-  Future<void> _writeStoreMap(final Map<String, dynamic> settings) async {
+  Future<void> _writeStoreMap(Map<String, dynamic> settings) async {
     final payload = <String, dynamic>{
       'schema_version': 1,
       'updated_at_utc': DateTime.now().toUtc().toIso8601String(),

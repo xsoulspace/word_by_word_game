@@ -12,7 +12,7 @@ part 'global_game_events.dart';
 part 'global_game_states.dart';
 
 class GlobalGameBlocDiDto {
-  GlobalGameBlocDiDto.use(final BuildContext context)
+  GlobalGameBlocDiDto.use(BuildContext context)
     : mechanics = context.read(),
       levelBloc = context.read(),
       levelPlayersBloc = context.read(),
@@ -42,7 +42,7 @@ class GlobalGameBlocDiDto {
 }
 
 class GlobalGameBloc extends Cubit<GlobalGameBlocState> {
-  GlobalGameBloc(final BuildContext context)
+  GlobalGameBloc(BuildContext context)
     : dto = GlobalGameBlocDiDto.use(context),
       super(const GlobalGameBlocState()) {
     _tutorialEventsListener = GameTutorialEventListener(read: context.read);
@@ -70,7 +70,7 @@ class GlobalGameBloc extends Cubit<GlobalGameBlocState> {
   }
 
   Future<CanvasDataModelId> onInitGlobalGame(
-    final GameSaveModel gameModel,
+    GameSaveModel gameModel,
   ) async {
     final liveGame = GlobalGameBlocState.fromModel(gameModel);
     emit(liveGame);
@@ -116,7 +116,7 @@ class GlobalGameBloc extends Cubit<GlobalGameBlocState> {
   LevelModel _createEmptyLevel() => createLevel(
     wordsLanguage: Locales.fallback.language,
     canvasDataId: state.allCanvasData.values
-        .firstWhere((final e) => e.tilesetType == TilesetType.whiteBlack)
+        .firstWhere((e) => e.tilesetType == TilesetType.whiteBlack)
         .id,
     characterId: state.playersCharacters.first.id,
     playersIds: [],
@@ -124,18 +124,18 @@ class GlobalGameBloc extends Cubit<GlobalGameBlocState> {
   );
 
   LevelModel createLevel({
-    required final CanvasDataModelId canvasDataId,
-    required final List<PlayerProfileModelId> playersIds,
-    required final Gid characterId,
-    required final LevelFeaturesSettingsModel featuresSettings,
-    required final UiLanguage wordsLanguage,
+    required CanvasDataModelId canvasDataId,
+    required List<PlayerProfileModelId> playersIds,
+    required Gid characterId,
+    required LevelFeaturesSettingsModel featuresSettings,
+    required UiLanguage wordsLanguage,
   }) {
     final liveState = state;
     final playersCollection = liveState.playersCollection;
     final levelPlayers = playersIds
         .map(
-          (final id) => playersCollection.firstWhereOrNull(
-            (final player) => player.id == id,
+          (id) => playersCollection.firstWhereOrNull(
+            (player) => player.id == id,
           ),
         )
         .nonNulls
@@ -146,7 +146,7 @@ class GlobalGameBloc extends Cubit<GlobalGameBlocState> {
       levelPlayers.add(PlayerProfileModel.empty);
     }
     final levelCharecters = liveState.playersCharacters.firstWhere(
-      (final character) => character.id == characterId,
+      (character) => character.id == characterId,
     );
 
     return LevelModel(
@@ -157,7 +157,7 @@ class GlobalGameBloc extends Cubit<GlobalGameBlocState> {
         currentPlayerId: levelPlayers.first.id,
         players: levelPlayers
             .map(
-              (final e) => e.copyWith(
+              (e) => e.copyWith(
                 /// this amount of score player will use
                 /// to fix word or get a suggestion
                 highscore: PlayerHighscoreModel.levelPreset,
@@ -179,7 +179,7 @@ class GlobalGameBloc extends Cubit<GlobalGameBlocState> {
   Completer? _globalLevelLoadCompleter;
 
   Future<void> onInitGlobalGameLevel(
-    final InitGlobalGameLevelEvent event,
+    InitGlobalGameLevelEvent event,
   ) async {
     dto.statesStatusesCubit.onChangeLevelStateStatus(
       status: LevelStateStatus.loading,
@@ -235,7 +235,7 @@ class GlobalGameBloc extends Cubit<GlobalGameBlocState> {
       level = level.copyWith.players(
         players: level.players.players
             .map(
-              (final e) => e.copyWith(
+              (e) => e.copyWith(
                 /// this amount of score player will use
                 /// to fix word or get a suggestion
                 highscore: PlayerHighscoreModel.levelPreset,
@@ -307,8 +307,8 @@ class GlobalGameBloc extends Cubit<GlobalGameBlocState> {
     dto
       ..technologiesCubit.reloadState(
         technologies: newCanvasData.technologies.toMap(
-          toKey: (final i) => i.id,
-          toValue: (final v) => v,
+          toKey: (i) => i.id,
+          toValue: (v) => v,
         ),
         state: TechnologiesCubitState(progress: level.technologyTreeProgress),
       )
@@ -325,7 +325,7 @@ class GlobalGameBloc extends Cubit<GlobalGameBlocState> {
   }
 
   Future<void> _onStatusChanged(
-    final StatesStatusesCubitState statesStatuses,
+    StatesStatusesCubitState statesStatuses,
   ) async {
     switch (statesStatuses.levelStateStatus) {
       case LevelStateStatus.levelReady:
@@ -350,7 +350,7 @@ class GlobalGameBloc extends Cubit<GlobalGameBlocState> {
     }
   }
 
-  Future<void> onRemoveLevelSave(final CanvasDataModelId canvasDataId) async {
+  Future<void> onRemoveLevelSave(CanvasDataModelId canvasDataId) async {
     var newState = state;
     if (state.currentLevelId == canvasDataId) {
       newState = state.copyWith(currentLevelModel: null);
@@ -363,7 +363,7 @@ class GlobalGameBloc extends Cubit<GlobalGameBlocState> {
   }
 
   /// Before calling this method, [onInitGlobalGameLevel] must be called
-  Future<void> onStartPlayingLevel(final StartPlayingLevelEvent event) async {
+  Future<void> onStartPlayingLevel(StartPlayingLevelEvent event) async {
     dto.statesStatusesCubit.onChangeLevelStateStatus(
       status: LevelStateStatus.loading,
     );
@@ -386,7 +386,7 @@ class GlobalGameBloc extends Cubit<GlobalGameBlocState> {
 
     /// added to be sure that all effects will be launched after
     /// LevelStateStatus.playing is changed.
-    WidgetsBinding.instance.addPostFrameCallback((final timeStamp) {
+    WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
       final tutorialEvent = StartTutorialEvent(
         tutorialName: TutorialCollectionsName.levelIntroduction,
         shouldContinueIfPlayed: false,
@@ -396,7 +396,7 @@ class GlobalGameBloc extends Cubit<GlobalGameBlocState> {
     });
   }
 
-  void onWorldTick(final WorldTimeMechanics worldTimeManager) {
+  void onWorldTick(WorldTimeMechanics worldTimeManager) {
     final newDateTime = worldTimeManager.dateTime;
     final lastDateTime = state.dateTime;
     final dateTimeDelta = newDateTime.second - lastDateTime.second;
@@ -411,8 +411,8 @@ class GlobalGameBloc extends Cubit<GlobalGameBlocState> {
   }
 
   Future<void> onLevelEnd({
-    required final EndLevelEvent event,
-    required final bool isPaused,
+    required EndLevelEvent event,
+    required bool isPaused,
   }) async {
     /// saving level results
     final initGameEvent = await _handleLevelEnd(event);
@@ -429,7 +429,7 @@ class GlobalGameBloc extends Cubit<GlobalGameBlocState> {
   }
 
   Future<InitGlobalGameLevelEvent> _handleLevelEnd(
-    final EndLevelEvent event,
+    EndLevelEvent event,
   ) async {
     final level = _getCurrentLevelModel();
     final players = level.players;
@@ -443,7 +443,7 @@ class GlobalGameBloc extends Cubit<GlobalGameBlocState> {
             maxDistance: event.maxDistance,
           );
       final index = updatedPlayers.indexWhere(
-        (final e) => e.id == updatedPlayer.id,
+        (e) => e.id == updatedPlayer.id,
       );
       if (index < 0) {
         updatedPlayers.add(updatedPlayer);
@@ -486,7 +486,7 @@ class GlobalGameBloc extends Cubit<GlobalGameBlocState> {
     return initEvent;
   }
 
-  void _shareNewDateTime(final GlobalGameBlocState newState) {
+  void _shareNewDateTime(GlobalGameBlocState newState) {
     dto.levelBloc.onConsumeTickEvent(
       LevelBlocEventConsumeTick(timeDeltaInSeconds: newState.dateTimeDelta),
     );
@@ -499,19 +499,19 @@ class GlobalGameBloc extends Cubit<GlobalGameBlocState> {
   }
 
   Future<void> onDeletePlayerProfile(
-    final DeletePlayerProfileEvent event,
+    DeletePlayerProfileEvent event,
   ) async {
     final profile = event.profile;
     final updateState = state.copyWith(
       playersCollection: [...state.playersCollection]
-        ..removeWhere((final player) => player.id == profile.id),
+        ..removeWhere((player) => player.id == profile.id),
     );
     emit(updateState);
     await _saveGame();
   }
 
   Future<void> onCreatePlayerProfile(
-    final CreatePlayerProfileEvent event,
+    CreatePlayerProfileEvent event,
   ) async {
     final profile = event.profile;
     final updateState = state.copyWith(
@@ -522,9 +522,9 @@ class GlobalGameBloc extends Cubit<GlobalGameBlocState> {
   }
 
   /// before to save game, check [onSaveCurrentLevel]
-  Future<void> onSaveGame(final SaveGameEvent event) async => _saveGame();
+  Future<void> onSaveGame(SaveGameEvent event) async => _saveGame();
 
-  Future<void> _saveGame({final GlobalGameBlocState? liveState}) async {
+  Future<void> _saveGame({GlobalGameBlocState? liveState}) async {
     final resolvedLiveState = liveState ?? state;
     final gameModel = _getGameModel(liveState: resolvedLiveState);
     await dto.services.gameRepository.saveGame(game: gameModel);
@@ -542,7 +542,7 @@ class GlobalGameBloc extends Cubit<GlobalGameBlocState> {
     await _saveGame(liveState: updatedState);
   }
 
-  GameSaveModel _getGameModel({required final GlobalGameBlocState liveState}) {
+  GameSaveModel _getGameModel({required GlobalGameBlocState liveState}) {
     final tutorialProgress = dto.tutorialBloc.getLiveProgress();
 
     return GameSaveModel(
@@ -592,7 +592,7 @@ class GlobalGameBloc extends Cubit<GlobalGameBlocState> {
     );
   }
 
-  CanvasDataModel? getCanvasDataById({required final CanvasDataModelId id}) {
+  CanvasDataModel? getCanvasDataById({required CanvasDataModelId id}) {
     if (id.isEmpty) return null;
     return state.allCanvasData[id];
   }

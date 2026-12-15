@@ -4,21 +4,21 @@ part of 'tutorial_bloc.dart';
 class TutorialEvent with _$TutorialEvent {
   const factory TutorialEvent.complete() = CompleteTutorialEvent;
   const factory TutorialEvent.loadTutorialProgress({
-    required final TutorialCollectionsProgressModel progress,
+    required TutorialCollectionsProgressModel progress,
   }) = LoadTutorialsProgressEvent;
   const factory TutorialEvent.start({
-    required final TutorialCollectionsName tutorialName,
-    required final bool shouldContinueIfPlayed,
-    required final bool shouldStartFromBeginning,
+    required TutorialCollectionsName tutorialName,
+    required bool shouldContinueIfPlayed,
+    required bool shouldStartFromBeginning,
   }) = StartTutorialEvent;
   const factory TutorialEvent.next({
-    @Default(NextTutorialEventType.next) final NextTutorialEventType action,
+    @Default(NextTutorialEventType.next) NextTutorialEventType action,
   }) = NextTutorialEvent;
   const factory TutorialEvent.uiAction({
-    required final TutorialCompleteAction action,
-    final TutorialUiItem? key,
-    @Default('') final String stringValue,
-    @Default(false) final bool boolValue,
+    required TutorialCompleteAction action,
+    TutorialUiItem? key,
+    @Default('') String stringValue,
+    @Default(false) bool boolValue,
   }) = TutorialUiActionEvent;
 }
 

@@ -71,7 +71,7 @@ class UiConstrainedBox extends StatelessWidget {
   final double? maxHeight;
 
   @override
-  Widget build(final BuildContext context) => ConstrainedBox(
+  Widget build(BuildContext context) => ConstrainedBox(
     constraints: BoxConstraints(
       minWidth: minWidth ?? 0.0,
       maxWidth: maxWidth ?? double.infinity,

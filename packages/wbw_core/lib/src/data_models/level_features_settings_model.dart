@@ -22,9 +22,9 @@ part of 'data_models.dart';
 /// {@endtemplate}
 extension type const LevelFeaturesSettingsModel._(Map<String, dynamic> value) {
   factory LevelFeaturesSettingsModel({
-    required final bool isTechnologiesEnabled,
-    required final bool isWindDirectionChangeEnabled,
-    required final bool isFeaturesAllowed,
+    required bool isTechnologiesEnabled,
+    required bool isWindDirectionChangeEnabled,
+    required bool isFeaturesAllowed,
   }) => LevelFeaturesSettingsModel._({
     'isTechnologiesEnabled': isTechnologiesEnabled,
     'isWindDirectionChangeEnabled': isWindDirectionChangeEnabled,
@@ -32,7 +32,7 @@ extension type const LevelFeaturesSettingsModel._(Map<String, dynamic> value) {
   });
 
   /// Constructs [LevelFeaturesSettingsModel] from a JSON-compatible [Map].
-  factory LevelFeaturesSettingsModel.fromJson(final json) {
+  factory LevelFeaturesSettingsModel.fromJson(json) {
     final map = jsonDecodeMapAs<String, dynamic>(json);
     return LevelFeaturesSettingsModel._(map);
   }
@@ -70,9 +70,9 @@ extension type const LevelFeaturesSettingsModel._(Map<String, dynamic> value) {
   });
 
   LevelFeaturesSettingsModel copyWith({
-    final bool? isTechnologiesEnabled,
-    final bool? isWindDirectionChangeEnabled,
-    final bool? isFeaturesAllowed,
+    bool? isTechnologiesEnabled,
+    bool? isWindDirectionChangeEnabled,
+    bool? isFeaturesAllowed,
   }) => LevelFeaturesSettingsModel(
     isTechnologiesEnabled: isTechnologiesEnabled ?? this.isTechnologiesEnabled,
     isWindDirectionChangeEnabled:

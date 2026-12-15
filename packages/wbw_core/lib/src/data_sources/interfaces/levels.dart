@@ -10,6 +10,6 @@ abstract class LevelsLocalDataSource {
   Future<Map<CanvasDataModelId, CanvasDataModel>> getTemplateLevels();
 
   Future<void> saveTemplateLevels({
-    required final Map<CanvasDataModelId, CanvasDataModel> levels,
+    required Map<CanvasDataModelId, CanvasDataModel> levels,
   });
 }

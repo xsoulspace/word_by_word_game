@@ -10,16 +10,16 @@ class UIPowerBar extends StatelessWidget with TechLevelMixin {
   const UIPowerBar({super.key});
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final isAdvancedGame = context.select<LevelBloc, bool>(
-      (final cubit) => cubit.featuresSettings.isAdvancedGame,
+      (cubit) => cubit.featuresSettings.isAdvancedGame,
     );
     final isPlaying = context.select<StatesStatusesCubit, bool>(
-      (final cubit) => cubit.state.levelStateStatus == LevelStateStatus.playing,
+      (cubit) => cubit.state.levelStateStatus == LevelStateStatus.playing,
     );
     if (!isPlaying) return const SizedBox.shrink();
     final playerParams = context.select<LevelPlayersBloc, PlayerCharacterModel>(
-      (final value) => value.state.playerCharacter,
+      (value) => value.state.playerCharacter,
     );
     final locale = useLocale(context);
     final powers = playerParams.balloonPowers;
@@ -110,7 +110,7 @@ class UIPowerBar extends StatelessWidget with TechLevelMixin {
               onPressed: () {
                 context.read<GuiFocusableObjectsNotifier>().startChoosing();
               },
-              builder: (final context, final focused, final onlyFocused) =>
+              builder: (context, focused, onlyFocused) =>
                   Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [

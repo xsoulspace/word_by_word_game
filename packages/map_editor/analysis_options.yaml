@@ -4,3 +4,5 @@ analyzer:
   exclude:
     - lib/**/**.gen.dart
     - lib/generated/
+    - build/**
+    - macos/**

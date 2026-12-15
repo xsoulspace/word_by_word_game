@@ -25,7 +25,7 @@ class MechanicsCollection {
     required this.technology,
   });
   // ignore: avoid_unused_constructor_parameters
-  factory MechanicsCollection.getV1(final BuildContext context) {
+  factory MechanicsCollection.getV1(BuildContext context) {
     final score = ScoreMechanics();
     return MechanicsCollection._(
       engine: EngineMechanics(),

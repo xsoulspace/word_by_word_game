@@ -82,7 +82,7 @@ const WebBuildTarget webBuild = WebBuildTarget(
 /// Composed here so `oka explain --targets` shows it; never run casually.
 const GhPagesDeployTarget publishGhPages = GhPagesDeployTarget();
 
-Future<void> main(final List<String> args) => okaRun(
+Future<void> main(List<String> args) => okaRun(
       args,
       oka: const Oka(
         pipelines: [],

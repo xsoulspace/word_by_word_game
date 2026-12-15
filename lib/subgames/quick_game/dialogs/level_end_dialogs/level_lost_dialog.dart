@@ -17,14 +17,14 @@ class LevelLostDialog extends StatelessWidget {
   final VoidCallback onRestart;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final players = context.select<LevelPlayersBloc, List<PlayerProfileModel>>((
-      final value,
+      value,
     ) {
       final effectivePlayers = [...value.state.players];
       return effectivePlayers..sort(
-        (final a, final b) =>
+        (a, b) =>
             b.highscore.score.value.compareTo(a.highscore.score.value),
       );
     });
@@ -36,7 +36,7 @@ class LevelLostDialog extends StatelessWidget {
         ),
         UiGaps.large,
         ...players.map(
-          (final e) => Padding(
+          (e) => Padding(
             padding: const EdgeInsets.only(top: 16),
             child: PlayerProfileTile(player: e),
           ),

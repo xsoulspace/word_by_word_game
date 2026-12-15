@@ -10,16 +10,16 @@ const double kRevealScoreModifier = 0.6;
 double get kLetterDecreaseCost => 1.0 * kDecreaseScoreModifier;
 
 class ScoreMechanics {
-  double convertScoreToPower({required final ScoreModel score}) => score.value;
+  double convertScoreToPower({required ScoreModel score}) => score.value;
 
   ScoreModel getScoreFromWord({
-    required final String word,
-    final int scoreModifier = kIncreaseScoreModifier,
+    required String word,
+    int scoreModifier = kIncreaseScoreModifier,
   }) => ScoreModel(value: (word.length * scoreModifier).toDouble());
 
   ScoreModel getRevealScore({
-    required final String word,
-    final double scoreModifier = kRevealScoreModifier,
+    required String word,
+    double scoreModifier = kRevealScoreModifier,
   }) {
     final score = getScoreFromWord(word: word);
     return ScoreModel(
@@ -28,8 +28,8 @@ class ScoreMechanics {
   }
 
   ScoreModel getScoreForStorageEnergyByModifier({
-    required final EnergyMultiplierType multiplier,
-    required final ScoreModel availableScore,
+    required EnergyMultiplierType multiplier,
+    required ScoreModel availableScore,
   }) {
     final int score;
     final scorePart = availableScore.value ~/ 3;
@@ -46,17 +46,17 @@ class ScoreMechanics {
   }
 
   ScoreModel getDecreaseScore({
-    required final int lettersCount,
-    final int scoreModifier = kDecreaseScoreModifier,
+    required int lettersCount,
+    int scoreModifier = kDecreaseScoreModifier,
   }) => ScoreModel(value: lettersCount * scoreModifier * -1);
 
   bool checkPlayerAbilityToDecreaseLetters({
-    required final PlayerProfileModel player,
+    required PlayerProfileModel player,
   }) => player.highscore.score.value >= kLetterDecreaseCost;
 
   bool checkPlayerAbilityToUseScore({
-    required final PlayerProfileModel player,
-    required final int score,
+    required PlayerProfileModel player,
+    required int score,
   }) => player.highscore.score >= score;
 
   /// Use this method to inscrease score
@@ -66,9 +66,9 @@ class ScoreMechanics {
   /// when the player is removing letters
   /// from the middle part of the word
   PlayerProfileModel countPlayerHighscore({
-    required final PlayerProfileModel player,
-    required final ScoreModel score,
-    final String? word,
+    required PlayerProfileModel player,
+    required ScoreModel score,
+    String? word,
   }) {
     final highscore = player.highscore;
 
@@ -96,10 +96,10 @@ class ScoreMechanics {
   /// somewhere then [isLevelPassed] = false. Otherwise
   /// [isLevelPassed] = true
   PlayerProfileModel countPlayerLevelHighscore({
-    required final PlayerProfileModel player,
-    required final CanvasDataModelId levelId,
-    required final bool isLevelPassed,
-    required final double maxDistance,
+    required PlayerProfileModel player,
+    required CanvasDataModelId levelId,
+    required bool isLevelPassed,
+    required double maxDistance,
   }) {
     final levelsHighscores = {...player.levelsHighscores};
 
@@ -124,8 +124,8 @@ class ScoreMechanics {
 
   /// level profile can have a score zero
   PlayerProfileModel mergePlayerProfiles({
-    required final PlayerProfileModel globalProfile,
-    required final PlayerProfileModel levelProfile,
+    required PlayerProfileModel globalProfile,
+    required PlayerProfileModel levelProfile,
   }) {
     final gScore = globalProfile.highscore;
     final lScore = levelProfile.highscore;

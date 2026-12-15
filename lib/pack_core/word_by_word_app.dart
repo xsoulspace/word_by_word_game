@@ -9,18 +9,18 @@ class WordByWordApp extends StatelessWidget {
   const WordByWordApp({required this.initializer, super.key});
   final GlobalServicesInitializer initializer;
   @override
-  Widget build(final BuildContext context) => GlobalStatesProvider(
+  Widget build(BuildContext context) => GlobalStatesProvider(
     initializer: initializer,
-    builder: (final context) => const AppScaffoldBuilder(),
+    builder: (context) => const AppScaffoldBuilder(),
   );
 }
 
 class AppScaffoldBuilder extends StatelessWidget {
   const AppScaffoldBuilder({super.key});
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final locale = context.select<AppSettingsResource, Locale>(
-      (final c) => c.locale.value,
+      (c) => c.locale.value,
     );
     // final settingsNotifier = context.watch<AppSettingsNotifier>();
     return MaterialApp.router(
@@ -51,7 +51,7 @@ class WindowControlsScaffold extends HookWidget {
   const WindowControlsScaffold({required this.child, super.key});
   final Widget child;
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     if (DeviceRuntimeType.isWeb ||
         DeviceRuntimeType.isMobile ||
         DeviceRuntimeType.isCupertino) {
@@ -68,14 +68,14 @@ class WindowControlsScaffold extends HookWidget {
           right: 0,
           left: 0,
           child: FocusableActionDetector(
-            onShowHoverHighlight: (final value) {
+            onShowHoverHighlight: (value) {
               isHoveredNotifier.value = value;
             },
             child: Padding(
               padding: const EdgeInsets.only(top: 7, right: 7, bottom: 7),
               child: ValueListenableBuilder(
                 valueListenable: isHoveredNotifier,
-                builder: (final context, final isHovered, final child) => Row(
+                builder: (context, isHovered, child) => Row(
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
                     IconButton(

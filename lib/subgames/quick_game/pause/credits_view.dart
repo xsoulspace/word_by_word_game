@@ -5,5 +5,5 @@ class CreditsView extends StatelessWidget {
   final VoidCallback onBack;
 
   @override
-  Widget build(final BuildContext context) => const Placeholder();
+  Widget build(BuildContext context) => const Placeholder();
 }

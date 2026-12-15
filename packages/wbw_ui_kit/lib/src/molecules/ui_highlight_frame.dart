@@ -158,7 +158,7 @@ class UiHighlightFrame extends StatelessWidget {
   }
 
   @override
-  Widget build(final BuildContext context) => PortalTarget(
+  Widget build(BuildContext context) => PortalTarget(
     anchor: highlightPosition.toAnchor(),
     visible: highlighted,
     portalFollower: EasyIn(child: icon),

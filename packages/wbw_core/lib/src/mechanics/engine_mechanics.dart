@@ -38,7 +38,7 @@ class EngineMechanics {
   double get maxPowerUsage => _crystalCountToPowerUsageMap.values.last;
   final _powerUsageToCrystalCount = Map<double, int>.fromEntries(
     _crystalCountToPowerUsageMap.entries.map(
-      (final e) => MapEntry(e.value, e.key),
+      (e) => MapEntry(e.value, e.key),
     ),
   );
   int get crystalsCount => _crystalCountToPowerUsageMap.length - 1;
@@ -49,11 +49,11 @@ class EngineMechanics {
   /// 0.75, max
   /// 0.4, flight min
   /// 0, min
-  double convertCrystalCountToPowerUsage(final int count) => switch (count) {
+  double convertCrystalCountToPowerUsage(int count) => switch (count) {
     <= 2 => _crystalCountToPowerUsageMap[count] ?? 0,
     _ => _crystalCountToPowerUsageMap.values.last,
   };
 
-  int convertPowerUsageToCrystalCount(final double value) =>
+  int convertPowerUsageToCrystalCount(double value) =>
       _powerUsageToCrystalCount[value] ?? 0;
 }

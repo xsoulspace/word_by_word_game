@@ -32,9 +32,9 @@ class CanvasRendererGame extends FlameGame
         // TODO(arenukvern): replace to MouseMovementDetector (?)
         MouseMovementDetector {
   CanvasRendererGame.use({
-    required final BuildContext context,
-    required final ThemeData theme,
-    required final DialogController dialogController,
+    required BuildContext context,
+    required ThemeData theme,
+    required DialogController dialogController,
   }) : dto = GameRendererDiDto.use(
          context: context,
          theme: theme,
@@ -134,7 +134,7 @@ class CanvasRendererGame extends FlameGame
     return camera;
   }
 
-  void _onWorldTimeChange(final WorldTimeMechanics worldTimeMechanics) {
+  void _onWorldTimeChange(WorldTimeMechanics worldTimeMechanics) {
     if (worldTimeMechanics.paused) {
       if (paused) return;
       paused = true;
@@ -144,10 +144,10 @@ class CanvasRendererGame extends FlameGame
     }
   }
 
-  void _handleGlobalStateChanges(final GlobalGameBlocState gameBlocState) {
+  void _handleGlobalStateChanges(GlobalGameBlocState gameBlocState) {
     // canvasObjectsDrawer.onOriginUpdate();
   }
-  void _handleDebugStateChanges(final DebugCubitState debugState) {
+  void _handleDebugStateChanges(DebugCubitState debugState) {
     if (debugState.isFpsEnabled) {
       unawaited(_createFpsComponent());
     } else {
@@ -156,7 +156,7 @@ class CanvasRendererGame extends FlameGame
   }
 
   Future<void> _handleLevelStateChanges(
-    final StatesStatusesCubitState state,
+    StatesStatusesCubitState state,
   ) async {
     switch (state.levelStateStatus) {
       case LevelStateStatus.loading:

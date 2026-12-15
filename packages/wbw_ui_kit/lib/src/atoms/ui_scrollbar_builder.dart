@@ -14,7 +14,7 @@ class UiScrollbarBuilder extends HookWidget {
   final bool? thumbVisibility;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final scrollController = useScrollController();
     return Scrollbar(
       thumbVisibility: thumbVisibility,

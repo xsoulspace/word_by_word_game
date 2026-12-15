@@ -6,7 +6,7 @@ import 'package:word_by_word_game/subgames/quick_game/player_controls/elements/w
 class UILevelCenterBar extends StatelessWidget {
   const UILevelCenterBar({super.key});
 
-  static Future<void> onConfirmWord(final BuildContext context) async {
+  static Future<void> onConfirmWord(BuildContext context) async {
     unawaited(context.read<GuiWordCompositionCubit>().onToSelectActionPhase());
     TutorialFrame.sendOnClickEvent(
       uiKey: TutorialUiItem.confirmWordButton,
@@ -15,9 +15,9 @@ class UILevelCenterBar extends StatelessWidget {
   }
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final phaseType = context.select<LevelBloc, GamePhaseType>(
-      (final s) => s.state.phaseType,
+      (s) => s.state.phaseType,
     );
 
     return MediaQuery(

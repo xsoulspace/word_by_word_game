@@ -42,6 +42,6 @@ class UiSafeArea extends StatelessWidget {
   final bool _isBottom;
 
   @override
-  Widget build(final BuildContext context) =>
+  Widget build(BuildContext context) =>
       SafeArea(top: !_isBottom, bottom: _isBottom, child: const Gap(0));
 }

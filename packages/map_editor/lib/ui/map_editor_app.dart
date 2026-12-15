@@ -7,8 +7,8 @@ class MapEditorApp extends StatelessWidget {
   const MapEditorApp({super.key});
 
   @override
-  Widget build(final BuildContext context) => StateDiProvider(
-    builder: (final context) => StateLoader(
+  Widget build(BuildContext context) => StateDiProvider(
+    builder: (context) => StateLoader(
       initializer: EditorStateInitializer(),
       loader: const Center(),
       child: const MaterialApp(home: SandboxScreen()),

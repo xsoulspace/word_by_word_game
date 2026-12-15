@@ -1044,7 +1044,7 @@ return $default(_that.type,_that.animated,_that.behaviours);case _:
 
 @JsonSerializable(fieldRename: FieldRename.snake)
 class _PresetTileGraphicsModel extends PresetTileGraphicsModel {
-  const _PresetTileGraphicsModel({required this.type, this.animated = false, final  List<TileBehaviourType> behaviours = const []}): _behaviours = behaviours,super._();
+  const _PresetTileGraphicsModel({required this.type, this.animated = false,  List<TileBehaviourType> behaviours = const []}): _behaviours = behaviours,super._();
   factory _PresetTileGraphicsModel.fromJson(Map<String, dynamic> json) => _$PresetTileGraphicsModelFromJson(json);
 
 @override final  TileGraphicsType type;
@@ -1334,7 +1334,7 @@ return $default(_that.tiles,_that.objects,_that.npcs,_that.players,_that.other,_
 
 @JsonSerializable(fieldRename: FieldRename.snake)
 class _TilesetPresetDataModel implements TilesetPresetDataModel {
-  const _TilesetPresetDataModel({@JsonKey(fromJson: TilesetPresetDataModel._tilesFromJson, toJson: TilesetPresetDataModel._tilesToJson) final  Map<TileId, PresetTileModel> tiles = const {}, @JsonKey(fromJson: TilesetPresetDataModel._tilesFromJson, toJson: TilesetPresetDataModel._tilesToJson) final  Map<TileId, PresetTileModel> objects = const {}, @JsonKey(fromJson: TilesetPresetDataModel._tilesFromJson, toJson: TilesetPresetDataModel._tilesToJson) final  Map<TileId, PresetTileModel> npcs = const {}, @JsonKey(fromJson: TilesetPresetDataModel._tilesFromJson, toJson: TilesetPresetDataModel._tilesToJson) final  Map<TileId, PresetTileModel> players = const {}, @JsonKey(fromJson: TilesetPresetDataModel._tilesFromJson, toJson: TilesetPresetDataModel._tilesToJson) final  Map<TileId, PresetTileModel> other = const {}, final  Map<SpriteTileName, List<SpriteCode>> autotileRules = _nameCodes, @JsonKey(fromJson: LocalizedMap.fromJson, toJson: LocalizedMap.toJsonValueMap) this.name = LocalizedMap.empty, this.type = TilesetType.whiteBlack, this.theme = TilesetThemeModel.empty}): _tiles = tiles,_objects = objects,_npcs = npcs,_players = players,_other = other,_autotileRules = autotileRules;
+  const _TilesetPresetDataModel({@JsonKey(fromJson: TilesetPresetDataModel._tilesFromJson, toJson: TilesetPresetDataModel._tilesToJson)  Map<TileId, PresetTileModel> tiles = const {}, @JsonKey(fromJson: TilesetPresetDataModel._tilesFromJson, toJson: TilesetPresetDataModel._tilesToJson)  Map<TileId, PresetTileModel> objects = const {}, @JsonKey(fromJson: TilesetPresetDataModel._tilesFromJson, toJson: TilesetPresetDataModel._tilesToJson)  Map<TileId, PresetTileModel> npcs = const {}, @JsonKey(fromJson: TilesetPresetDataModel._tilesFromJson, toJson: TilesetPresetDataModel._tilesToJson)  Map<TileId, PresetTileModel> players = const {}, @JsonKey(fromJson: TilesetPresetDataModel._tilesFromJson, toJson: TilesetPresetDataModel._tilesToJson)  Map<TileId, PresetTileModel> other = const {},  Map<SpriteTileName, List<SpriteCode>> autotileRules = _nameCodes, @JsonKey(fromJson: LocalizedMap.fromJson, toJson: LocalizedMap.toJsonValueMap) this.name = LocalizedMap.empty, this.type = TilesetType.whiteBlack, this.theme = TilesetThemeModel.empty}): _tiles = tiles,_objects = objects,_npcs = npcs,_players = players,_other = other,_autotileRules = autotileRules;
   factory _TilesetPresetDataModel.fromJson(Map<String, dynamic> json) => _$TilesetPresetDataModelFromJson(json);
 
  final  Map<TileId, PresetTileModel> _tiles;
@@ -2194,7 +2194,7 @@ return $default(_that.name,_that.theme,_that.type,_that.autotileRules,_that.tile
 
 
 class _TilesetPresetResources implements TilesetPresetResources {
-  const _TilesetPresetResources({this.name = LocalizedMap.empty, this.theme = TilesetThemeModel.empty, this.type = TilesetType.whiteBlack, final  Map<SpriteTileName, List<SpriteCode>> autotileRules = const {}, final  Map<TileId, PresetTileResource> tiles = const {}, final  Map<TileId, PresetTileResource> objects = const {}, final  Map<TileId, PresetTileResource> npcs = const {}, final  Map<TileId, PresetTileResource> players = const {}, final  Map<TileId, PresetTileResource> other = const {}}): _autotileRules = autotileRules,_tiles = tiles,_objects = objects,_npcs = npcs,_players = players,_other = other;
+  const _TilesetPresetResources({this.name = LocalizedMap.empty, this.theme = TilesetThemeModel.empty, this.type = TilesetType.whiteBlack,  Map<SpriteTileName, List<SpriteCode>> autotileRules = const {},  Map<TileId, PresetTileResource> tiles = const {},  Map<TileId, PresetTileResource> objects = const {},  Map<TileId, PresetTileResource> npcs = const {},  Map<TileId, PresetTileResource> players = const {},  Map<TileId, PresetTileResource> other = const {}}): _autotileRules = autotileRules,_tiles = tiles,_objects = objects,_npcs = npcs,_players = players,_other = other;
   
 
 @override@JsonKey() final  LocalizedMap name;

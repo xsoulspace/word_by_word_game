@@ -19,13 +19,13 @@ class GameCanvasObjectsDrawer extends Component
         HasCanvasRendererRef,
         HasCanvasResourcesLoaderRef {
   Future<void> _addCanvasObjects(
-    final Iterable<GameCanvasObject?> objects,
+    Iterable<GameCanvasObject?> objects,
   ) async {
     await addAll(objects.whereNotNull());
   }
 
   Future<void> _removeCanvasObjects(
-    final Iterable<GameCanvasObject?> objects,
+    Iterable<GameCanvasObject?> objects,
   ) async {
     try {
       removeAll(objects.whereNotNull());
@@ -59,7 +59,7 @@ class GameCanvasObjectsDrawer extends Component
   }
 
   Future<void> _handleGameStatusChanged(
-    final StatesStatusesCubitState statusState,
+    StatesStatusesCubitState statusState,
   ) async {
     switch (statusState.levelStateStatus) {
       case LevelStateStatus.levelReady || LevelStateStatus.playing:
@@ -120,7 +120,7 @@ class GameCanvasObjectsDrawer extends Component
   }
 
   @override
-  void render(final Canvas canvas) {
+  void render(Canvas canvas) {
     // if (debugMode) _renderGravitationLine(canvas);
     // TODO(arenukvern): restore
     // _renderSkyHorizon(canvas);
@@ -130,7 +130,7 @@ class GameCanvasObjectsDrawer extends Component
   GravityModel get gravity => GravityModel.initial;
   final _gravitationLinePaint = Palette.red.paint()..strokeWidth = 2;
   // ignore: unused_element
-  void _renderGravitationLine(final Canvas canvas) {
+  void _renderGravitationLine(Canvas canvas) {
     final dy = gravity.tileDistance.toDouble() + origin.y;
     canvas.drawLine(
       Offset(0, dy),
@@ -141,7 +141,7 @@ class GameCanvasObjectsDrawer extends Component
 
   final _skyHorizonPaint = Palette.blue.paint()..strokeWidth = 2;
   // ignore: unused_element
-  void _renderSkyHorizon(final Canvas canvas) {
+  void _renderSkyHorizon(Canvas canvas) {
     final dy = (_skyHandle?.screenVector2.dy ?? 0) + 20;
 
     canvas.drawLine(

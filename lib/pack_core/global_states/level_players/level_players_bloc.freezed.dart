@@ -831,7 +831,7 @@ return $default(_that.players,_that.currentPlayerId,_that.playerCharacter,_that.
 
 
 class _LevelPlayersBlocState extends LevelPlayersBlocState {
-  const _LevelPlayersBlocState({final  List<PlayerProfileModel> players = const [], this.currentPlayerId = '', this.playerCharacter = PlayerCharacterModel.empty, this.focusedObjectGid = Gid.empty}): _players = players,super._();
+  const _LevelPlayersBlocState({ List<PlayerProfileModel> players = const [], this.currentPlayerId = '', this.playerCharacter = PlayerCharacterModel.empty, this.focusedObjectGid = Gid.empty}): _players = players,super._();
   
 
  final  List<PlayerProfileModel> _players;

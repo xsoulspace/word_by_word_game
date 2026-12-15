@@ -7,7 +7,7 @@ class UiActionFrameSimple extends StatelessWidget {
   const UiActionFrameSimple({super.key});
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final textTheme = context.textTheme;
     final colorScheme = context.colorScheme;
 
@@ -26,7 +26,7 @@ class UiEnergyCards extends StatelessWidget with TechLevelMixin {
   const UiEnergyCards({super.key});
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final (
       isUnblocked: isPoweringEngineAvailable,
       isPlaying: _,
@@ -37,10 +37,10 @@ class UiEnergyCards extends StatelessWidget with TechLevelMixin {
     );
     return BlocBuilder<LevelBloc, LevelBlocState>(
       buildWhen: LevelBloc.useCheckStateEqualityBuilder(
-        checkLiveState: (final previous, final current) =>
+        checkLiveState: (previous, current) =>
             previous.energyMultiplier != current.energyMultiplier,
       ),
-      builder: (final context, final levelState) => TutorialFrame(
+      builder: (context, levelState) => TutorialFrame(
         highlightPosition: Alignment.topCenter,
         uiKey: TutorialUiItem.selectRefuelOption,
         child: ConstrainedBox(
@@ -49,7 +49,7 @@ class UiEnergyCards extends StatelessWidget with TechLevelMixin {
               ? ListView.separated(
                   shrinkWrap: true,
                   padding: EdgeInsets.zero,
-                  itemBuilder: (final context, final index) {
+                  itemBuilder: (context, index) {
                     final type = EnergyMultiplierType.values[index];
 
                     return UIEnergyOptionCard(
@@ -57,7 +57,7 @@ class UiEnergyCards extends StatelessWidget with TechLevelMixin {
                       type: type,
                     );
                   },
-                  separatorBuilder: (final context, final index) =>
+                  separatorBuilder: (context, index) =>
                       UiGaps.medium,
                   scrollDirection: Axis.horizontal,
                   itemCount: EnergyMultiplierType.values.length,
@@ -82,7 +82,7 @@ class UIEnergyOptionCard extends StatelessWidget {
   final LevelBlocState levelState;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final (:applyingScore, :compositionState) = useApplyingScoreComposable(
       type: type,
       context: context,
@@ -152,14 +152,14 @@ typedef ApplyingScoreComposableReturnType = ({
 extension type ApplyingScoreType(int value) {}
 
 ApplyingScoreComposableReturnType useApplyingScoreComposable({
-  required final BuildContext context,
-  required final EnergyMultiplierType type,
+  required BuildContext context,
+  required EnergyMultiplierType type,
 }) {
   final mechanics = context.read<MechanicsCollection>();
   final compositionState = context.read<GuiWordCompositionCubit>();
 
   final player = context.select<LevelPlayersBloc, PlayerProfileModel>(
-    (final bloc) => bloc.state.currentPlayer,
+    (bloc) => bloc.state.currentPlayer,
   );
   final applyingScore = mechanics.score
       .getScoreForStorageEnergyByModifier(
@@ -175,8 +175,8 @@ ApplyingScoreComposableReturnType useApplyingScoreComposable({
 }
 
 ApplyingScoreComposableReturnType useApplyingScoreGameComposable({
-  required final CanvasRendererGame game,
-  required final EnergyMultiplierType type,
+  required CanvasRendererGame game,
+  required EnergyMultiplierType type,
 }) {
   final dto = game.dto;
   final mechanics = dto.mechanics;

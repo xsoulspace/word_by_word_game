@@ -30,7 +30,7 @@ class SimpleMainMenu extends StatelessWidget {
   final SimpleMainMenuTuple tuple;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final formFactors = UiPersistentFormFactors.of(context);
     final hasMobileLayout = formFactors.isMobile;
 
@@ -50,7 +50,7 @@ class SimpleMainMenu extends StatelessWidget {
                 Expanded(
                   flex: 2,
                   child: Builder(
-                    builder: (final context) {
+                    builder: (context) {
                       Widget child = _UiMainMenuList(tuple: tuple);
                       if (hasMobileLayout) {
                         child = SingleChildScrollView(
@@ -77,7 +77,7 @@ class _UiMainMenuList extends StatelessWidget {
   final SimpleMainMenuTuple tuple;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     const leadingGap = 8.0;
     const iconWidth = 24.0;
     const leadingGapWithIcon = leadingGap + iconWidth;
@@ -202,7 +202,7 @@ class _MainMenuTitle extends StatelessWidget {
   const _MainMenuTitle();
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final shadows = [
       const Shadow(blurRadius: 1),
       const Shadow(blurRadius: 1),
@@ -259,12 +259,12 @@ class KeyboardBindingsTips extends HookWidget {
   final bool hasBack;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final bindings = context.watch<KeyboardBindingsNotifier>();
     final hovered = useState(false);
     return FocusableActionDetector(
       descendantsAreFocusable: false,
-      onShowHoverHighlight: (final isHovered) => hovered.value = isHovered,
+      onShowHoverHighlight: (isHovered) => hovered.value = isHovered,
       child: AnimatedContainer(
         duration: 300.milliseconds,
         decoration: BoxDecoration(
@@ -358,7 +358,7 @@ class _KeyButton extends StatelessWidget {
   final String keyTitle;
   final String title;
   @override
-  Widget build(final BuildContext context) => Row(
+  Widget build(BuildContext context) => Row(
     children: [
       Text(title),
       const Gap(4),

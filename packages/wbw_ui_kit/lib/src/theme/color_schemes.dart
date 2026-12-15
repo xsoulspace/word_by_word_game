@@ -47,7 +47,7 @@ class BrandColorSchemes {
 }
 
 class SurfaceColorScheme extends ThemeExtension<SurfaceColorScheme> {
-  SurfaceColorScheme(final ColorScheme scheme)
+  SurfaceColorScheme(ColorScheme scheme)
     : surface1 = ElevationOverlay.applySurfaceTint(
         scheme.surface,
         scheme.surfaceTint,
@@ -94,8 +94,8 @@ class SurfaceColorScheme extends ThemeExtension<SurfaceColorScheme> {
 
   @override
   ThemeExtension<SurfaceColorScheme> lerp(
-    final ThemeExtension<SurfaceColorScheme>? other,
-    final double t,
+    ThemeExtension<SurfaceColorScheme>? other,
+    double t,
   ) {
     if (other is! SurfaceColorScheme) {
       return this;

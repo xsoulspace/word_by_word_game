@@ -6,13 +6,13 @@ import 'package:word_by_word_game/subgames/quick_game/pause/adventure_view.dart'
 class PlayersAndHighscoreView extends HookWidget {
   const PlayersAndHighscoreView({super.key});
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final players = context.select<GlobalGameBloc, List<PlayerProfileModel>>((
-      final value,
+      value,
     ) {
       final effectivePlayers = [...value.state.playersCollection];
       return effectivePlayers..sort(
-        (final a, final b) =>
+        (a, b) =>
             b.highscore.score.value.compareTo(a.highscore.score.value),
       );
     });
@@ -37,11 +37,11 @@ class PlayersAndHighscoreView extends HookWidget {
           children: [UiHorizontalDivider()],
         ),
         ...players.map(
-          (final e) => PlayerProfileTile(
+          (e) => PlayerProfileTile(
             player: e,
             onDelete: !kDebugMode
                 ? null
-                : (final profile) {
+                : (profile) {
                     unawaited(
                       context.read<GlobalGameBloc>().onDeletePlayerProfile(
                         DeletePlayerProfileEvent(profile: profile),

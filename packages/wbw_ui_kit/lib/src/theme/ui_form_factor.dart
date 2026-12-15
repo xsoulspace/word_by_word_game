@@ -11,12 +11,12 @@ part of 'theme.dart';
 @Freezed(equal: true, addImplicitFinal: true, copyWith: true)
 class UiPersistentFormFactors with _$UiPersistentFormFactors {
   const factory UiPersistentFormFactors({
-    required final WidthFormFactor width,
-    required final DeviceWindowFormFactor deviceWindow,
-    required final Size screenSize,
+    required WidthFormFactor width,
+    required DeviceWindowFormFactor deviceWindow,
+    required Size screenSize,
   }) = _UiPersistentFormFactors;
   const UiPersistentFormFactors._();
-  factory UiPersistentFormFactors.of(final BuildContext context) {
+  factory UiPersistentFormFactors.of(BuildContext context) {
     final screenSize = MediaQuery.sizeOf(context);
 
     return UiPersistentFormFactors(
@@ -50,7 +50,7 @@ class UiPersistentFormFactors with _$UiPersistentFormFactors {
     }
   }
 
-  static WidthFormFactor getWidthBySize(final Size screenSize) {
+  static WidthFormFactor getWidthBySize(Size screenSize) {
     if (screenSize.width <= WidthFormFactor.mobile.max) {
       return WidthFormFactor.mobile;
     } else if (screenSize.width <= WidthFormFactor.tablet.max) {
@@ -69,8 +69,8 @@ enum WidthFormFactor {
 
   const WidthFormFactor({required this.max});
   final double max;
-  static bool checkIsXs(final Size size) => size.width <= xs.max;
-  static bool checkIsXsByContext(final BuildContext context) =>
+  static bool checkIsXs(Size size) => size.width <= xs.max;
+  static bool checkIsXsByContext(BuildContext context) =>
       checkIsXs(MediaQuery.sizeOf(context));
   static const double mobileTutorialMaxWidth = 700;
 }
@@ -107,8 +107,8 @@ enum DeviceWindowFormFactor {
 @Freezed(equal: true, addImplicitFinal: true, copyWith: true)
 class UiCustomizableFormFactors with _$UiCustomizableFormFactors {
   const factory UiCustomizableFormFactors({
-    required final PerformanceFormFactor performance,
-    required final ControlsFormFactor controls,
+    required PerformanceFormFactor performance,
+    required ControlsFormFactor controls,
   }) = _UiCustomizableFormFactors;
   const UiCustomizableFormFactors._();
   factory UiCustomizableFormFactors.ofTargetPlatform() =>

@@ -8,9 +8,9 @@ import 'base_repository.dart';
 final class AppSettingsRepository
     extends BaseLocalRepository<AppSettingsLocalDataSource> {
   AppSettingsRepository({
-    required final LocalDbI localDb,
-    required final AppSettingsStore settingsStore,
-    final String settingsPath = 'app_settings_v1.json',
+    required LocalDbI localDb,
+    required AppSettingsStore settingsStore,
+    String settingsPath = 'app_settings_v1.json',
   }) : super(
          local: AppSettingsLocalDataSourceImpl(
            localDb: localDb,
@@ -20,16 +20,16 @@ final class AppSettingsRepository
        );
 
   Future<BrightnessMode> getBrightness() => local.getBrightness();
-  Future<void> setBrightness(final BrightnessMode brightness) =>
+  Future<void> setBrightness(BrightnessMode brightness) =>
       local.setBrightness(brightness);
   Future<Locale?> getLocale() => local.getLocale();
-  Future<void> setLocale(final Locale? locale) => local.setLocale(locale);
+  Future<void> setLocale(Locale? locale) => local.setLocale(locale);
 
   Future<AppSettingsModel> getSettings() async => AppSettingsModel(
     brightnessMode: await getBrightness(),
     locale: await getLocale(),
   );
-  Future<void> setSettings(final AppSettingsModel settings) async {
+  Future<void> setSettings(AppSettingsModel settings) async {
     await setBrightness(settings.brightnessMode);
     await setLocale(settings.locale);
   }

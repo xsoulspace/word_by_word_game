@@ -9,36 +9,36 @@ abstract class GlobalGameBlocState with _$GlobalGameBlocState {
     /// ********************************************
     /// *      RESTORABLE FROM MODEL
     /// ********************************************
-    @Default('') final GameSaveModelId id,
-    @Default(CanvasDataModelId.empty) final CanvasDataModelId currentLevelId,
+    @Default('') GameSaveModelId id,
+    @Default(CanvasDataModelId.empty) CanvasDataModelId currentLevelId,
 
     /// Should be loaded independently, should never be updated
     /// Immutable
-    @Default({}) final Map<CanvasDataModelId, CanvasDataModel> allCanvasData,
+    @Default({}) Map<CanvasDataModelId, CanvasDataModel> allCanvasData,
 
     /// Current Level Model is a model with all level configurations
     /// chosen by the user (players, characters, etc).
     /// It should not be update or changed during the playing the level.
     /// It should be set during the level first initialization
     /// (When the player clicks play button).
-    final LevelModel? currentLevelModel,
-    @Default(WorldDateTimeModel.zero) final WorldDateTimeModel dateTime,
-    @Default(WorldDateTimeModel.zero) final WorldDateTimeModel lastDateTime,
+    LevelModel? currentLevelModel,
+    @Default(WorldDateTimeModel.zero) WorldDateTimeModel dateTime,
+    @Default(WorldDateTimeModel.zero) WorldDateTimeModel lastDateTime,
 
     /// The [playersCollection] is the collection of players characters,
     /// which will be available for user to playe and progress through the game.
-    @Default([]) final List<PlayerProfileModel> playersCollection,
-    @Default([]) final List<PlayerCharacterModel> playersCharacters,
-    @Default({}) final Map<CanvasDataModelId, LevelModel> savedLevels,
+    @Default([]) List<PlayerProfileModel> playersCollection,
+    @Default([]) List<PlayerCharacterModel> playersCharacters,
+    @Default({}) Map<CanvasDataModelId, LevelModel> savedLevels,
 
     /// ********************************************
     /// *      NON-RESTORABLE
     /// ********************************************
-    @Default(0) final int dateTimeDelta,
+    @Default(0) int dateTimeDelta,
   }) = _GlobalGameBlocState;
   const GlobalGameBlocState._();
 
-  factory GlobalGameBlocState.fromModel(final GameSaveModel gameModel) =>
+  factory GlobalGameBlocState.fromModel(GameSaveModel gameModel) =>
       GlobalGameBlocState(
         currentLevelId: gameModel.currentLevelId,
         currentLevelModel: gameModel.currentLevel,
@@ -51,15 +51,15 @@ abstract class GlobalGameBlocState with _$GlobalGameBlocState {
         playersCharacters: gameModel.playersCharacters,
       );
   static Map<CanvasDataModelId, CanvasDataModel> allCanvasDataFromJson(
-    final Map<String, dynamic> json,
+    Map<String, dynamic> json,
   ) => json.map(
-    (final key, final value) => MapEntry(
+    (key, value) => MapEntry(
       CanvasDataModelId.fromJson(key),
       CanvasDataModel.fromJson(value),
     ),
   );
   static Map<String, dynamic> allCanvasDataToJson(
-    final Map<CanvasDataModelId, CanvasDataModel> data,
+    Map<CanvasDataModelId, CanvasDataModel> data,
   ) =>
-      data.map((final key, final value) => MapEntry(key.value, value.toJson()));
+      data.map((key, value) => MapEntry(key.value, value.toJson()));
 }

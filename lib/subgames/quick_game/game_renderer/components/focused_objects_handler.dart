@@ -6,10 +6,10 @@ import 'package:word_by_word_game/subgames/quick_game/game_renderer/game_rendere
 class GuiFocusedObjectsHandler extends Component
     with HasGameRef<CanvasRendererGame>, HasCanvasRendererRef, TapCallbacks {
   @override
-  bool containsLocalPoint(final Vector2 point) => true;
+  bool containsLocalPoint(Vector2 point) => true;
 
   @override
-  void onTapUp(final TapUpEvent event) {
+  void onTapUp(TapUpEvent event) {
     event.continuePropagation = true;
     super.onTapUp(event);
 

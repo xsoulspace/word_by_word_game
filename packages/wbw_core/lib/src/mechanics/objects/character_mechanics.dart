@@ -36,10 +36,10 @@ class HotAirBalloonMechanics {
   /// [volumeIncreaseRatio] is how much volume will be increased
   /// from the [powerUsage].
   LiftForceModel calculateLiftForce({
-    required final ForcesConstantsModel constants,
-    required final BalloonLiftPowersModel balloonPowers,
-    required final BalloonLiftParamsModel balloonParams,
-    required final double height,
+    required ForcesConstantsModel constants,
+    required BalloonLiftPowersModel balloonPowers,
+    required BalloonLiftParamsModel balloonParams,
+    required double height,
   }) {
     double powerUsage;
     double powerLeft = balloonPowers.power - balloonParams.powerUsage;
@@ -87,8 +87,8 @@ class HotAirBalloonMechanics {
 @freezed
 abstract class LiftForceModel with _$LiftForceModel {
   const factory LiftForceModel({
-    required final double liftPower,
-    required final BalloonLiftPowersModel updatedPowers,
+    required double liftPower,
+    required BalloonLiftPowersModel updatedPowers,
   }) = _LiftForceModel;
 }
 
@@ -96,10 +96,10 @@ abstract class LiftForceModel with _$LiftForceModel {
 abstract class BalloonLiftPowersModel with _$BalloonLiftPowersModel {
   @JsonSerializable(explicitToJson: true)
   const factory BalloonLiftPowersModel({
-    required final double power,
-    @Default(0) final double volume,
+    required double power,
+    @Default(0) double volume,
   }) = _BalloonLiftPowersModel;
-  factory BalloonLiftPowersModel.fromJson(final Map<String, dynamic> json) =>
+  factory BalloonLiftPowersModel.fromJson(Map<String, dynamic> json) =>
       _$BalloonLiftPowersModelFromJson(json);
   static const initial = BalloonLiftPowersModel(power: 2000);
 }
@@ -108,11 +108,11 @@ abstract class BalloonLiftPowersModel with _$BalloonLiftPowersModel {
 abstract class BalloonLiftParamsModel with _$BalloonLiftParamsModel {
   @JsonSerializable(explicitToJson: true)
   const factory BalloonLiftParamsModel({
-    required final double maxVolume,
-    required final double maxPower,
-    required final double powerUsage,
+    required double maxVolume,
+    required double maxPower,
+    required double powerUsage,
   }) = _BalloonLiftParamsModel;
-  factory BalloonLiftParamsModel.fromJson(final Map<String, dynamic> json) =>
+  factory BalloonLiftParamsModel.fromJson(Map<String, dynamic> json) =>
       _$BalloonLiftParamsModelFromJson(json);
   static const initial = BalloonLiftParamsModel(
     maxVolume: 250,
@@ -125,11 +125,11 @@ abstract class BalloonLiftParamsModel with _$BalloonLiftParamsModel {
 abstract class ForcesConstantsModel with _$ForcesConstantsModel {
   @JsonSerializable(explicitToJson: true)
   const factory ForcesConstantsModel({
-    required final double gravityForce,
-    required final double volumeDecreaseRatio,
-    required final double volumeIncreaseRatio,
-    required final double volumeIncreaseRatioMax,
-    required final double volumeToLiftRatio,
+    required double gravityForce,
+    required double volumeDecreaseRatio,
+    required double volumeIncreaseRatio,
+    required double volumeIncreaseRatioMax,
+    required double volumeToLiftRatio,
   }) = _ForcesConstantsModel;
   static const initial = ForcesConstantsModel(
     gravityForce: 0.12,

@@ -9,7 +9,7 @@ class WbwDictionaryRepository {
     required this.remote,
     required this.onlineStatusService,
     required this.isAllowedToUseRemote,
-    final WbwDictionaryLocalSource? local,
+    WbwDictionaryLocalSource? local,
   }) : local = local ?? WbwDictionaryLocalSource();
   final WbwDictionaryLocalSource local;
   final WbwDictionaryRemoteSource remote;
@@ -17,8 +17,8 @@ class WbwDictionaryRepository {
   final bool isAllowedToUseRemote;
 
   Future<String> getWordMeaning(
-    final WordMeaningRequestTuple tuple, {
-    required final bool isLocalAllowed,
+    WordMeaningRequestTuple tuple, {
+    required bool isLocalAllowed,
   }) async {
     if (isAllowedToUseRemote) {
       final result = await onlineStatusService.onRequest(
@@ -32,8 +32,8 @@ class WbwDictionaryRepository {
   }
 
   Future<bool> checkWord(
-    final WordMeaningRequestTuple tuple, {
-    required final bool isLocalAllowed,
+    WordMeaningRequestTuple tuple, {
+    required bool isLocalAllowed,
   }) async {
     if (isAllowedToUseRemote) {
       final result = await onlineStatusService.onRequest(

@@ -11,17 +11,17 @@ import 'package:word_by_word_game/subgames/quick_game/pause/pause.dart';
   PauseScreenState pauseScreenState,
   CanvasDataModelId currentLevelId,
 })
-useGameStartButtonsStatuses(final BuildContext context) {
+useGameStartButtonsStatuses(BuildContext context) {
   final pauseScreenState = context.read<PauseScreenState>();
   final levelPlayersBloc = context.watch<LevelPlayersBloc>();
   final quickGameSave = context.select<GlobalGameBloc, LevelModel?>(
-    (final bloc) => bloc.state.savedLevels.values.firstWhereOrNull(
-      (final e) => !e.featuresSettings.isAdvancedGame,
+    (bloc) => bloc.state.savedLevels.values.firstWhereOrNull(
+      (e) => !e.featuresSettings.isAdvancedGame,
     ),
   );
   final advancedGameSave = context.select<GlobalGameBloc, LevelModel?>(
-    (final bloc) => bloc.state.savedLevels.values.firstWhereOrNull(
-      (final e) => e.featuresSettings.isAdvancedGame,
+    (bloc) => bloc.state.savedLevels.values.firstWhereOrNull(
+      (e) => e.featuresSettings.isAdvancedGame,
     ),
   );
 

@@ -58,7 +58,7 @@ class UiIcon extends StatelessWidget {
   ///
   /// The [icon] parameter is required to specify the icon to display.
   const UiIcon.lib({
-    required final IconData icon,
+    required IconData icon,
     this.height = defaultSize,
     this.width = defaultSize,
     super.key,
@@ -70,7 +70,7 @@ class UiIcon extends StatelessWidget {
   ///
   /// The [icon] parameter is required to specify the asset icon to display.
   const UiIcon.asset({
-    required final UiAssetsIcons icon,
+    required UiAssetsIcons icon,
     this.height = defaultSize,
     this.width = defaultSize,
     super.key,
@@ -101,7 +101,7 @@ class UiIcon extends StatelessWidget {
   final double height;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final assetIcon = this.assetIcon;
     final libIcon = this.libIcon;
     if (assetIcon != null) {

@@ -125,9 +125,9 @@ class _UiTextFieldState extends State<UiTextField> {
   late final TextEditingController _controller =
       widget.controller ?? TextEditingController(text: widget.value);
   @override
-  void didUpdateWidget(covariant final UiTextField oldWidget) {
+  void didUpdateWidget(covariant UiTextField oldWidget) {
     super.didUpdateWidget(oldWidget);
-    WidgetsBinding.instance.addPostFrameCallback((final _) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
       if (widget.controller != null) return;
       if (widget.value != _controller.text) {
         _controller.text = widget.value ?? '';
@@ -144,7 +144,7 @@ class _UiTextFieldState extends State<UiTextField> {
   }
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     Widget child = TextFormField(
       focusNode: widget.focusNode,
       initialValue: widget.initialValue,

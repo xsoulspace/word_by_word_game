@@ -18,9 +18,9 @@ class MiddleWordPartActions extends StatelessWidget {
   final String middlePartOfWord;
   final ValueChanged<int> onLetterPressed;
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final player = context.select<LevelPlayersBloc, PlayerProfileModel>(
-      (final bloc) => bloc.state.currentPlayer,
+      (bloc) => bloc.state.currentPlayer,
     );
 
     final mechanics = context.watch<MechanicsCollection>();
@@ -34,7 +34,7 @@ class MiddleWordPartActions extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: middlePartOfWord.characters
             .mapIndexed(
-              (final index, final letter) => UiWordLetterButton(
+              (index, letter) => UiWordLetterButton(
                 onPressed: () {
                   // TODO(arenukvern): add small dialog window about
                   // how letter can be deleted and for deletion cost.

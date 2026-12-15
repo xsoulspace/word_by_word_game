@@ -17,13 +17,13 @@ part 'tutorial_events.dart';
 part 'tutorial_states.dart';
 
 class TutorialBlocDiDto {
-  TutorialBlocDiDto.use(final BuildContext context)
+  TutorialBlocDiDto.use(BuildContext context)
     : mechanics = context.read();
   final MechanicsCollection mechanics;
 }
 
 class TutorialBloc extends Cubit<TutorialBlocState> {
-  TutorialBloc(final BuildContext context)
+  TutorialBloc(BuildContext context)
     : diDto = TutorialBlocDiDto.use(context),
       super(const TutorialBlocStateEmpty()) {
     notifier = TutorialStateNotifier.listen(bloc: this);
@@ -37,12 +37,12 @@ class TutorialBloc extends Cubit<TutorialBlocState> {
   final TutorialBlocDiDto diDto;
   late final TutorialStateNotifier notifier;
 
-  void onLoadTutorialsProgress(final LoadTutorialsProgressEvent event) {
+  void onLoadTutorialsProgress(LoadTutorialsProgressEvent event) {
     final newState = TutorialBlocStatePending(progress: event.progress);
     emit(newState);
   }
 
-  Future<void> onStartTutorial(final StartTutorialEvent event) async {
+  Future<void> onStartTutorial(StartTutorialEvent event) async {
     TutorialCollectionsProgressModel progress = getLiveProgress();
     if (event.shouldStartFromBeginning) {
       progress = diDto.mechanics.tutorial.resetProgress(
@@ -72,7 +72,7 @@ class TutorialBloc extends Cubit<TutorialBlocState> {
     }
   }
 
-  void onCompleteTutorial(final CompleteTutorialEvent event) {
+  void onCompleteTutorial(CompleteTutorialEvent event) {
     final effectiveState = state;
     if (effectiveState is! TutorialBlocStateLive) return;
     unawaited(
@@ -82,7 +82,7 @@ class TutorialBloc extends Cubit<TutorialBlocState> {
     );
   }
 
-  Future<void> onNextTutorial(final NextTutorialEvent event) async {
+  Future<void> onNextTutorial(NextTutorialEvent event) async {
     TutorialBlocStateLive liveState = getLiveState();
     TutorialEventsCollectionModel tutorial = liveState.tutorial;
     TutorialEventModel? tutorialEvent = tutorial.currentEvent;
@@ -150,7 +150,7 @@ class TutorialBloc extends Cubit<TutorialBlocState> {
     }
   }
 
-  void onTutorialUiAction(final TutorialUiActionEvent event) {
+  void onTutorialUiAction(TutorialUiActionEvent event) {
     final effectiveState = state;
     if (effectiveState is! TutorialBlocStateLive) return;
     final tutorial = effectiveState.tutorial;

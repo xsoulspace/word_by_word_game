@@ -4,7 +4,7 @@ import 'package:wbw_core/wbw_core.dart';
 /// StorageKernel adapter for app settings document persistence.
 final class KernelAppSettingsStore implements AppSettingsStore {
   KernelAppSettingsStore({
-    required final StorageKernel storageKernel,
+    required StorageKernel storageKernel,
     this.namespace = StorageNamespace.settings,
     this.writeMessage = 'Persist app settings state',
   }) : _storageKernel = storageKernel;
@@ -14,13 +14,13 @@ final class KernelAppSettingsStore implements AppSettingsStore {
   final String writeMessage;
 
   @override
-  Future<String?> readSettings({required final String path}) =>
+  Future<String?> readSettings({required String path}) =>
       _storageKernel.read(namespace: namespace, path: path);
 
   @override
   Future<void> writeSettings({
-    required final String path,
-    required final String content,
+    required String path,
+    required String content,
   }) async {
     await _storageKernel.write(
       namespace: namespace,

@@ -479,7 +479,7 @@ return $default(_that.inactiveIndexes,_that.fullWord);case _:
 
 @JsonSerializable(explicitToJson: true)
 class _CurrentWordModel extends CurrentWordModel {
-  const _CurrentWordModel({final  List<int> inactiveIndexes = const [], this.fullWord = ''}): _inactiveIndexes = inactiveIndexes,super._();
+  const _CurrentWordModel({ List<int> inactiveIndexes = const [], this.fullWord = ''}): _inactiveIndexes = inactiveIndexes,super._();
   factory _CurrentWordModel.fromJson(Map<String, dynamic> json) => _$CurrentWordModelFromJson(json);
 
  final  List<int> _inactiveIndexes;
@@ -788,7 +788,7 @@ return $default(_that.id,_that.currentLevelId,_that.currentLevel,_that.version,_
 
 @JsonSerializable(explicitToJson: true)
 class _GameModel extends GameSaveModel {
-  const _GameModel({required this.id, required this.currentLevelId, this.currentLevel, this.version = kLatestGameVersion, final  List<PlayerProfileModel> playersCollection = const [], final  List<PlayerCharacterModel> playersCharacters = const [], this.tutorialProgress = TutorialCollectionsProgressModel.empty, @JsonKey(fromJson: GameSaveModel._savedLevelsFromJson, toJson: GameSaveModel._savedLevelsToJson) final  Map<CanvasDataModelId, LevelModel> savedLevels = const {}}): _playersCollection = playersCollection,_playersCharacters = playersCharacters,_savedLevels = savedLevels,super._();
+  const _GameModel({required this.id, required this.currentLevelId, this.currentLevel, this.version = kLatestGameVersion,  List<PlayerProfileModel> playersCollection = const [],  List<PlayerCharacterModel> playersCharacters = const [], this.tutorialProgress = TutorialCollectionsProgressModel.empty, @JsonKey(fromJson: GameSaveModel._savedLevelsFromJson, toJson: GameSaveModel._savedLevelsToJson)  Map<CanvasDataModelId, LevelModel> savedLevels = const {}}): _playersCollection = playersCollection,_playersCharacters = playersCharacters,_savedLevels = savedLevels,super._();
   factory _GameModel.fromJson(Map<String, dynamic> json) => _$GameModelFromJson(json);
 
 @override final  GameSaveModelId id;
@@ -1511,7 +1511,7 @@ return $default(_that.players,_that.characters,_that.updatedAt,_that.tilesetType
 
 @JsonSerializable(explicitToJson: true)
 class _LevelModel extends LevelModel {
-  const _LevelModel({required this.players, required this.characters, this.updatedAt, this.tilesetType = TilesetType.whiteBlack, final  List<WeatherModel> weathers = const [], this.wind = WindModel.zero, this.canvasDataId = CanvasDataModelId.empty, this.currentWord = const CurrentWordModel(), final  Map<FullWordString, PlayerProfileModelId> words = const {}, this.latestWord = '', this.phaseType = GamePhaseType.entryWord, this.actionMultiplier = EnergyMultiplierType.m1, this.dateTime = WorldDateTimeModel.zero, this.lastDateTime = WorldDateTimeModel.zero, this.technologyTreeProgress = TechnologyTreeProgressModel.empty, this.featuresSettings = LevelFeaturesSettingsModel.allDisabled, @JsonKey(fromJson: uiLanguageFromJson, toJson: uiLanguageToJson) this.wordsLanguage = defaultLanguage, this.playerStartPoint = PlayerStartPointType.fromSpawnPoint, @JsonKey(fromJson: CanvasDataModel.objectsFromJson, toJson: CanvasDataModel.objectsToJson) final  Map<Gid, RenderObjectModel> canvasObjects = const {}, final  List<LayerModel> canvasLayers = const []}): _weathers = weathers,_words = words,_canvasObjects = canvasObjects,_canvasLayers = canvasLayers,super._();
+  const _LevelModel({required this.players, required this.characters, this.updatedAt, this.tilesetType = TilesetType.whiteBlack,  List<WeatherModel> weathers = const [], this.wind = WindModel.zero, this.canvasDataId = CanvasDataModelId.empty, this.currentWord = const CurrentWordModel(),  Map<FullWordString, PlayerProfileModelId> words = const {}, this.latestWord = '', this.phaseType = GamePhaseType.entryWord, this.actionMultiplier = EnergyMultiplierType.m1, this.dateTime = WorldDateTimeModel.zero, this.lastDateTime = WorldDateTimeModel.zero, this.technologyTreeProgress = TechnologyTreeProgressModel.empty, this.featuresSettings = LevelFeaturesSettingsModel.allDisabled, @JsonKey(fromJson: uiLanguageFromJson, toJson: uiLanguageToJson) this.wordsLanguage = defaultLanguage, this.playerStartPoint = PlayerStartPointType.fromSpawnPoint, @JsonKey(fromJson: CanvasDataModel.objectsFromJson, toJson: CanvasDataModel.objectsToJson)  Map<Gid, RenderObjectModel> canvasObjects = const {},  List<LayerModel> canvasLayers = const []}): _weathers = weathers,_words = words,_canvasObjects = canvasObjects,_canvasLayers = canvasLayers,super._();
   factory _LevelModel.fromJson(Map<String, dynamic> json) => _$LevelModelFromJson(json);
 
 @override final  LevelPlayersModel players;
@@ -1907,7 +1907,7 @@ return $default(_that.players,_that.currentPlayerId);case _:
 
 @JsonSerializable(explicitToJson: true)
 class _LevelPlayersModel extends LevelPlayersModel {
-  const _LevelPlayersModel({required final  List<PlayerProfileModel> players, required this.currentPlayerId}): _players = players,super._();
+  const _LevelPlayersModel({required  List<PlayerProfileModel> players, required this.currentPlayerId}): _players = players,super._();
   factory _LevelPlayersModel.fromJson(Map<String, dynamic> json) => _$LevelPlayersModelFromJson(json);
 
  final  List<PlayerProfileModel> _players;
@@ -2873,7 +2873,7 @@ return $default(_that.id,_that.colorValue,_that.name,_that.levelsHighscores,_tha
 
 @JsonSerializable(explicitToJson: true)
 class _PlayerProfileModel extends PlayerProfileModel {
-  const _PlayerProfileModel({required this.id, required this.colorValue, required this.name, @JsonKey(fromJson: PlayerProfileModel._highscoreFromJson, toJson: PlayerProfileModel._highscoreToJson) final  Map<CanvasDataModelId, PlayerLevelHighscoreModel> levelsHighscores = const {}, this.highscore = PlayerHighscoreModel.empty}): _levelsHighscores = levelsHighscores,super._();
+  const _PlayerProfileModel({required this.id, required this.colorValue, required this.name, @JsonKey(fromJson: PlayerProfileModel._highscoreFromJson, toJson: PlayerProfileModel._highscoreToJson)  Map<CanvasDataModelId, PlayerLevelHighscoreModel> levelsHighscores = const {}, this.highscore = PlayerHighscoreModel.empty}): _levelsHighscores = levelsHighscores,super._();
   factory _PlayerProfileModel.fromJson(Map<String, dynamic> json) => _$PlayerProfileModelFromJson(json);
 
 @override final  PlayerProfileModelId id;
@@ -4000,7 +4000,7 @@ return $default(_that.technologies,_that.investedResearchScore);case _:
 
 @JsonSerializable(explicitToJson: true)
 class _TechnologyTreeProgressModel extends TechnologyTreeProgressModel {
-  const _TechnologyTreeProgressModel({@JsonKey(fromJson: TechnologyTreeProgressModel._technologiesFromJson, toJson: TechnologyTreeProgressModel._technologiesToJson) final  Map<TechnologyModelId, TechnologyProgressModel> technologies = const {}, this.investedResearchScore = ScoreModel.zero}): _technologies = technologies,super._();
+  const _TechnologyTreeProgressModel({@JsonKey(fromJson: TechnologyTreeProgressModel._technologiesFromJson, toJson: TechnologyTreeProgressModel._technologiesToJson)  Map<TechnologyModelId, TechnologyProgressModel> technologies = const {}, this.investedResearchScore = ScoreModel.zero}): _technologies = technologies,super._();
   factory _TechnologyTreeProgressModel.fromJson(Map<String, dynamic> json) => _$TechnologyTreeProgressModelFromJson(json);
 
  final  Map<TechnologyModelId, TechnologyProgressModel> _technologies;
@@ -4866,7 +4866,7 @@ return $default(_that.languageWords,_that.wordsUnlockThreshold,_that.investedRes
 
 @JsonSerializable(explicitToJson: true)
 class _TechnologyUnlockConditionModel extends TechnologyUnlockConditionModel {
-  const _TechnologyUnlockConditionModel({@JsonKey(fromJson: languageWordsMapFromJson, toJson: languageWordsMapToJson) required final  Map<UiLanguage, List<UsefulWordModel>> languageWords, this.wordsUnlockThreshold = 0, this.investedResearchPoints = 0.0}): _languageWords = languageWords,super._();
+  const _TechnologyUnlockConditionModel({@JsonKey(fromJson: languageWordsMapFromJson, toJson: languageWordsMapToJson) required  Map<UiLanguage, List<UsefulWordModel>> languageWords, this.wordsUnlockThreshold = 0, this.investedResearchPoints = 0.0}): _languageWords = languageWords,super._();
   factory _TechnologyUnlockConditionModel.fromJson(Map<String, dynamic> json) => _$TechnologyUnlockConditionModelFromJson(json);
 
 /// Principle: if several words for one language in [languageWords] are used
@@ -5424,7 +5424,7 @@ return $default(_that.localizedMap,_that.completeActions,_that.gamePreEffects,_t
 
 @JsonSerializable(explicitToJson: true)
 class _TutorialEventModel extends TutorialEventModel {
-  const _TutorialEventModel({@JsonKey(fromJson: LocalizedMap.fromJson) required this.localizedMap, required final  List<TutorialUiActionEventModel> completeActions, final  List<TutorialGameEffectModel> gamePreEffects = const [], final  List<TutorialGameEffectModel> gamePostEffects = const [], this.anchorUiItem}): _completeActions = completeActions,_gamePreEffects = gamePreEffects,_gamePostEffects = gamePostEffects,super._();
+  const _TutorialEventModel({@JsonKey(fromJson: LocalizedMap.fromJson) required this.localizedMap, required  List<TutorialUiActionEventModel> completeActions,  List<TutorialGameEffectModel> gamePreEffects = const [],  List<TutorialGameEffectModel> gamePostEffects = const [], this.anchorUiItem}): _completeActions = completeActions,_gamePreEffects = gamePreEffects,_gamePostEffects = gamePostEffects,super._();
   factory _TutorialEventModel.fromJson(Map<String, dynamic> json) => _$TutorialEventModelFromJson(json);
 
 @override@JsonKey(fromJson: LocalizedMap.fromJson) final  LocalizedMap localizedMap;
@@ -5993,7 +5993,7 @@ return $default(_that.action,_that.uiItem,_that.isCompleted,_that.boolConsquense
 
 @JsonSerializable(explicitToJson: true)
 class _TutorialUiActionEventModel extends TutorialUiActionEventModel {
-  const _TutorialUiActionEventModel({required this.action, this.uiItem, this.isCompleted = false, final  Map<PrimitiveBool, List<TutorialGameEffectModel>> boolConsquenses = const {}}): _boolConsquenses = boolConsquenses,super._();
+  const _TutorialUiActionEventModel({required this.action, this.uiItem, this.isCompleted = false,  Map<PrimitiveBool, List<TutorialGameEffectModel>> boolConsquenses = const {}}): _boolConsquenses = boolConsquenses,super._();
   factory _TutorialUiActionEventModel.fromJson(Map<String, dynamic> json) => _$TutorialUiActionEventModelFromJson(json);
 
 /// If [uiItem] is set null and the action
@@ -6274,7 +6274,7 @@ return $default(_that.events,_that.name,_that.currentIndex);case _:
 
 @JsonSerializable(explicitToJson: true)
 class _TutorialEventsCollectionModel extends TutorialEventsCollectionModel {
-  const _TutorialEventsCollectionModel({required final  List<TutorialEventModel> events, required this.name, required this.currentIndex}): _events = events,super._();
+  const _TutorialEventsCollectionModel({required  List<TutorialEventModel> events, required this.name, required this.currentIndex}): _events = events,super._();
   factory _TutorialEventsCollectionModel.fromJson(Map<String, dynamic> json) => _$TutorialEventsCollectionModelFromJson(json);
 
  final  List<TutorialEventModel> _events;
@@ -6549,7 +6549,7 @@ return $default(_that.indexes);case _:
 
 @JsonSerializable(explicitToJson: true)
 class _TutorialCollectionsProgressModel extends TutorialCollectionsProgressModel {
-  const _TutorialCollectionsProgressModel({required final  Map<TutorialCollectionsName, int> indexes}): _indexes = indexes,super._();
+  const _TutorialCollectionsProgressModel({required  Map<TutorialCollectionsName, int> indexes}): _indexes = indexes,super._();
   factory _TutorialCollectionsProgressModel.fromJson(Map<String, dynamic> json) => _$TutorialCollectionsProgressModelFromJson(json);
 
 /// Key - [TutorialCollectionsName]
@@ -6822,7 +6822,7 @@ return $default(_that.events);case _:
 @JsonSerializable()
 
 class _TutorialCollectionsDataModel extends TutorialCollectionsDataModel {
-  const _TutorialCollectionsDataModel({required final  Map<TutorialCollectionsName, List<TutorialEventModel>> events}): _events = events,super._();
+  const _TutorialCollectionsDataModel({required  Map<TutorialCollectionsName, List<TutorialEventModel>> events}): _events = events,super._();
   factory _TutorialCollectionsDataModel.fromJson(Map<String, dynamic> json) => _$TutorialCollectionsDataModelFromJson(json);
 
  final  Map<TutorialCollectionsName, List<TutorialEventModel>> _events;

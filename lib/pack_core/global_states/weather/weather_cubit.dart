@@ -12,15 +12,15 @@ abstract class WeatherCubitState with _$WeatherCubitState {
   const factory WeatherCubitState({
     /// idea that current weather always first.
     /// With weather completed, [weathers] first element should be removed
-    @Default([]) final List<WeatherModel> weathers,
-    @Default(WindModel.zero) final WindModel wind,
+    @Default([]) List<WeatherModel> weathers,
+    @Default(WindModel.zero) WindModel wind,
   }) = _WeatherCubitState;
   const WeatherCubitState._();
   WeatherModel get weather => weathers.firstOrNull ?? WeatherModel.initial;
 }
 
 class WeatherCubitDto {
-  WeatherCubitDto(final BuildContext context)
+  WeatherCubitDto(BuildContext context)
     : mechanics = context.read(),
       levelFeaturesNotifier = context.read(),
       statesStatusesCubit = context.read();
@@ -31,7 +31,7 @@ class WeatherCubitDto {
 
 class WeatherCubit extends Cubit<WeatherCubitState>
     implements WorldTickConsumable {
-  WeatherCubit(final BuildContext context)
+  WeatherCubit(BuildContext context)
     : dto = WeatherCubitDto(context),
       super(const WeatherCubitState());
   final WeatherCubitDto dto;
@@ -66,14 +66,14 @@ class WeatherCubit extends Cubit<WeatherCubitState>
     }
   }
 
-  void regenerateWeather({final WindDirection? windDirection}) {
+  void regenerateWeather({WindDirection? windDirection}) {
     _generateWeather(oldWeathers: [], forcedWindDirection: windDirection);
     if (kDebugMode) print({'weathers generated': state.weathers});
   }
 
   void loadWeather({
-    final List<WeatherModel> weathers = const [],
-    final WindModel wind = WindModel.zero,
+    List<WeatherModel> weathers = const [],
+    WindModel wind = WindModel.zero,
   }) {
     if (weathers.isEmpty) {
       _generateWeather(oldWeathers: []);
@@ -84,8 +84,8 @@ class WeatherCubit extends Cubit<WeatherCubitState>
   }
 
   void _generateWeather({
-    required final List<WeatherModel> oldWeathers,
-    final WindDirection? forcedWindDirection,
+    required List<WeatherModel> oldWeathers,
+    WindDirection? forcedWindDirection,
   }) {
     final newWeathers = mechanics.generateWeather(
       isWindDirectionChangeEnabled:
@@ -103,7 +103,7 @@ class WeatherCubit extends Cubit<WeatherCubitState>
   var _previousHeightInTiles = 0;
   Offset? _currentWindOffsetCache;
 
-  Offset generateWindForce({required final int heightInTiles}) {
+  Offset generateWindForce({required int heightInTiles}) {
     int heightDelta = _previousHeightInTiles - heightInTiles;
     if (heightDelta < 0) heightDelta *= -1;
 

@@ -15,9 +15,8 @@ void main() {
       final bootstrap = WordByWordStorageKernelBootstrap(
         storageRootPath: tempDir.path,
       );
-      final initialized = await bootstrap.initialize();
+      await bootstrap.initialize();
 
-      expect(initialized, isTrue);
       expect(bootstrap.isReady, isTrue);
       final kernel = bootstrap.kernel;
       expect(kernel, isNotNull);
@@ -44,13 +43,15 @@ void main() {
       expect(value, '{"ok":true}');
     });
 
-    test('returns false when disabled', () async {
+    test('throws when disabled', () async {
       final bootstrap = WordByWordStorageKernelBootstrap(enabled: false);
-      final initialized = await bootstrap.initialize();
 
-      expect(initialized, isFalse);
+      await expectLater(
+        bootstrap.initialize(),
+        throwsA(isA<StateError>()),
+      );
       expect(bootstrap.isReady, isFalse);
-      expect(bootstrap.kernel, isNull);
+      expect(() => bootstrap.kernel, throwsStateError);
     });
   });
 }

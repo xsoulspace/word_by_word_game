@@ -61,28 +61,28 @@ abstract class GameStateData with _$GameStateData implements ResourceData {
   /// {@macro game_state_data}
   const factory GameStateData({
     /// Current phase of the game
-    required final GamePhase phase,
+    required GamePhase phase,
 
     /// Unique identifier for this game session
-    required final GameId gameId,
+    required GameId gameId,
 
     /// Difficulty level of the current game
-    required final GameDifficulty difficulty,
+    required GameDifficulty difficulty,
 
     /// Current level being played
-    final LevelModel? currentLevel,
+    LevelModel? currentLevel,
 
     /// When the game session started
-    final DateTime? startTime,
+    DateTime? startTime,
 
     /// When the game session ended
-    final DateTime? endTime,
+    DateTime? endTime,
 
     /// Total score for this game session
-    @Default(0) final int totalScore,
+    @Default(0) int totalScore,
 
     /// Whether the game is currently paused
-    @Default(false) final bool isPaused,
+    @Default(false) bool isPaused,
   }) = _GameStateData;
 
   /// Creates initial game state
@@ -94,8 +94,8 @@ abstract class GameStateData with _$GameStateData implements ResourceData {
 
   /// Creates a new game state for starting a fresh game
   factory GameStateData.newGame({
-    required final GameDifficulty difficulty,
-    required final LevelModel level,
+    required GameDifficulty difficulty,
+    required LevelModel level,
   }) => GameStateData(
     phase: GamePhase.playing,
     gameId: GameId.generate(),

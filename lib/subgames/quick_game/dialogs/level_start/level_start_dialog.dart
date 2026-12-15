@@ -17,7 +17,7 @@ class LevelUiUxStatesProvider extends HookWidget {
   final WidgetBuilder builder;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final uxState = useStateBuilder(
       () => LevelStartDialogUxNotifier(context: context),
     );
@@ -40,7 +40,7 @@ class LevelUiUxStatesProvider extends HookWidget {
           ChangeNotifierProvider.value(value: uiState),
           ChangeNotifierProvider.value(value: uxState),
         ],
-        builder: (final context, final child) => PortalTarget(
+        builder: (context, child) => PortalTarget(
           portalFollower: Visibility(
             visible: uiState.isVisible,
             child: ColoredBox(
@@ -75,7 +75,7 @@ class LevelUiUxStatesProvider extends HookWidget {
 class _DialogScreen extends HookWidget {
   const _DialogScreen();
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final screenSize = MediaQuery.sizeOf(context);
     final widgetUiState = context.read<LevelStartDialogUiState>();
     final uiState = context.read<LevelStartDialogUiState>();
@@ -92,7 +92,7 @@ class _DialogScreen extends HookWidget {
                   : null,
               child: ValueListenableBuilder(
                 valueListenable: widgetUiState.currentViewNotifier,
-                builder: (final context, final currentView, final child) =>
+                builder: (context, currentView, child) =>
                     switch (currentView) {
                       LevelStartDialogView.choosePlayers => LevelOptionsScreen(
                         onCreatePlayer: widgetUiState.onCreatePlayer,

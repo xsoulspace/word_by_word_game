@@ -18,7 +18,7 @@ class YandexFlexibleBanner extends StatelessWidget {
   final double height;
   final double width;
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     if (!kIsWeb) {
       if (Platform.isLinux || Platform.isMacOS || Platform.isWindows) {
         return const SizedBox();

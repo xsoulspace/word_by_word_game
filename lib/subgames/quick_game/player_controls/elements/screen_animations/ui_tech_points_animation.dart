@@ -7,7 +7,7 @@ class PointsNotifier extends ChangeNotifier {
   int _points = 0;
   int get points => _points;
 
-  void setPoints(final int count) {
+  void setPoints(int count) {
     _points = count;
     notifyListeners();
   }
@@ -15,7 +15,7 @@ class PointsNotifier extends ChangeNotifier {
 
 class UiTechPointsAnimationNotifier extends PointsNotifier {
   // ignore: avoid_unused_constructor_parameters
-  UiTechPointsAnimationNotifier(final BuildContext context);
+  UiTechPointsAnimationNotifier(BuildContext context);
 }
 
 class UiTechPointsAnimation extends StatefulWidget {
@@ -48,7 +48,7 @@ class _UiTechPointsAnimationState extends State<UiTechPointsAnimation>
     final maxRightOffsetX = minRightOffsetX - techProgressBarWidth;
     final tweenSequence = _fadeInTweenSequence();
 
-    Timer.periodic(const Duration(milliseconds: 20), (final timer) {
+    Timer.periodic(const Duration(milliseconds: 20), (timer) {
       if (count == 0) {
         timer.cancel();
       } else {
@@ -60,7 +60,7 @@ class _UiTechPointsAnimationState extends State<UiTechPointsAnimation>
         );
         final key = 'l$count';
         _icons[key] = icon;
-        tuple.animation.addStatusListener((final status) {
+        tuple.animation.addStatusListener((status) {
           if (status == AnimationStatus.completed ||
               status == AnimationStatus.dismissed) {
             tuple.controller.dispose();
@@ -100,7 +100,7 @@ class _UiTechPointsAnimationState extends State<UiTechPointsAnimation>
   }
 
   AnimationControllerTuple _createAnimation({
-    required final Animatable<double> tweenSequence,
+    required Animatable<double> tweenSequence,
   }) {
     final controller = AnimationController(
       vsync: this,
@@ -119,7 +119,7 @@ class _UiTechPointsAnimationState extends State<UiTechPointsAnimation>
   }
 
   @override
-  Widget build(final BuildContext context) =>
+  Widget build(BuildContext context) =>
       Stack(fit: StackFit.expand, children: _icons.values.toList());
 }
 
@@ -134,7 +134,7 @@ class _UiTechPointIcon extends HookWidget {
   final MinMaxOffsetTuple rightOffset;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final icon = Icon(
       Icons.circle,
       size: 8,

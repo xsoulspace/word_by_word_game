@@ -18,23 +18,23 @@ class GameOrigins {
 // TODO(arenukvern): add zoomed vectors
 class GameVector2 {
   const GameVector2.fromMapVector2(this.mapVector2);
-  GameVector2.fromMapSerializedVector2(final SerializedVector2 vector)
+  GameVector2.fromMapSerializedVector2(SerializedVector2 vector)
     : mapVector2 = Vector2(vector.x, vector.y);
 
   factory GameVector2.fromScreenVector2({
-    required final Vector2 screenVector2,
-    required final GameOrigins origins,
+    required Vector2 screenVector2,
+    required GameOrigins origins,
   }) {
     final mapVector2 = screenVector2 - origins.mapOrigin;
     return GameVector2.fromMapVector2(mapVector2);
   }
 
   /// old name - offset origin
-  factory GameVector2.fromViewportVector2(final Vector2 screenVector) {
+  factory GameVector2.fromViewportVector2(Vector2 screenVector) {
     throw UnimplementedError();
   }
 
-  factory GameVector2.fromMapTileCell(final TilePointType tileCell) {
+  factory GameVector2.fromMapTileCell(TilePointType tileCell) {
     final mapVector2 = Vector2(
       tileCell.x * kTileDimension.toDouble(),
       tileCell.y * kTileDimension.toDouble(),
@@ -42,7 +42,7 @@ class GameVector2 {
     return GameVector2.fromMapVector2(mapVector2);
   }
   final Vector2 mapVector2;
-  Vector2 toScreenVector2(final GameOrigins origins) =>
+  Vector2 toScreenVector2(GameOrigins origins) =>
       mapVector2 + origins.mapOrigin;
 
   Vector2 toViewportVector2() {
@@ -54,7 +54,7 @@ class GameVector2 {
     // return ;
   }
 
-  TilePointType toMapTileCell({final bool isCorrectNegatives = true}) {
+  TilePointType toMapTileCell({bool isCorrectNegatives = true}) {
     int y = mapVector2.y ~/ kTileDimension;
     if (mapVector2.y < 0 && isCorrectNegatives) y--;
 
@@ -66,7 +66,7 @@ class GameVector2 {
 
   SerializedVector2 toSerializedMapVector2() =>
       SerializedVector2(x: mapVector2.x, y: mapVector2.y);
-  String getPrintableString(final GameOrigins origins) =>
+  String getPrintableString(GameOrigins origins) =>
       '\n\nGameVector2(mapVector2: $mapVector2). '
       '\norigins: $origins. '
       '\ntoScreenVector2: ${toScreenVector2(origins)}, '
@@ -74,6 +74,6 @@ class GameVector2 {
       '\ntoMapTileCell: ${toMapTileCell()}'
       '\n';
 
-  GameVector2 operator +(final GameVector2 other) =>
+  GameVector2 operator +(GameVector2 other) =>
       GameVector2.fromMapVector2(mapVector2 + other.mapVector2);
 }

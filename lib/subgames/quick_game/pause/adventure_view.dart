@@ -9,23 +9,23 @@ class AdventureView extends HookWidget {
   final VoidCallback onBack;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final formFactors = UiPersistentFormFactors.of(context);
     final hasMobileLayout = formFactors.isMobile;
     final state = context.read<PauseScreenState>();
     final canvasIds = context.select<GlobalGameBloc, List<CanvasDataModelId>>(
-      (final c) => c.state.allCanvasData.keys
-          .whereNot((final id) => id == kQuickGameMapId)
+      (c) => c.state.allCanvasData.keys
+          .whereNot((id) => id == kQuickGameMapId)
           .toList()
           .reversed
           .toList(),
     );
     final levelSaves = context
         .select<GlobalGameBloc, Map<CanvasDataModelId, LevelModel>>(
-          (final c) => c.state.savedLevels,
+          (c) => c.state.savedLevels,
         );
     final currentLevelId = context.select<GlobalGameBloc, CanvasDataModelId>(
-      (final c) => c.state.currentLevelId,
+      (c) => c.state.currentLevelId,
     );
     final selectedLevelIdNotifier = useState(currentLevelId);
     final selectedLevelId = selectedLevelIdNotifier.value;
@@ -34,7 +34,7 @@ class AdventureView extends HookWidget {
       child: Actions(
         actions: {
           DismissIntent: CallbackAction<DismissIntent>(
-            onInvoke: (final _) => onBack(),
+            onInvoke: (_) => onBack(),
           ),
         },
         child: Padding(
@@ -68,9 +68,9 @@ class AdventureView extends HookWidget {
                   itemCount: canvasIds.length,
                   padding: EdgeInsets.zero,
                   shrinkWrap: true,
-                  separatorBuilder: (final context, final index) =>
+                  separatorBuilder: (context, index) =>
                       const Gap(16),
-                  itemBuilder: (final context, final index) {
+                  itemBuilder: (context, index) {
                     final canvasId = canvasIds[index];
                     return _LevelCard(
                       key: ValueKey(canvasId),
@@ -114,7 +114,7 @@ class ViewBackButton extends StatelessWidget {
   final VoidCallback? onBack;
 
   @override
-  Widget build(final BuildContext context) =>
+  Widget build(BuildContext context) =>
       UiCircleCloseButton(onPressed: onBack ?? () => Navigator.pop(context));
 }
 
@@ -143,7 +143,7 @@ class _LevelCard extends StatelessWidget {
   final VoidCallback onStart;
   final VoidCallback onRestart;
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final canvasData = context
         .read<GlobalGameBloc>()
         .state
@@ -155,16 +155,16 @@ class _LevelCard extends StatelessWidget {
         playerId.isNotEmpty && playerId != PlayerProfileModel.emptyPlayerId;
     final keyboardBindings = context.watch<KeyboardBindingsNotifier>();
     return GestureDetector(
-      onTapUp: (final details) {
+      onTapUp: (details) {
         onSelect();
       },
       child: FocusableActionDetector(
-        onShowHoverHighlight: (final value) {
+        onShowHoverHighlight: (value) {
           if (value) {
             onSelect();
           }
         },
-        onFocusChange: (final value) {
+        onFocusChange: (value) {
           if (value) {
             onSelect();
           }
@@ -209,7 +209,7 @@ class _LevelCard extends StatelessWidget {
               ],
               UiGaps.small,
               Builder(
-                builder: (final context) {
+                builder: (context) {
                   final players = levelSave?.players.players ?? [];
                   if (players.isEmpty) return const SizedBox();
                   return Row(
@@ -223,7 +223,7 @@ class _LevelCard extends StatelessWidget {
                       const Gap(8),
                       Flexible(
                         child: Text(
-                          players.map((final e) => e.name).join(', '),
+                          players.map((e) => e.name).join(', '),
                         ),
                       ),
                       const Expanded(child: SizedBox()),
@@ -288,7 +288,7 @@ class ViewTitle extends StatelessWidget {
   const ViewTitle({required this.title, super.key});
   final LocalizedMap title;
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final locale = useLocale(context);
     return Row(
       mainAxisSize: MainAxisSize.min,

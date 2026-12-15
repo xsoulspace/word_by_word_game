@@ -9,7 +9,7 @@ class GlobalStateProviders extends StatelessWidget {
   final WidgetBuilder builder;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     const g = Di.get;
 
     return MultiProvider(

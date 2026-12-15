@@ -10,10 +10,10 @@ part of 'models.dart';
 )
 abstract class AdPermissions with _$AdPermissions {
   const factory AdPermissions({
-    @Default(false) final bool adsAllowed,
-    @Default(false) final bool pauseGameScreenBannerEnabled,
-    @Default(false) final bool levelEndScreenBannerEnabled,
-    @Default(false) final bool onContinueLevelVideoEnabled,
+    @Default(false) bool adsAllowed,
+    @Default(false) bool pauseGameScreenBannerEnabled,
+    @Default(false) bool levelEndScreenBannerEnabled,
+    @Default(false) bool onContinueLevelVideoEnabled,
   }) = _AdPermissions;
 
   const AdPermissions._();

@@ -47,7 +47,7 @@ class UiTriangle extends StatelessWidget {
   final Color? color;
 
   @override
-  Widget build(final BuildContext context) => RotatedBox(
+  Widget build(BuildContext context) => RotatedBox(
     quarterTurns: quarterTurns,
     child: CustomPaint(
       painter: UiTrianglePainter(
@@ -80,7 +80,7 @@ class UiTrianglePainter extends CustomPainter {
   final Color color;
 
   @override
-  void paint(final Canvas canvas, final Size size) {
+  void paint(Canvas canvas, Size size) {
     final paint = Paint()
       ..color = color
       ..style = PaintingStyle.fill;
@@ -96,5 +96,5 @@ class UiTrianglePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant final CustomPainter oldDelegate) => false;
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }

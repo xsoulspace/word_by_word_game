@@ -12,10 +12,10 @@ class GameRendererWidget extends HookWidget {
   const GameRendererWidget({super.key});
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final gameFocusNode = useFocusNode();
     final backgroundColor = context.select<EditorDrawerCubit, Color>(
-      (final cubit) => cubit.tilesPresetResources.theme.backgroundSkyColor,
+      (cubit) => cubit.tilesPresetResources.theme.backgroundSkyColor,
     );
     return Scaffold(
       resizeToAvoidBottomInset: false,
@@ -28,10 +28,10 @@ class GameRendererWidget extends HookWidget {
             theme: Theme.of(context),
           ),
           //Work in progress loading screen on game start
-          loadingBuilder: (final context) =>
+          loadingBuilder: (context) =>
               const Center(child: CircularProgressIndicator()),
           //Work in progress error handling
-          errorBuilder: (final context, final ex) {
+          errorBuilder: (context, ex) {
             //Print the error in th dev console
             debugPrint(ex.toString());
             return const Center(

@@ -11,16 +11,16 @@ enum GameOverlaysRoutes { notifications, debug, gui, weather }
 class GameOverlayBuilderMapRouter {
   const GameOverlayBuilderMapRouter();
   Map<String, OverlayWidgetBuilder<CanvasRendererGame>> build() =>
-      _build().map((final key, final value) => MapEntry(key.name, value));
+      _build().map((key, value) => MapEntry(key.name, value));
   Map<GameOverlaysRoutes, OverlayWidgetBuilder<CanvasRendererGame>> _build() =>
       {
-        GameOverlaysRoutes.weather: (final context, final game) =>
+        GameOverlaysRoutes.weather: (context, game) =>
             const WeatherOverlay(),
-        GameOverlaysRoutes.gui: (final context, final game) =>
+        GameOverlaysRoutes.gui: (context, game) =>
             const GuiOverlay(),
-        GameOverlaysRoutes.notifications: (final context, final game) =>
+        GameOverlaysRoutes.notifications: (context, game) =>
             const NotificationsOverlay(),
-        GameOverlaysRoutes.debug: (final context, final game) =>
+        GameOverlaysRoutes.debug: (context, game) =>
             WbwGameProvider(game: game, child: const DebugOverlay()),
       };
 }

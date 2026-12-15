@@ -4,8 +4,8 @@ import 'package:word_by_word_game/subgames/quick_game/keyboards/keyboard_element
 class LocaleSwitcherButton extends StatelessWidget {
   const LocaleSwitcherButton({super.key});
   static Future<void> applyNewLanguage(
-    final BuildContext context,
-    final UiLanguage newLanguage,
+    BuildContext context,
+    UiLanguage newLanguage,
   ) async {
     final uiKeyboardController = context.read<UiKeyboardController>();
     final userNotifier = context.read<AppSettingsResource>();
@@ -17,7 +17,7 @@ class LocaleSwitcherButton extends StatelessWidget {
   }
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final localeNotifier = useLocale(context);
     final language = localeNotifier.language;
 
@@ -25,7 +25,7 @@ class LocaleSwitcherButton extends StatelessWidget {
       value: language,
       languages: UiLanguage.all,
       isShortAbbreviationUsed: false,
-      onChanged: (final newLanguage) async =>
+      onChanged: (newLanguage) async =>
           applyNewLanguage(context, newLanguage),
     );
   }
@@ -35,7 +35,7 @@ class LocaleSwitcherGrid extends StatelessWidget {
   const LocaleSwitcherGrid({super.key});
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final localeNotifier = useLocale(context);
     final currentLanguage = localeNotifier.language;
     return Wrap(
@@ -43,10 +43,10 @@ class LocaleSwitcherGrid extends StatelessWidget {
       runSpacing: 4,
       children: UiLanguage.all
           .map(
-            (final language) => _LanguageChip(
+            (language) => _LanguageChip(
               language: language,
               isSelected: language == currentLanguage,
-              onSelected: (final selected) async {
+              onSelected: (selected) async {
                 if (selected) {
                   await LocaleSwitcherButton.applyNewLanguage(
                     context,
@@ -72,13 +72,13 @@ class _LanguageChip extends StatelessWidget {
   final ValueChanged<bool> onSelected;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final locale = namedLocalesMap[language];
     return UiStyledButton(
       styleType: isSelected ? ButtonStyleType.outlined : ButtonStyleType.text,
       actions: {
         ActivateIntent: CallbackAction<ActivateIntent>(
-          onInvoke: (final _) => onSelected(true),
+          onInvoke: (_) => onSelected(true),
         ),
       },
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),

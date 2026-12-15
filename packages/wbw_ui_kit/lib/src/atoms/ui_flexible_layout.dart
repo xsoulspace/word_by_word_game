@@ -63,16 +63,16 @@ class UiFlexibleLayout extends StatelessWidget {
   final double spacing;
 
   @override
-  Widget build(final BuildContext context) => Flex(
+  Widget build(BuildContext context) => Flex(
     direction: direction,
     mainAxisAlignment: mainAxisAlignment,
     crossAxisAlignment: crossAxisAlignment,
     children: _addSpacers(children, spacing),
   );
 
-  List<Widget> _addSpacers(final List<Widget> widgets, final double space) =>
+  List<Widget> _addSpacers(List<Widget> widgets, double space) =>
       widgets
-          .expand((final widget) sync* {
+          .expand((widget) sync* {
             yield Gap(space);
             yield widget;
           })

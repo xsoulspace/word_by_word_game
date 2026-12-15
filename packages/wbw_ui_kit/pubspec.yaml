@@ -4,7 +4,7 @@ version: 0.0.1
 publish_to: none
 
 environment:
-  sdk: ^3.9.0
+  sdk: ^3.14.0
 
 resolution: workspace
 
@@ -36,11 +36,11 @@ dependencies:
 dev_dependencies:
   # ^14.1.0 conflicts with freezed ^3.2.5 (needs analyzer >=9 <11) and Flutter
   # bundles a Dart 3.13.0 beta that freezed 4.x rejects; dev-only pin.
-  analyzer: ^10.0.0
+  analyzer: ^14.7.0
   build_runner: ^2.15.1
   flutter_test:
     sdk: flutter
-  freezed: ^3.2.5
+  freezed: ^4.0.3
   lints: ^6.1.0
   xsoulspace_lints: ^0.1.2
 

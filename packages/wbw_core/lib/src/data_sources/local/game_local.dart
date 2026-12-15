@@ -9,19 +9,19 @@ import '../../data_models/data_models.dart';
 import '../interfaces/interfaces.dart';
 
 abstract interface class GameSaveStore {
-  Future<String?> readSave({required final String path});
+  Future<String?> readSave({required String path});
   Future<void> writeSave({
-    required final String path,
-    required final String content,
+    required String path,
+    required String content,
   });
 }
 
 class GameLocalDataSourceImpl implements GameLocalDataSource {
   GameLocalDataSourceImpl({
     required this.localDb,
-    required final GameSaveStore saveStore,
-    final String savePath = _defaultSavePath,
-    final String persistenceKey = _defaultPersistenceKey,
+    required GameSaveStore saveStore,
+    String savePath = _defaultSavePath,
+    String persistenceKey = _defaultPersistenceKey,
   }) : _savePersistence = _GameSavePersistenceBridge(
          localDb: localDb,
          saveStore: saveStore,
@@ -35,7 +35,7 @@ class GameLocalDataSourceImpl implements GameLocalDataSource {
   static const _defaultSavePath = 'game_save_v1.json';
 
   @override
-  Future<void> saveGame({required final GameSaveModel game}) async {
+  Future<void> saveGame({required GameSaveModel game}) async {
     await _savePersistence.save(game.toJson());
   }
 
@@ -60,10 +60,10 @@ class GameLocalDataSourceImpl implements GameLocalDataSource {
 
 final class _GameSavePersistenceBridge {
   _GameSavePersistenceBridge({
-    required final LocalDbI localDb,
-    required final GameSaveStore saveStore,
-    required final String savePath,
-    required final String persistenceKey,
+    required LocalDbI localDb,
+    required GameSaveStore saveStore,
+    required String savePath,
+    required String persistenceKey,
   }) : _localDb = localDb,
        _saveStore = saveStore,
        _savePath = savePath,
@@ -81,7 +81,7 @@ final class _GameSavePersistenceBridge {
     return _readSaveStoreMap();
   }
 
-  Future<void> save(final Map<String, dynamic> map) async {
+  Future<void> save(Map<String, dynamic> map) async {
     await _writeSaveStoreMap(map);
     await _clearLegacyMap();
   }
@@ -114,7 +114,7 @@ final class _GameSavePersistenceBridge {
     return jsonDecodeMap(raw).whenEmptyUse(const <String, dynamic>{});
   }
 
-  Future<void> _writeSaveStoreMap(final Map<String, dynamic> map) async {
+  Future<void> _writeSaveStoreMap(Map<String, dynamic> map) async {
     await _saveStore.writeSave(path: _savePath, content: jsonEncode(map));
   }
 

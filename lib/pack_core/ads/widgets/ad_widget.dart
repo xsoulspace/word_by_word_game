@@ -7,14 +7,14 @@ import 'package:word_by_word_game/pack_core/ads/states/ad_manager.dart';
 abstract class AdWidget extends StatelessWidget {
   const AdWidget({required super.key});
   String getAdUnitId(
-    final AdPermissions permissions,
-    final WidthFormFactor screenWidth,
+    AdPermissions permissions,
+    WidthFormFactor screenWidth,
   );
-  bool isAdAllowed(final AdPermissions permissions);
-  Widget builder(final BuildContext context, final String adUnitId);
-  Widget debugBuilder(final BuildContext context);
+  bool isAdAllowed(AdPermissions permissions);
+  Widget builder(BuildContext context, String adUnitId);
+  Widget debugBuilder(BuildContext context);
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final adManager = context.read<AdManager>();
     final permissions = adManager.permissions;
     if (permissions.adsNotAllowed) return const SizedBox();

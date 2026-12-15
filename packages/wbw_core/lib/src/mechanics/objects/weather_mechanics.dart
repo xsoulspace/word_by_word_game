@@ -89,7 +89,7 @@ enum WindScale {
   final double yMin;
   final double yMax;
   static final _weightedValues = values
-      .expand((final e) => List.generate(e.weight, (final i) => e))
+      .expand((e) => List.generate(e.weight, (i) => e))
       .toList();
 
   /// logic:
@@ -100,7 +100,7 @@ enum WindScale {
   /// wind scale, then change the wind direction.
   static List<WindScale> get _directionWeightedValues =>
       values
-          .expand((final c) => List.generate(c.directionWeight, (final i) => c))
+          .expand((c) => List.generate(c.directionWeight, (i) => c))
           .toList()
         ..shuffle();
 
@@ -136,7 +136,7 @@ enum WindScale {
     WindScale.violentStorm => '⛈️',
     WindScale.hurricane => '🌪️',
   };
-  String toLocalizedName(final BuildContext context) => switch (this) {
+  String toLocalizedName(BuildContext context) => switch (this) {
     WindScale.calm => S.of(context).windCalm,
     WindScale.lightAir => S.of(context).windLightAir,
     WindScale.lightBreeze => S.of(context).windLightBreeze,
@@ -156,12 +156,12 @@ enum WindScale {
 @freezed
 abstract class WeatherModel with _$WeatherModel {
   const factory WeatherModel({
-    @Default(WindScale.calm) final WindScale windScale,
-    @Default(WindDirection.defaultDirection) final WindDirection windDirection,
-    @Default(20) final int durationInGameSeconds,
+    @Default(WindScale.calm) WindScale windScale,
+    @Default(WindDirection.defaultDirection) WindDirection windDirection,
+    @Default(20) int durationInGameSeconds,
   }) = _WeatherModel;
   const WeatherModel._();
-  factory WeatherModel.fromJson(final Map<String, dynamic> json) =>
+  factory WeatherModel.fromJson(Map<String, dynamic> json) =>
       _$WeatherModelFromJson(json);
   ({WeatherModel weather, bool isCompleted}) decreaseDuration() {
     if (durationInGameSeconds == 0) return (isCompleted: true, weather: this);
@@ -195,9 +195,9 @@ enum WindDirection {
 @freezed
 abstract class WindModel with _$WindModel {
   const factory WindModel({
-    @Default(SerializedVector2.zero) final SerializedVector2 force,
+    @Default(SerializedVector2.zero) SerializedVector2 force,
   }) = _WindModel;
-  factory WindModel.fromJson(final Map<String, dynamic> json) =>
+  factory WindModel.fromJson(Map<String, dynamic> json) =>
       _$WindModelFromJson(json);
   static const zero = WindModel();
 }
@@ -224,10 +224,10 @@ abstract class WindModel with _$WindModel {
 class WeatherMechanics {
   final _random = Randomizer();
   List<WeatherModel> generateWeather({
-    required final bool isWindDirectionChangeEnabled,
-    required final WindDirection oldWindDirection,
-    final int count = 4,
-  }) => List.generate(count, (final i) {
+    required bool isWindDirectionChangeEnabled,
+    required WindDirection oldWindDirection,
+    int count = 4,
+  }) => List.generate(count, (i) {
     final randomIndex = _random.nextInt(max: WindScale._weightedValues.length);
     final windScale = WindScale._weightedValues[randomIndex];
 
@@ -245,9 +245,9 @@ class WeatherMechanics {
     );
   });
   WindDirection generateWindDirection({
-    required final WindScale scale,
-    required final WindDirection windDirection,
-    required final bool isWindDirectionChangeEnabled,
+    required WindScale scale,
+    required WindDirection windDirection,
+    required bool isWindDirectionChangeEnabled,
   }) {
     final randomIndex = _random.nextInt(
       max: WindScale._directionWeightedValues.length,
@@ -258,8 +258,8 @@ class WeatherMechanics {
   }
 
   WindModel getWindByWeather({
-    required final WeatherModel weather,
-    required final int heightInTiles,
+    required WeatherModel weather,
+    required int heightInTiles,
   }) => getWind(
     heightInTiles: heightInTiles,
     scale: weather.windScale,
@@ -267,9 +267,9 @@ class WeatherMechanics {
   );
 
   WindModel getWind({
-    required final WindScale scale,
-    required final int heightInTiles,
-    required final WindDirection windDirection,
+    required WindScale scale,
+    required int heightInTiles,
+    required WindDirection windDirection,
   }) {
     final yDirection = _random.nextBool() ? -1 : 1;
     final y =
