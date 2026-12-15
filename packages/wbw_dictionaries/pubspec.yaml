@@ -16,7 +16,7 @@ dependencies:
     sdk: flutter
   flutter_localizations:
     sdk: flutter
-  is_dart_empty_or_not: ^0.4.0
+  is_dart_empty_or_not: ^0.6.0
   provider: ^6.1.5+1
   russian_words: ^0.2.0
   sembast: ^3.8.9+1

@@ -22,7 +22,7 @@ dependencies:
   freezed_annotation: ^3.1.0
   gap: ^3.0.1
   google_fonts: ^8.2.0
-  is_dart_empty_or_not: ^0.4.0
+  is_dart_empty_or_not: ^0.6.0
   life_hooks: ^0.3.0
   provider: ^6.1.5+1
   recase: ^4.1.0

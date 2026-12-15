@@ -67,7 +67,7 @@ dependencies:
   go_router: ^18.2.1
   google_fonts: ^8.2.0
   intl: ^0.20.3
-  is_dart_empty_or_not: ^0.4.0
+  is_dart_empty_or_not: ^0.6.0
   json_annotation: ^4.12.0
   life_hooks: ^0.3.0
   logger: ^2.7.0
@@ -117,8 +117,8 @@ dev_dependencies:
 # The newer releases only add APIs, so force the versions the rest of the
 # workspace needs.
 dependency_overrides:
-  from_json_to_json: ^0.5.0
-  is_dart_empty_or_not: ^0.4.0
+  from_json_to_json: ^0.6.1
+  is_dart_empty_or_not: ^0.6.0
   xsoulspace_foundation: ^0.4.0
 
 # flutter pub run flutter_launcher_icons:main
