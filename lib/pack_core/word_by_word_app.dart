@@ -1,5 +1,4 @@
 import 'package:flutter/cupertino.dart';
-import 'package:window_manager/window_manager.dart';
 import 'package:word_by_word_game/common_imports.dart';
 import 'package:word_by_word_game/pack_core/global_states/global_services_initializer.dart';
 import 'package:word_by_word_game/pack_core/global_states/global_states_provider.dart';
@@ -81,7 +80,7 @@ class WindowControlsScaffold extends HookWidget {
                     IconButton(
                       padding: EdgeInsets.zero,
                       onPressed: () async {
-                        await windowManager.close();
+                        await closeWindow();
                       },
                       icon: isHovered
                           ? const Icon(CupertinoIcons.clear_circled_solid)
@@ -104,7 +103,7 @@ class WindowControlsScaffold extends HookWidget {
                         // } else {
                         //   await windowManager.minimize();
                         // }
-                        await windowManager.minimize();
+                        await minimizeWindow();
                       },
                       color: Colors.amber,
                       icon: isHovered
@@ -133,11 +132,7 @@ class WindowControlsScaffold extends HookWidget {
                         // } else {
                         //   await windowManager.maximize();
                         // }
-                        if (await windowManager.isMaximized()) {
-                          await windowManager.unmaximize();
-                        } else {
-                          await windowManager.maximize();
-                        }
+                        await toggleMaximizeWindow();
                       },
                       icon: Stack(
                         children: [

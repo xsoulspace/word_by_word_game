@@ -1,8 +1,8 @@
-import 'package:window_manager/window_manager.dart';
 import 'package:xsoulspace_ui_foundation/xsoulspace_ui_foundation.dart';
 
 import '../../../data_models/data_models.dart';
 import '../../../data_resources/app_settings.src.dart';
+import 'window_manager_bridge.dart';
 
 class UpdateWindowSizeCommand {
   UpdateWindowSizeCommand({
@@ -18,9 +18,7 @@ class UpdateWindowSizeCommand {
     if (DeviceRuntimeType.isNativeDesktop) {
       final size = windowSizePreset.size;
       if (size != null) {
-        await windowManager.setSize(size, animate: true);
-        // Center the window after resizing
-        await windowManager.center();
+        await resizeAndCenterWindow(size);
       }
     }
 

@@ -1,10 +1,9 @@
 import 'dart:async';
-import 'dart:convert';
 
 import 'package:flame/cache.dart';
 import 'package:flame/components.dart';
 import 'package:flame/extensions.dart';
-import 'package:flutter/services.dart' show rootBundle;
+import 'package:flutter/services.dart' show AssetManifest, rootBundle;
 import 'package:map_editor/state/models/models.dart';
 import 'package:map_editor/state/models/preset_resources/preset_resources.dart';
 import 'package:map_editor/ui/renderer/editor/editor.dart';
@@ -61,11 +60,10 @@ class ResourcesLoader {
   }
 
   Future<void> _loadImagesManifest() async {
-    final manifestContent = await rootBundle.loadString('AssetManifest.json');
-    final Map<String, dynamic> rawManifestMap = jsonDecode(manifestContent);
-    _manifestMap = rawManifestMap.map(
-      (key, value) => MapEntry(fixAssetPath(key), value),
-    );
+    final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
+    _manifestMap = {
+      for (final path in manifest.listAssets()) fixAssetPath(path): <dynamic>[],
+    };
   }
 
   /// removes prefixs from aset path

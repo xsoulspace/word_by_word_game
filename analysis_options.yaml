@@ -17,6 +17,9 @@ analyzer:
     - old_test/
     - "**/generated/"
     - "generated_plugin_registrant.dart"
+    # Scratch experiment written against the pre-Box2D-v3 forge2d API;
+    # forge2d 0.15 no longer exposes raycasts.
+    - "packages/experiments/raycasting.dart"
     - build/**
     - android/**
     - ios/**
